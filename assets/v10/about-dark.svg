@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="384" viewBox="0 0 880 384" role="img" aria-label="01 About Rahul Kumar Mahato">
+  <rect x="4" y="10" width="11" height="11" rx="2.2" fill="#F03878"/>
+  <text x="24" y="21" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="12" font-weight="700" letter-spacing="1.4" fill="#F03878">01  ABOUT</text>
+  <text x="122" y="21" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11.2" fill="#A17C8C">git log --graph</text>
+  <text x="4" y="62" font-family="Georgia, 'Times New Roman', serif" font-size="38" font-weight="700" fill="#FCF3F6">Hello, I&apos;m <tspan font-style="italic" fill="#FF6EA2">Rahul.</tspan></text>
+  <line x1="336" y1="52" x2="876" y2="52" stroke="#351927" stroke-width="1.1"/>
+
+  <!-- Expanded macOS Terminal Window -->
+  <rect x="0.75" y="84" width="548" height="296" rx="18" fill="#0F080C" stroke="#B8295E" stroke-width="1.2"/>
+  <rect x="1.5" y="84.8" width="546.5" height="36" rx="17" fill="#1C0E16"/>
+  <rect x="1.5" y="106" width="546.5" height="15" fill="#1C0E16"/>
+  <circle cx="24" cy="102" r="5.5" fill="#FF5F56"/>
+  <circle cx="44" cy="102" r="5.5" fill="#FFBD2E"/>
+  <circle cx="64" cy="102" r="5.5" fill="#27C93F"/>
+  <text x="274" y="107" text-anchor="middle" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11.4" fill="#9F7788">rahul@bangalore:~</text>
+
+  <text x="26" y="146" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="12.6" font-weight="700" fill="#FF6EA2">$ whoami</text>
+  <text x="26" y="166" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="12.2" fill="#F9EEF2">Rahul Kumar Mahato | Software Engineer, Bangalore</text>
+
+  <text x="26" y="196" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="12.6" font-weight="700" fill="#FF6EA2">$ cat education.txt</text>
+  <text x="26" y="216" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="12.2" fill="#F9EEF2">B.E. CSE, RRIT (VTU &apos;27) | CGPA 9.24 / 10 (Distinction)</text>
+
+  <text x="26" y="246" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="12.6" font-weight="700" fill="#FF6EA2">$ cat leadership.txt</text>
+  <text x="26" y="266" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="12.2" fill="#F9EEF2">Lead, RRIT E-Cell (IIT Bombay) | NEC Rank 133</text>
+
+  <text x="26" y="296" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="12.6" font-weight="700" fill="#FF6EA2">$ cat engineering.txt</text>
+  <text x="26" y="316" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="12.2" fill="#F9EEF2">Cloud SaaS . Offline PWAs . Modbus IoT . Applied ML</text>
+
+  <text x="26" y="346" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="12.6" font-weight="700" fill="#FF6EA2">$ ls ~/certs</text>
+  <text x="26" y="366" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="12.2" fill="#5ED698">nptel-dsa-iitk.elite   nptel-python-iitm.elite<tspan fill="#FF6EA2"> _</tspan>
+    <animate attributeName="opacity" values="1;0.45;1" dur="1.6s" repeatCount="indefinite"/>
+  </text>
+
+  <!-- 3 Visual Stat Cards with Progress Bars -->
+  <rect x="568" y="84" width="311" height="90" rx="16" fill="#1D0E16" stroke="#B8295E" stroke-width="1.2"/>
+  <rect x="568" y="102" width="5" height="54" rx="2.5" fill="#F03878"/>
+  <text x="592" y="109" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.2" font-weight="700" letter-spacing="1.1" fill="#FF6EA2">PRIMARY LANGUAGE</text>
+  <text x="592" y="141" font-family="Georgia, 'Times New Roman', serif" font-size="29" font-style="italic" font-weight="700" fill="#FCF3F6">Python</text>
+  <text x="854" y="139" text-anchor="end" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="18" font-weight="700" fill="#FF6EA2">41.0%</text>
+  <rect x="592" y="153" width="262" height="7" rx="3.5" fill="#2C1B25"/>
+  <rect x="592" y="153" width="106" height="7" rx="3.5" fill="#F03878"/>
+
+  <rect x="568" y="187" width="311" height="90" rx="16" fill="#1D0E16" stroke="#3A1B2A" stroke-width="1.2"/>
+  <rect x="568" y="205" width="5" height="54" rx="2.5" fill="#FF6EA2"/>
+  <text x="592" y="212" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.2" font-weight="700" letter-spacing="1.1" fill="#A17C8C">CORE ECOSYSTEM</text>
+  <text x="592" y="244" font-family="Georgia, 'Times New Roman', serif" font-size="29" font-style="italic" font-weight="700" fill="#FCF3F6">JavaScript</text>
+  <text x="854" y="242" text-anchor="end" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="18" font-weight="700" fill="#FF6EA2">24.5%</text>
+  <rect x="592" y="256" width="262" height="7" rx="3.5" fill="#2C1B25"/>
+  <rect x="592" y="256" width="63" height="7" rx="3.5" fill="#FF6EA2"/>
+
+  <rect x="568" y="290" width="311" height="90" rx="16" fill="#2A121F" stroke="#B8295E" stroke-width="1.15"/>
+  <rect x="568" y="308" width="5" height="54" rx="2.5" fill="#5ED698"/>
+  <text x="592" y="315" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.2" font-weight="700" letter-spacing="1.1" fill="#5ED698">SHIPPING RECORD</text>
+  <text x="592" y="347" font-family="Georgia, 'Times New Roman', serif" font-size="28" font-style="italic" font-weight="700" fill="#FCF3F6">5+ Projects</text>
+  <text x="854" y="345" text-anchor="end" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="14" font-weight="700" fill="#5ED698">3 LIVE</text>
+  <rect x="592" y="359" width="262" height="7" rx="3.5" fill="#2C1B25"/>
+  <rect x="592" y="359" width="210" height="7" rx="3.5" fill="#5ED698"/>
+</svg>
