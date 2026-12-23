@@ -27,7 +27,7 @@
   </circle>
   <text x="55" y="152.3" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="8.6" font-weight="700" letter-spacing="0.6" fill="#5ED698">LIVE SYNC</text>
 
-  <text x="506" y="130" text-anchor="end" font-family="Georgia, 'Times New Roman', serif" font-size="31" font-weight="700" fill="#FCF3F6">12</text>
+  <text x="506" y="130" text-anchor="end" font-family="Georgia, 'Times New Roman', serif" font-size="31" font-weight="700" fill="#FCF3F6">13</text>
   <text x="506" y="148" text-anchor="end" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9.4" fill="#A17C8C">CONTRIBS</text>
 
   <text x="612" y="130" text-anchor="end" font-family="Georgia, 'Times New Roman', serif" font-size="31" font-weight="700" fill="#FF6EA2">1</text>
@@ -47,10 +47,10 @@
       <animate attributeName="x" values="-140;880" dur="6.8s" repeatCount="indefinite"/>
     </rect>
   </g>
-  <rect x="76" y="206" width="600" height="62" rx="12" fill="#140B10" stroke="#B8295E" stroke-width="1" opacity="0.94"/><rect x="92" y="222" width="8" height="8" rx="2" fill="#F03878"/><text x="110" y="230" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11" font-weight="700" fill="#FCF3F6">Public-only GitHub feed connected (12 commits/events visible).</text><text x="110" y="252" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11.6" fill="#A17C8C">Add read-only secret PROFILE_GH_TOKEN (read:user) to light up private history anonymously.</text>
+  <rect x="76" y="206" width="668" height="62" rx="12" fill="#140B10" stroke="#B8295E" stroke-width="1" opacity="0.94"/><rect x="92" y="222" width="8" height="8" rx="2" fill="#F03878"/><text x="110" y="230" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11" font-weight="700" fill="#FCF3F6">Only public activity visible right now (13 contributions).</text><text x="110" y="252" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11.4" fill="#A17C8C">Enable &quot;Include private contributions on my profile&quot; in GitHub Settings (keeps repos private).</text>
 
   <line x1="34" y1="302" x2="846" y2="302" stroke="#351927" stroke-width="1"/>
-  <text x="34" y="325" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.4" fill="#A17C8C">Peak: 12 (Dec 23)   .   Avg: 12.0/day   .   Best: Wednesday   .   Private names hidden</text>
+  <text x="34" y="325" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.4" fill="#A17C8C">Peak: 13 (Dec 23)   .   Avg: 13.0/day   .   Best: Wednesday   .   Private names hidden</text>
   <text x="728" y="325" text-anchor="end" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9.6" fill="#A17C8C">Less</text>
   <rect x="738" y="315" width="11" height="11" rx="2.5" fill="#1B1117"/><rect x="753" y="315" width="11" height="11" rx="2.5" fill="#59132E"/><rect x="768" y="315" width="11" height="11" rx="2.5" fill="#961E4A"/><rect x="783" y="315" width="11" height="11" rx="2.5" fill="#D92A68"/><rect x="798" y="315" width="11" height="11" rx="2.5" fill="#FF639A"/>
   <text x="818" y="325" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9.6" fill="#A17C8C">More</text>
