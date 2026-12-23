@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="432" height="206" viewBox="0 0 432 206" role="img" aria-label="Library Management project card">
+  <rect x="0.75" y="0.75" width="430.5" height="204.5" rx="16" fill="#FAF7F2" stroke="#DFD5C3" stroke-width="1.2"/>
+  <rect x="24" y="0.75" width="52" height="2.6" rx="1.3" fill="#9A7428"/>
+
+  <!-- Eyebrow & Status -->
+  <text x="24" y="32" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9.6" font-weight="600" letter-spacing="1.1" fill="#9A7428">03  |  DATABASE ENGINEERING</text>
+  <rect x="328.8" y="17" width="79.2" height="21" rx="10.5" fill="#FFFDF9" stroke="#9A7428" stroke-width="0.85" opacity="0.95"/>
+  <text x="368.4" y="30.6" text-anchor="middle" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="8.6" font-weight="700" letter-spacing="0.8" fill="#9A7428">MYSQL 3NF</text>
+
+  <!-- Title and description -->
+  <text x="24" y="70" font-family="Georgia, 'Times New Roman', serif" font-size="22" font-weight="700" fill="#221A13">Library Management</text>
+  <text x="24" y="94" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11.8" fill="#5C4D3D">Normalized relational RDBMS for circulation,</text>
+  <text x="24" y="112" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11.8" fill="#5C4D3D">membership tiers, triggers, and fine audits.</text>
+
+  <!-- Domain micro-diagram -->
+  <g transform="translate(8, 0)">
+    <g transform="translate(324, 58)">
+    <rect x="2" y="2" width="30" height="22" rx="4" fill="#F3EEE5" stroke="#9A7428" stroke-width="1.1"/>
+    <line x1="6" y1="9" x2="28" y2="9" stroke="#9A7428" stroke-width="1" opacity="0.65"/>
+    <line x1="6" y1="15" x2="21" y2="15" stroke="#857563" stroke-width="1" opacity="0.7"/>
+    <rect x="44" y="2" width="30" height="22" rx="4" fill="#F3EEE5" stroke="#CBBCA2" stroke-width="1.1"/>
+    <line x1="48" y1="9" x2="70" y2="9" stroke="#9A7428" stroke-width="1" opacity="0.65"/>
+    <line x1="48" y1="15" x2="64" y2="15" stroke="#857563" stroke-width="1" opacity="0.7"/>
+    <rect x="23" y="34" width="30" height="22" rx="4" fill="#ECE1C9" stroke="#9A7428" stroke-width="1.1"/>
+    <line x1="27" y1="41" x2="49" y2="41" stroke="#9A7428" stroke-width="1" opacity="0.75"/>
+    <line x1="27" y1="47" x2="43" y2="47" stroke="#5C4D3D" stroke-width="1" opacity="0.7"/>
+    <path d="M17 24 V30 H38 V34 M59 24 V30 H38" fill="none" stroke="#9A7428" stroke-width="1" opacity="0.75"/>
+  </g>
+  </g>
+
+  <!-- Key metric -->
+  <line x1="24" y1="128" x2="408" y2="128" stroke="#DFD5C3" stroke-width="0.9"/>
+  <text x="24" y="148" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.2" font-weight="600" letter-spacing="0.3" fill="#9A7428">3NF Normalized  |  Strict ACID Compliance</text>
+
+  <!-- Tech pills and quiet CTA text -->
+  <rect x="24.0" y="162" width="62.0" height="24" rx="6" fill="#F1E9D8" stroke="#D8C6A2" stroke-width="0.9"/><text x="55.0" y="177.5" text-anchor="middle" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9.6" font-weight="600" fill="#5C4D3D">MySQL</text><rect x="93.0" y="162" width="106.4" height="24" rx="6" fill="#F1E9D8" stroke="#D8C6A2" stroke-width="0.9"/><text x="146.2" y="177.5" text-anchor="middle" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9.6" font-weight="600" fill="#5C4D3D">SQL Triggers</text><rect x="206.4" y="162" width="77.6" height="24" rx="6" fill="#F1E9D8" stroke="#D8C6A2" stroke-width="0.9"/><text x="245.2" y="177.5" text-anchor="middle" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9.6" font-weight="600" fill="#5C4D3D">Indexing</text>
+  <text x="408" y="177.5" text-anchor="end" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9.4" font-weight="600" letter-spacing="0.4" fill="#857563">Case Study</text>
+</svg>

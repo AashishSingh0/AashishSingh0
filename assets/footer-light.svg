@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="52" viewBox="0 0 880 52" role="img" aria-label="Footer divider for Rahul Kumar Mahato">
+  <rect x="0.75" y="0.75" width="878.5" height="50.5" rx="14" fill="#FAF7F2" stroke="#DFD5C3" stroke-width="1"/>
+  <polygon points="28,26 33,21 38,26 33,31" fill="#9A7428"/>
+  <text x="48" y="30" font-family="Georgia, 'Times New Roman', serif" font-size="13.5" font-weight="700" fill="#221A13">Rahul Kumar Mahato</text>
+  <text x="440.0" y="29.5" text-anchor="middle" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9.6" letter-spacing="1.1" fill="#857563">VTU CSE &apos;27  |  BANGALORE</text>
+  <text x="856" y="29.5" text-anchor="end" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9.4" letter-spacing="0.5" fill="#9A7428">AUTO-UPDATED VIA GITHUB ACTIONS</text>
+</svg>

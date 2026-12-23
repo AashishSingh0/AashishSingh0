@@ -1,0 +1,48 @@
+{
+  "is_sample": true,
+  "data_label": "Preview Data",
+  "username": "AashishSingh0",
+  "display_name": "Rahul Kumar Mahato",
+  "subtitle": "Software Engineer | VTU CSE '27 | Bangalore",
+  "cgpa": "9.24",
+  "projects_count": "5+",
+  "live_apps_count": "3",
+  "public_repos": 5,
+  "total_stars": 14,
+  "total_commits": 412,
+  "restricted_contributions": 0,
+  "total_contributions": 486,
+  "current_streak": 12,
+  "longest_streak": 29,
+  "languages_source": "Portfolio Stack",
+  "languages": [
+    { "name": "Python", "percent": 41.0 },
+    { "name": "JavaScript", "percent": 24.5 },
+    { "name": "Java", "percent": 15.0 },
+    { "name": "SQL", "percent": 11.5 },
+    { "name": "CSS & HTML", "percent": 8.0 }
+  ],
+  "recent_activity": [
+    {
+      "date": "Dec 21",
+      "kind": "COMMIT",
+      "text": "Updated profile SVG generator and Dual Light/Dark theme tokens"
+    },
+    {
+      "date": "Dec 18",
+      "kind": "COMMIT",
+      "text": "Contributed commits to a private repository"
+    },
+    {
+      "date": "Dec 12",
+      "kind": "RELEASE",
+      "text": "Refined Haversine geofence sync queue notes on portfolio"
+    }
+  ],
+  "highlights": [
+    { "label": "VTU CGPA", "value": "9.24 / 10" },
+    { "label": "Projects Built", "value": "5+ Projects" },
+    { "label": "Production", "value": "3 Live Apps" },
+    { "label": "Certifications", "value": "2x Elite NPTEL" }
+  ]
+}
