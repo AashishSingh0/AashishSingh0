@@ -1,35 +1,36 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="432" height="232" viewBox="0 0 432 232" role="img" aria-label="Hajri project card">
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="226" viewBox="0 0 880 226" role="img" aria-label="Hajri project showcase card">
   <defs>
     <clipPath id="proj-hajri-light-clip">
-      <rect x="0.75" y="0.75" width="430.5" height="230.5" rx="20"/>
+      <rect x="0.75" y="0.75" width="878.5" height="224.5" rx="18"/>
     </clipPath>
-    <radialGradient id="proj-hajri-light-wash" cx="95%" cy="0%" r="60%">
-      <stop offset="0%" stop-color="#D9B972" stop-opacity="0.14"/>
-      <stop offset="100%" stop-color="#D9B972" stop-opacity="0"/>
+    <radialGradient id="proj-hajri-light-glow" cx="84%" cy="50%" r="42%">
+      <stop offset="0%" stop-color="#DFB861" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#DFB861" stop-opacity="0"/>
     </radialGradient>
   </defs>
 
   <g clip-path="url(#proj-hajri-light-clip)">
-    <rect x="0" y="0" width="432" height="232" fill="#FFFFFF"/>
-    <rect x="0" y="0" width="432" height="232" fill="url(#proj-hajri-light-wash)"/>
+    <rect x="0" y="0" width="880" height="226" fill="#F4EDE1"/>
+    <rect x="0" y="0" width="880" height="226" fill="url(#proj-hajri-light-glow)"/>
+    <rect x="0" y="0" width="5" height="226" fill="#9E721F" opacity="0.85"/>
   </g>
-  <rect x="0.75" y="0.75" width="430.5" height="230.5" rx="20" fill="none" stroke="#E5DDD0" stroke-width="1.2"/>
+  <rect x="0.75" y="0.75" width="878.5" height="224.5" rx="18" fill="none" stroke="#C39E56" stroke-width="1.1" opacity="0.72"/>
 
-  <!-- Quiet eyebrow & status dot -->
-  <text x="30" y="38" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11" font-weight="600" letter-spacing="1.0" fill="#8A7D6E">01  .  FULL-STACK &amp; PWA</text>
-  <circle cx="363.2" cy="34" r="3.4" fill="#22694A"/>
-  <text x="402" y="38" text-anchor="end" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.4" font-weight="700" letter-spacing="0.8" fill="#22694A">LIVE</text>
+  <!-- Left column: eyebrow, huge serif title, wrapped 2-line description, KPIs, tags -->
+  <text x="34" y="34" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.4" font-weight="700" letter-spacing="1.2" fill="#82715D">01  .  FULL-STACK  .  PWA  .  PRODUCTION</text>
+  <circle cx="446" cy="30" r="3.6" fill="#1F6E4A"/>
+  <text x="456" y="34" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10" font-weight="700" letter-spacing="0.8" fill="#1F6E4A">LIVE APP</text>
 
-  <!-- Large confident title & description -->
-  <text x="30" y="84" font-family="Georgia, 'Times New Roman', serif" font-size="31" font-weight="700" letter-spacing="-0.5" fill="#191410">Hajri</text>
-  <text x="30" y="116" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="14.8" fill="#55493C">Multi-tenant attendance and workforce payroll</text>
-  <text x="30" y="138" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="14.8" fill="#55493C">PWA with Haversine GPS geofencing and sync.</text>
+  <text x="34" y="74" font-family="Georgia, 'Times New Roman', serif" font-size="34" font-style="italic" font-weight="700" fill="#1A130D">Hajri</text>
+  <text x="34" y="99" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="13.2" fill="#524334">Multi-tenant attendance &amp; workforce payroll SaaS solving</text>
+  <text x="34" y="117" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="13.2" fill="#524334">proxy punches and volatile field connectivity.</text>
 
-  <!-- Impact metric -->
-  <text x="30" y="172" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="12" font-weight="700" letter-spacing="0.2" fill="#9A7328">300m GPS Fence  .  0% Offline Punch Loss</text>
+  <text x="34" y="156" font-family="Georgia, 'Times New Roman', serif" font-size="25" font-weight="700" fill="#9E721F">300m</text><text x="34" y="172" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9.8" fill="#82715D">GPS geofence</text><line x1="172" y1="132" x2="172" y2="172" stroke="#E5DAC8" stroke-width="1"/><text x="188" y="156" font-family="Georgia, 'Times New Roman', serif" font-size="25" font-weight="700" fill="#9E721F">0%</text><text x="188" y="172" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9.8" fill="#82715D">punch loss offline</text><line x1="326" y1="132" x2="326" y2="172" stroke="#E5DAC8" stroke-width="1"/><text x="342" y="156" font-family="Georgia, 'Times New Roman', serif" font-size="25" font-weight="700" fill="#9E721F">4-tier</text><text x="342" y="172" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9.8" fill="#82715D">RBAC security</text>
+  <rect x="34.0" y="186" width="73.2" height="24" rx="12" fill="#F3E8D1" stroke="#C39E56" stroke-width="0.8"/><text x="70.6" y="201.8" text-anchor="middle" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10" font-weight="700" fill="#524334">FastAPI</text><rect x="115.2" y="186" width="80.8" height="24" rx="12" fill="#F3E8D1" stroke="#C39E56" stroke-width="0.8"/><text x="155.6" y="201.8" text-anchor="middle" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10" font-weight="700" fill="#524334">React 19</text><rect x="204.0" y="186" width="96.0" height="24" rx="12" fill="#F3E8D1" stroke="#C39E56" stroke-width="0.8"/><text x="252.0" y="201.8" text-anchor="middle" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10" font-weight="700" fill="#524334">PostgreSQL</text><rect x="308.0" y="186" width="88.4" height="24" rx="12" fill="#F3E8D1" stroke="#C39E56" stroke-width="0.8"/><text x="352.2" y="201.8" text-anchor="middle" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10" font-weight="700" fill="#524334">IndexedDB</text>
 
-  <!-- Quiet hairline footer -->
-  <line x1="30" y1="188" x2="402" y2="188" stroke="#E8E0D4" stroke-width="1"/>
-  <text x="30" y="212" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11" fill="#8A7D6E">FastAPI  .  React 19  .  PostgreSQL</text>
-  <text x="402" y="212" text-anchor="end" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11.8" font-weight="600" fill="#191410">Case Study</text>
+  <!-- Vertical separator -->
+  <line x1="534" y1="24" x2="534" y2="202" stroke="#E5DAC8" stroke-width="1"/>
+
+  <!-- Right column: custom glowing architecture flow diagram -->
+  <path d="M 694 74 H 720" fill="none" stroke="#C39E56" stroke-width="1.4" opacity="0.72"/><circle r="3" fill="#C99630"><animateMotion dur="2.4s" repeatCount="indefinite" path="M 694 74 H 720"/></circle><path d="M 788 100 V 126" fill="none" stroke="#C39E56" stroke-width="1.4" opacity="0.72"/><circle r="3" fill="#C99630"><animateMotion dur="2.8s" repeatCount="indefinite" path="M 788 100 V 126"/></circle><path d="M 720 152 H 694" fill="none" stroke="#C39E56" stroke-width="1.4" opacity="0.72"/><circle r="3" fill="#C99630"><animateMotion dur="3.2s" repeatCount="indefinite" path="M 720 152 H 694"/></circle><rect x="558" y="48" width="136" height="52" rx="10" fill="#FFFFFF" stroke="#9E721F" stroke-width="1.1"/><text x="626.0" y="70" text-anchor="middle" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.8" font-weight="700" fill="#1A130D">GPS + Selfie</text><text x="626.0" y="87" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="10.4" fill="#82715D">Mobile PWA</text><rect x="720" y="48" width="136" height="52" rx="10" fill="#FFFFFF" stroke="#C39E56" stroke-width="1.1"/><text x="788.0" y="70" text-anchor="middle" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.8" font-weight="700" fill="#1A130D">Haversine</text><text x="788.0" y="87" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="10.4" fill="#82715D">300m Fence</text><rect x="720" y="126" width="136" height="52" rx="10" fill="#FFFFFF" stroke="#C39E56" stroke-width="1.1"/><text x="788.0" y="148" text-anchor="middle" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.8" font-weight="700" fill="#1A130D">Offline Queue</text><text x="788.0" y="165" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="10.4" fill="#82715D">IndexedDB</text><rect x="558" y="126" width="136" height="52" rx="10" fill="#EFE5D4" stroke="#9E721F" stroke-width="1.1"/><text x="626.0" y="148" text-anchor="middle" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.8" font-weight="700" fill="#1A130D">FastAPI + PG</text><text x="626.0" y="165" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="10.4" fill="#82715D">Payroll API</text>
 </svg>

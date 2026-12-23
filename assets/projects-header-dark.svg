@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="62" viewBox="0 0 880 62" role="img" aria-label="02 Featured Projects">
+  <text x="4" y="20" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.8" font-weight="700" letter-spacing="1.6" fill="#DFB861">02  PROJECTS</text>
+  <text x="4" y="54" font-family="Georgia, 'Times New Roman', serif" font-size="32" font-weight="700" fill="#FAF4EA">Things I&apos;ve <tspan font-style="italic" fill="#DFB861">shipped.</tspan></text>
+  <line x1="322" y1="45" x2="876" y2="45" stroke="#2A2218" stroke-width="1"/>
+  <text x="876" y="34" text-anchor="end" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.2" fill="#8C7F6D">5+ PROJECTS  .  3 LIVE APPS</text>
+</svg>
