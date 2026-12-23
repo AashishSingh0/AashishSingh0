@@ -1,7 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="880" height="72" viewBox="0 0 880 72" role="img" aria-label="Footer divider for Rahul Kumar Mahato">
-  <rect x="0.75" y="0.75" width="878.5" height="70.5" rx="16" fill="#FAF7F2" stroke="#DDD2BE" stroke-width="1.2"/>
-  <rect x="26" y="31.5" width="9" height="9" rx="2" fill="#C89E4F"><animate attributeName="fill" values="#C89E4F;#60410F;#C89E4F" dur="3s" begin="0.0s" repeatCount="indefinite"/></rect><rect x="38" y="31.5" width="9" height="9" rx="2" fill="#9D7323"><animate attributeName="fill" values="#C89E4F;#60410F;#C89E4F" dur="3s" begin="0.4s" repeatCount="indefinite"/></rect><rect x="50" y="31.5" width="9" height="9" rx="2" fill="#60410F"><animate attributeName="fill" values="#C89E4F;#60410F;#C89E4F" dur="3s" begin="0.8s" repeatCount="indefinite"/></rect>
-  <text x="72" y="42" font-family="Georgia, 'Times New Roman', serif" font-size="19" font-weight="700" fill="#1D150E">Rahul Kumar Mahato</text>
-  <text x="452.0" y="40.5" text-anchor="middle" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11.8" font-weight="700" letter-spacing="1.0" fill="#7A6A57">VTU CSE &apos;27  |  BANGALORE</text>
-  <text x="854" y="40.5" text-anchor="end" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11.4" font-weight="700" fill="#926A1F">AUTO-UPDATED DAILY</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="56" viewBox="0 0 880 56" role="img" aria-label="Footer for Rahul Kumar Mahato">
+  <line x1="0" y1="0.8" x2="880" y2="0.8" stroke="#E8E0D4" stroke-width="1.1"/>
+  <text x="4" y="36" font-family="Georgia, 'Times New Roman', serif" font-size="16" font-weight="700" fill="#191410">Rahul Kumar Mahato</text>
+  <text x="440.0" y="35" text-anchor="middle" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11" letter-spacing="1.0" fill="#8A7D6E">VTU CSE &apos;27  .  BANGALORE</text>
+  <text x="876" y="35" text-anchor="end" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.8" font-weight="600" fill="#9A7328">UPDATED DAILY</text>
 </svg>

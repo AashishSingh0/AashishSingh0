@@ -8,27 +8,13 @@
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/section-metrics-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="./assets/section-metrics-light.svg">
-    <img alt="01 Engineering Metrics" src="./assets/section-metrics-light.svg" width="100%">
-  </picture>
-</p>
-
-<p align="center">
-  <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/bento-dark.svg">
     <source media="(prefers-color-scheme: light)" srcset="./assets/bento-light.svg">
-    <img alt="GitHub engineering metrics, streaks, activity rhythm, and recent activity" src="./assets/bento-light.svg" width="100%">
+    <img alt="GitHub engineering metrics, language mix, and recent activity" src="./assets/bento-light.svg" width="100%">
   </picture>
 </p>
 
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/section-projects-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="./assets/section-projects-light.svg">
-    <img alt="02 Featured Projects" src="./assets/section-projects-light.svg" width="100%">
-  </picture>
-</p>
+### Featured Projects
 
 <table>
   <tr>
@@ -75,25 +61,9 @@
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/section-activity-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="./assets/section-activity-light.svg">
-    <img alt="03 Contribution Landscape" src="./assets/section-activity-light.svg" width="100%">
-  </picture>
-</p>
-
-<p align="center">
-  <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/contrib-3d-dark.svg">
     <source media="(prefers-color-scheme: light)" srcset="./assets/contrib-3d-light.svg">
-    <img alt="Animated 52-week contribution-square heatmap for AashishSingh0" src="./assets/contrib-3d-light.svg" width="100%">
-  </picture>
-</p>
-
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/section-stack-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="./assets/section-stack-light.svg">
-    <img alt="04 Technical Stack" src="./assets/section-stack-light.svg" width="100%">
+    <img alt="52-week GitHub contribution heatmap for AashishSingh0" src="./assets/contrib-3d-light.svg" width="100%">
   </picture>
 </p>
 
@@ -109,7 +79,7 @@
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/footer-dark.svg">
     <source media="(prefers-color-scheme: light)" srcset="./assets/footer-light.svg">
-    <img alt="Rahul Kumar Mahato footer banner" src="./assets/footer-light.svg" width="100%">
+    <img alt="Rahul Kumar Mahato footer" src="./assets/footer-light.svg" width="100%">
   </picture>
 </p>
 

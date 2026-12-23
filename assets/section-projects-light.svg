@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="880" height="56" viewBox="0 0 880 56" role="img" aria-label="FEATURED PROJECTS">
-  <rect x="0" y="13" width="38" height="28" rx="7" fill="#F1E8D5" stroke="#D4BE96" stroke-width="1.2"/>
-  <text x="19" y="31.5" text-anchor="middle" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="12.5" font-weight="700" fill="#926A1F">02</text>
-  <text x="52" y="32.5" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="15.5" font-weight="700" letter-spacing="1.5" fill="#1D150E">FEATURED PROJECTS</text>
-  <rect x="352" y="22.5" width="9.8" height="9.8" rx="2.2" fill="#C89E4F"><animate attributeName="fill" values="#DFC698;#60410F;#DFC698" dur="2.8s" begin="0.0s" repeatCount="indefinite"/></rect><rect x="365" y="22.5" width="9.8" height="9.8" rx="2.2" fill="#C89E4F"><animate attributeName="fill" values="#DFC698;#60410F;#DFC698" dur="2.8s" begin="0.28s" repeatCount="indefinite"/></rect><rect x="378" y="22.5" width="9.8" height="9.8" rx="2.2" fill="#C89E4F"><animate attributeName="fill" values="#DFC698;#60410F;#DFC698" dur="2.8s" begin="0.56s" repeatCount="indefinite"/></rect><rect x="391" y="22.5" width="9.8" height="9.8" rx="2.2" fill="#C89E4F"><animate attributeName="fill" values="#DFC698;#60410F;#DFC698" dur="2.8s" begin="0.84s" repeatCount="indefinite"/></rect><rect x="404" y="22.5" width="9.8" height="9.8" rx="2.2" fill="#C89E4F"><animate attributeName="fill" values="#DFC698;#60410F;#DFC698" dur="2.8s" begin="1.12s" repeatCount="indefinite"/></rect>
-  <line x1="424" y1="27.5" x2="584" y2="27.5" stroke="#C5B498" stroke-width="1.2"/>
-  <rect x="583" y="24" width="7" height="7" rx="1.6" fill="#926A1F"/>
-  <text x="878" y="32" text-anchor="end" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="13.8" font-weight="500" fill="#7A6A57">Live systems, IoT &amp; core builds</text>
-</svg>

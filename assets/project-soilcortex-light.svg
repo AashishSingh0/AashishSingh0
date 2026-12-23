@@ -1,34 +1,35 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="432" height="266" viewBox="0 0 432 266" role="img" aria-label="SoilCortex project card">
+<svg xmlns="http://www.w3.org/2000/svg" width="432" height="232" viewBox="0 0 432 232" role="img" aria-label="SoilCortex project card">
   <defs>
     <clipPath id="proj-soilcortex-light-clip">
-      <rect x="1" y="1" width="430" height="264" rx="18"/>
+      <rect x="0.75" y="0.75" width="430.5" height="230.5" rx="20"/>
     </clipPath>
-    <radialGradient id="proj-soilcortex-light-wash" cx="92%" cy="18%" r="58%">
-      <stop offset="0%" stop-color="#D4AE5D" stop-opacity="0.18"/>
-      <stop offset="100%" stop-color="#D4AE5D" stop-opacity="0"/>
+    <radialGradient id="proj-soilcortex-light-wash" cx="95%" cy="0%" r="60%">
+      <stop offset="0%" stop-color="#D9B972" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#D9B972" stop-opacity="0"/>
     </radialGradient>
   </defs>
 
   <g clip-path="url(#proj-soilcortex-light-clip)">
-    <rect x="0" y="0" width="432" height="266" fill="#FAF7F2"/>
-    <rect x="0" y="0" width="432" height="266" fill="url(#proj-soilcortex-light-wash)"/>
-    <rect x="22" y="0" width="68" height="4" rx="2" fill="#926A1F"/>
+    <rect x="0" y="0" width="432" height="232" fill="#FFFFFF"/>
+    <rect x="0" y="0" width="432" height="232" fill="url(#proj-soilcortex-light-wash)"/>
   </g>
-  <rect x="0.75" y="0.75" width="430.5" height="264.5" rx="18" fill="none" stroke="#DDD2BE" stroke-width="1.4"/>
+  <rect x="0.75" y="0.75" width="430.5" height="230.5" rx="20" fill="none" stroke="#E5DDD0" stroke-width="1.2"/>
 
-  <text x="22" y="38" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11.6" font-weight="700" letter-spacing="0.8" fill="#926A1F">02  |  IOT &amp; ML</text>
-  <rect x="304.0" y="19" width="106.0" height="27" rx="7" fill="#FFFDF9" stroke="#926A1F" stroke-width="1.1"/>
-  <text x="357.0" y="36.5" text-anchor="middle" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.8" font-weight="700" letter-spacing="0.5" fill="#926A1F">LIVE + IOT</text>
+  <!-- Quiet eyebrow & status dot -->
+  <text x="30" y="38" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11" font-weight="600" letter-spacing="1.0" fill="#8A7D6E">02  .  IOT &amp; APPLIED ML</text>
+  <circle cx="320.0" cy="34" r="3.4" fill="#22694A"/>
+  <text x="402" y="38" text-anchor="end" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.4" font-weight="700" letter-spacing="0.8" fill="#22694A">LIVE + IOT</text>
 
-  <text x="22" y="88" font-family="Georgia, 'Times New Roman', serif" font-size="30" font-weight="700" fill="#1D150E">SoilCortex</text>
-  <text x="22" y="119" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="15.2" font-weight="500" fill="#504133">RS485 Modbus soil telemetry,</text>
-  <text x="22" y="141" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="15.2" font-weight="500" fill="#504133">crop ML &amp; 8-language voice AI.</text>
+  <!-- Large confident title & description -->
+  <text x="30" y="84" font-family="Georgia, 'Times New Roman', serif" font-size="31" font-weight="700" letter-spacing="-0.5" fill="#191410">SoilCortex</text>
+  <text x="30" y="116" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="14.8" fill="#55493C">RS485 Modbus soil telemetry paired with crop</text>
+  <text x="30" y="138" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="14.8" fill="#55493C">ML, leaf disease vision, and voice guidance.</text>
 
-  <g><rect x="326.0" y="62.0" width="11.4" height="11.4" rx="2.4" fill="#EFE8DC"/><rect x="339.9" y="62.0" width="11.4" height="11.4" rx="2.4" fill="#EFE8DC"/><rect x="353.8" y="62.0" width="11.4" height="11.4" rx="2.4" fill="#EFE8DC"/><rect x="367.7" y="62.0" width="11.4" height="11.4" rx="2.4" fill="#9D7323"><animate attributeName="fill" values="#9D7323;#60410F;#9D7323" dur="3.6s" begin="0.66s" repeatCount="indefinite"/></rect><rect x="381.6" y="62.0" width="11.4" height="11.4" rx="2.4" fill="#EFE8DC"/><rect x="395.5" y="62.0" width="11.4" height="11.4" rx="2.4" fill="#EFE8DC"/><rect x="326.0" y="75.9" width="11.4" height="11.4" rx="2.4" fill="#EFE8DC"/><rect x="339.9" y="75.9" width="11.4" height="11.4" rx="2.4" fill="#EFE8DC"/><rect x="353.8" y="75.9" width="11.4" height="11.4" rx="2.4" fill="#9D7323"><animate attributeName="fill" values="#9D7323;#60410F;#9D7323" dur="3.6s" begin="0.66s" repeatCount="indefinite"/></rect><rect x="367.7" y="75.9" width="11.4" height="11.4" rx="2.4" fill="#9D7323"><animate attributeName="fill" values="#9D7323;#60410F;#9D7323" dur="3.6s" begin="0.88s" repeatCount="indefinite"/></rect><rect x="381.6" y="75.9" width="11.4" height="11.4" rx="2.4" fill="#EFE8DC"/><rect x="395.5" y="75.9" width="11.4" height="11.4" rx="2.4" fill="#EFE8DC"/><rect x="326.0" y="89.8" width="11.4" height="11.4" rx="2.4" fill="#9D7323"><animate attributeName="fill" values="#9D7323;#60410F;#9D7323" dur="3.6s" begin="0.44s" repeatCount="indefinite"/></rect><rect x="339.9" y="89.8" width="11.4" height="11.4" rx="2.4" fill="#9D7323"><animate attributeName="fill" values="#9D7323;#60410F;#9D7323" dur="3.6s" begin="0.66s" repeatCount="indefinite"/></rect><rect x="353.8" y="89.8" width="11.4" height="11.4" rx="2.4" fill="#9D7323"><animate attributeName="fill" values="#9D7323;#60410F;#9D7323" dur="3.6s" begin="0.88s" repeatCount="indefinite"/></rect><rect x="367.7" y="89.8" width="11.4" height="11.4" rx="2.4" fill="#EFE8DC"/><rect x="381.6" y="89.8" width="11.4" height="11.4" rx="2.4" fill="#9D7323"><animate attributeName="fill" values="#9D7323;#60410F;#9D7323" dur="3.6s" begin="1.32s" repeatCount="indefinite"/></rect><rect x="395.5" y="89.8" width="11.4" height="11.4" rx="2.4" fill="#9D7323"><animate attributeName="fill" values="#9D7323;#60410F;#9D7323" dur="3.6s" begin="1.54s" repeatCount="indefinite"/></rect><rect x="326.0" y="103.7" width="11.4" height="11.4" rx="2.4" fill="#EFE8DC"/><rect x="339.9" y="103.7" width="11.4" height="11.4" rx="2.4" fill="#EFE8DC"/><rect x="353.8" y="103.7" width="11.4" height="11.4" rx="2.4" fill="#9D7323"><animate attributeName="fill" values="#9D7323;#60410F;#9D7323" dur="3.6s" begin="1.1s" repeatCount="indefinite"/></rect><rect x="367.7" y="103.7" width="11.4" height="11.4" rx="2.4" fill="#EFE8DC"/><rect x="381.6" y="103.7" width="11.4" height="11.4" rx="2.4" fill="#9D7323"><animate attributeName="fill" values="#9D7323;#60410F;#9D7323" dur="3.6s" begin="1.54s" repeatCount="indefinite"/></rect><rect x="395.5" y="103.7" width="11.4" height="11.4" rx="2.4" fill="#EFE8DC"/><rect x="326.0" y="117.6" width="11.4" height="11.4" rx="2.4" fill="#EFE8DC"/><rect x="339.9" y="117.6" width="11.4" height="11.4" rx="2.4" fill="#EFE8DC"/><rect x="353.8" y="117.6" width="11.4" height="11.4" rx="2.4" fill="#EFE8DC"/><rect x="367.7" y="117.6" width="11.4" height="11.4" rx="2.4" fill="#9D7323"><animate attributeName="fill" values="#9D7323;#60410F;#9D7323" dur="3.6s" begin="1.54s" repeatCount="indefinite"/></rect><rect x="381.6" y="117.6" width="11.4" height="11.4" rx="2.4" fill="#9D7323"><animate attributeName="fill" values="#9D7323;#60410F;#9D7323" dur="3.6s" begin="1.76s" repeatCount="indefinite"/></rect><rect x="395.5" y="117.6" width="11.4" height="11.4" rx="2.4" fill="#EFE8DC"/><rect x="326.0" y="131.5" width="11.4" height="11.4" rx="2.4" fill="#9D7323"><animate attributeName="fill" values="#9D7323;#60410F;#9D7323" dur="3.6s" begin="1.1s" repeatCount="indefinite"/></rect><rect x="339.9" y="131.5" width="11.4" height="11.4" rx="2.4" fill="#9D7323"><animate attributeName="fill" values="#9D7323;#60410F;#9D7323" dur="3.6s" begin="1.32s" repeatCount="indefinite"/></rect><rect x="353.8" y="131.5" width="11.4" height="11.4" rx="2.4" fill="#9D7323"><animate attributeName="fill" values="#9D7323;#60410F;#9D7323" dur="3.6s" begin="1.54s" repeatCount="indefinite"/></rect><rect x="367.7" y="131.5" width="11.4" height="11.4" rx="2.4" fill="#9D7323"><animate attributeName="fill" values="#9D7323;#60410F;#9D7323" dur="3.6s" begin="1.76s" repeatCount="indefinite"/></rect><rect x="381.6" y="131.5" width="11.4" height="11.4" rx="2.4" fill="#9D7323"><animate attributeName="fill" values="#9D7323;#60410F;#9D7323" dur="3.6s" begin="1.98s" repeatCount="indefinite"/></rect><rect x="395.5" y="131.5" width="11.4" height="11.4" rx="2.4" fill="#9D7323"><animate attributeName="fill" values="#9D7323;#60410F;#9D7323" dur="3.6s" begin="2.2s" repeatCount="indefinite"/></rect></g>
+  <!-- Impact metric -->
+  <text x="30" y="172" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="12" font-weight="700" letter-spacing="0.2" fill="#9A7328">99.5% RF Accuracy  .  8 Voice Languages</text>
 
-  <line x1="22" y1="164" x2="410" y2="164" stroke="#DDD2BE" stroke-width="1.1"/>
-  <text x="22" y="193" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="13.2" font-weight="700" letter-spacing="0.2" fill="#926A1F">99.5% RF Acc  |  8 Languages</text>
-
-  <rect x="22.0" y="212" width="72.8" height="31" rx="7" fill="#F1E8D5" stroke="#D4BE96" stroke-width="1"/><text x="58.4" y="231.5" text-anchor="middle" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11.6" font-weight="700" fill="#504133">Python</text><rect x="102.8" y="212" width="125.6" height="31" rx="7" fill="#F1E8D5" stroke="#D4BE96" stroke-width="1"/><text x="165.6" y="231.5" text-anchor="middle" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11.6" font-weight="700" fill="#504133">Scikit-Learn</text><rect x="236.4" y="212" width="72.8" height="31" rx="7" fill="#F1E8D5" stroke="#D4BE96" stroke-width="1"/><text x="272.8" y="231.5" text-anchor="middle" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11.6" font-weight="700" fill="#504133">OpenCV</text>
-  <text x="410" y="231.5" text-anchor="end" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11.2" font-weight="700" fill="#7A6A57">Case Study</text>
+  <!-- Quiet hairline footer -->
+  <line x1="30" y1="188" x2="402" y2="188" stroke="#E8E0D4" stroke-width="1"/>
+  <text x="30" y="212" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11" fill="#8A7D6E">Python  .  Scikit-Learn  .  OpenCV</text>
+  <text x="402" y="212" text-anchor="end" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11.8" font-weight="600" fill="#191410">Case Study</text>
 </svg>
