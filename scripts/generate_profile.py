@@ -24,6 +24,7 @@ import json
 import math
 import os
 import random
+import re
 import sys
 import urllib.error
 import urllib.request
@@ -1060,10 +1061,10 @@ def render_commit_log(data, theme_name):
     notice_svg = ""
     if not is_sample and active_days < 10 and int(data.get("restricted_contributions") or 0) == 0:
         notice_svg = (
-            f'<rect x="76" y="206" width="600" height="62" rx="12" fill="{t["card"]}" stroke="{t["border_accent"]}" stroke-width="1" opacity="0.94"/>'
+            f'<rect x="76" y="206" width="668" height="62" rx="12" fill="{t["card"]}" stroke="{t["border_accent"]}" stroke-width="1" opacity="0.94"/>'
             f'<rect x="92" y="222" width="8" height="8" rx="2" fill="{t["accent"]}"/>'
-            f'<text x="110" y="230" font-family="{FONT_MONO}" font-size="11" font-weight="700" fill="{t["ink"]}">Public-only GitHub feed connected ({total_contrib} commits/events visible).</text>'
-            f'<text x="110" y="252" font-family="{FONT_SANS}" font-size="11.6" fill="{t["ink_muted"]}">Add read-only secret PROFILE_GH_TOKEN (read:user) to light up private history anonymously.</text>'
+            f'<text x="110" y="230" font-family="{FONT_MONO}" font-size="11" font-weight="700" fill="{t["ink"]}">Only public activity visible right now ({total_contrib} contributions).</text>'
+            f'<text x="110" y="252" font-family="{FONT_SANS}" font-size="11.4" fill="{t["ink_muted"]}">Enable &quot;Include private contributions on my profile&quot; in GitHub Settings (keeps repos private).</text>'
         )
 
     swatches = []
@@ -1184,6 +1185,79 @@ def write_asset(filename, content):
     return path
 
 
+def fetch_profile_calendar_fallback(username):
+    """Fetch anonymous contribution counts from GitHub's public profile calendar HTML.
+
+    Includes anonymous private contributions whenever the user enables
+    "Include private contributions on my profile" in GitHub settings, with zero
+    private repository names ever exposed.
+    """
+    url = f"https://github.com/users/{username}/contributions"
+    req = urllib.request.Request(
+        url,
+        headers={"User-Agent": "AashishSingh0-profile-generator/8.0"},
+        method="GET",
+    )
+    with urllib.request.urlopen(req, timeout=20) as resp:
+        page = resp.read().decode("utf-8", errors="replace")
+
+    id_to_date = {}
+    for m in re.finditer(r'<td\b([^>]+)>', page):
+        attrs = m.group(1)
+        dm = re.search(r'data-date="(\d{4}-\d{2}-\d{2})"', attrs)
+        im = re.search(r'id="([^"]+)"', attrs)
+        if dm and im:
+            id_to_date[im.group(1)] = dm.group(1)
+
+    counts_by_date = {d: 0 for d in id_to_date.values()}
+    for m in re.finditer(r'<tool-tip\b[^>]*for="([^"]+)"[^>]*>([^<]+)</tool-tip>', page):
+        cid, text = m.group(1), m.group(2).strip()
+        date_str = id_to_date.get(cid)
+        if not date_str:
+            continue
+        cm = re.match(r"(\d+)\s+contribution", text, re.IGNORECASE)
+        counts_by_date[date_str] = int(cm.group(1)) if cm else 0
+
+    days = []
+    for date_str in sorted(counts_by_date):
+        dt_obj = dt.date.fromisoformat(date_str)
+        days.append(
+            {
+                "date": date_str,
+                "count": counts_by_date[date_str],
+                "weekday": (dt_obj.weekday() + 1) % 7,
+            }
+        )
+    return days
+
+
+def merge_anonymous_calendar_if_higher(data, username):
+    """If GraphQL token lacked private visibility, adopt higher anonymous profile counts."""
+    if os.environ.get("PROFILE_GH_TOKEN"):
+        return data
+    try:
+        anon_days = fetch_profile_calendar_fallback(username)
+    except (urllib.error.URLError, urllib.error.HTTPError, TimeoutError, ValueError):
+        return data
+    anon_total = sum(d["count"] for d in anon_days)
+    if anon_total <= int(data.get("total_contributions") or 0):
+        return data
+    stats = compute_calendar_stats(anon_days)
+    private_delta = max(0, anon_total - int(data.get("total_contributions") or 0))
+    data["calendar_days"] = anon_days
+    data["total_contributions"] = anon_total
+    data["restricted_contributions"] = int(data.get("restricted_contributions") or 0) + private_delta
+    data["current_streak"] = stats["current_streak"]
+    data["longest_streak"] = stats["longest_streak"]
+    data["active_days"] = stats["active_days"]
+    data["peak_count"] = stats["peak_count"]
+    data["peak_date"] = stats["peak_date"]
+    data["weekday_mon_sun"] = stats["weekday_mon_sun"]
+    data["best_weekday"] = stats["best_weekday"]
+    data["total_days"] = stats["total_days"]
+    return data
+
+
 def resolve_profile_data(username, offline=False, strict=False):
     if offline:
         return load_sample_data()
@@ -1195,7 +1269,8 @@ def resolve_profile_data(username, offline=False, strict=False):
         return load_sample_data()
     try:
         user = graphql_request(token, username)
-        return transform_graphql_user(user, username)
+        data = transform_graphql_user(user, username)
+        return merge_anonymous_calendar_if_higher(data, username)
     except (urllib.error.URLError, urllib.error.HTTPError, RuntimeError, TimeoutError, json.JSONDecodeError) as exc:
         if strict:
             raise
