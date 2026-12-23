@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="356" viewBox="0 0 880 356" role="img" aria-label="Rahul Kumar Mahato, Software Engineer, VTU CSE 27, Bangalore">
+  <defs>
+    <clipPath id="hero7-light-clip">
+      <rect x="0.75" y="0.75" width="878.5" height="354.5" rx="20"/>
+    </clipPath>
+    <linearGradient id="hero7-light-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFDFD"/>
+      <stop offset="52%" stop-color="#F7E5EC"/>
+      <stop offset="100%" stop-color="#ECCAD8"/>
+    </linearGradient>
+    <radialGradient id="hero7-light-aura" cx="79%" cy="46%" r="50%">
+      <stop offset="0%" stop-color="#E54B83" stop-opacity="0.42"/>
+      <stop offset="52%" stop-color="#E54B83" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#E54B83" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="hero7-light-dots" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="0.95" fill="#D42A68" opacity="0.16"/>
+    </pattern>
+    <linearGradient id="hero7-light-sheen" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#A3194B" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#D42A68" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#A3194B" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <g clip-path="url(#hero7-light-clip)">
+    <rect x="0" y="0" width="880" height="356" fill="url(#hero7-light-bg)"/>
+    <rect x="0" y="0" width="880" height="356" fill="url(#hero7-light-dots)"/>
+    <rect x="0" y="0" width="880" height="356" fill="url(#hero7-light-aura)">
+      <animate attributeName="opacity" values="0.78;1;0.78" dur="5.8s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="-260" y="352.5" width="260" height="3.5" fill="url(#hero7-light-sheen)">
+      <animate attributeName="x" values="-260;880" dur="6.8s" repeatCount="indefinite"/>
+    </rect>
+  </g>
+  <rect x="0.75" y="0.75" width="878.5" height="354.5" rx="20" fill="none" stroke="#C94777" stroke-width="1.2" opacity="0.82"/>
+
+  <!-- Status eyebrow with Reel 2 square bullet -->
+  <rect x="52" y="44" width="9" height="9" rx="2" fill="#A3194B">
+    <animate attributeName="opacity" values="1;0.35;1" dur="2.2s" repeatCount="indefinite"/>
+  </rect>
+  <text x="70" y="52.5" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11.2" font-weight="700" letter-spacing="1.4" fill="#593042">OPEN TO SWE &amp; ML  .  @AASHISHSINGH0</text>
+
+  <!-- Reel 1 bold burgundy serif + italic display masthead -->
+  <text x="50" y="130" font-family="Georgia, 'Times New Roman', serif" font-size="58" font-weight="700" letter-spacing="-1.2" fill="#200C15">Rahul Kumar</text>
+  <text x="50" y="190" font-family="Georgia, 'Times New Roman', serif" font-size="58" font-style="italic" font-weight="700" letter-spacing="-1.0" fill="#A3194B">Mahato.</text>
+
+  <text x="52" y="226" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="12.2" font-weight="700" letter-spacing="1.15" fill="#593042">SOFTWARE ENGINEER  |  VTU CSE &apos;27  |  BANGALORE</text>
+  <text x="52" y="252" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="14.6" fill="#8A5E71">Engineering multi-tenant cloud platforms, offline PWAs, and edge AI systems.</text>
+
+  <text x="52" y="280" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11.4" font-weight="700" fill="#A3194B">CGPA 9.24   .   5+ PROJECTS   .   3 LIVE APPS</text>
+
+  <!-- Glowing solid pill buttons (Portfolio & Email only) -->
+  <rect x="52" y="296" width="138" height="34" rx="17" fill="#A3194B"/>
+  <text x="121" y="317.5" text-anchor="middle" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11.2" font-weight="700" letter-spacing="1.1" fill="#FFFFFF">PORTFOLIO</text>
+
+  <rect x="202" y="296" width="122" height="34" rx="17" fill="#FFFFFF" stroke="#C94777" stroke-width="1.15"/>
+  <text x="263" y="317.5" text-anchor="middle" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11.2" font-weight="700" letter-spacing="1.1" fill="#200C15">EMAIL</text>
+
+  <!-- Right-side glowing orbital portrait-frame + twinkling contribution squares -->
+  <g transform="translate(716, 174)">
+    <g><rect x="130.0" y="-4.0" width="8" height="8" rx="1.6" fill="#D2658D" opacity="0.72"><animate attributeName="opacity" values="0.25;0.95;0.25" dur="3.8s" begin="0.0s" repeatCount="indefinite"/></rect><rect x="117.2" y="54.6" width="7" height="7" rx="1.6" fill="#610D2C" opacity="0.72"><animate attributeName="opacity" values="0.25;0.95;0.25" dur="3.8s" begin="0.25s" repeatCount="indefinite"/></rect><rect x="80.0" y="101.3" width="7" height="7" rx="1.6" fill="#D2658D" opacity="0.72"><animate attributeName="opacity" values="0.25;0.95;0.25" dur="3.8s" begin="0.5s" repeatCount="indefinite"/></rect><rect x="23.1" y="114.9" width="8" height="8" rx="1.6" fill="#610D2C" opacity="0.72"><animate attributeName="opacity" values="0.25;0.95;0.25" dur="3.8s" begin="0.75s" repeatCount="indefinite"/></rect><rect x="-30.6" y="115.4" width="7" height="7" rx="1.6" fill="#D2658D" opacity="0.72"><animate attributeName="opacity" values="0.25;0.95;0.25" dur="3.8s" begin="1.0s" repeatCount="indefinite"/></rect><rect x="-70.8" y="80.9" width="7" height="7" rx="1.6" fill="#A61C4F" opacity="0.72"><animate attributeName="opacity" values="0.25;0.95;0.25" dur="3.8s" begin="1.25s" repeatCount="indefinite"/></rect><rect x="-112.9" y="49.9" width="6" height="6" rx="1.6" fill="#D2658D" opacity="0.72"><animate attributeName="opacity" values="0.25;0.95;0.25" dur="3.8s" begin="1.5s" repeatCount="indefinite"/></rect><rect x="-126.0" y="-4.0" width="8" height="8" rx="1.6" fill="#D2658D" opacity="0.72"><animate attributeName="opacity" values="0.25;0.95;0.25" dur="3.8s" begin="1.75s" repeatCount="indefinite"/></rect><rect x="-101.3" y="-50.9" width="8" height="8" rx="1.6" fill="#D2658D" opacity="0.72"><animate attributeName="opacity" values="0.25;0.95;0.25" dur="3.8s" begin="2.0s" repeatCount="indefinite"/></rect><rect x="-87.0" y="-108.3" width="7" height="7" rx="1.6" fill="#A61C4F" opacity="0.72"><animate attributeName="opacity" values="0.25;0.95;0.25" dur="3.8s" begin="2.25s" repeatCount="indefinite"/></rect><rect x="-27.0" y="-108.3" width="6" height="6" rx="1.6" fill="#D2658D" opacity="0.72"><animate attributeName="opacity" values="0.25;0.95;0.25" dur="3.8s" begin="2.5s" repeatCount="indefinite"/></rect><rect x="20.5" y="-108.8" width="7" height="7" rx="1.6" fill="#610D2C" opacity="0.72"><animate attributeName="opacity" values="0.25;0.95;0.25" dur="3.8s" begin="2.75s" repeatCount="indefinite"/></rect><rect x="64.3" y="-87.4" width="6" height="6" rx="1.6" fill="#610D2C" opacity="0.72"><animate attributeName="opacity" values="0.25;0.95;0.25" dur="3.8s" begin="3.0s" repeatCount="indefinite"/></rect><rect x="93.8" y="-50.4" width="7" height="7" rx="1.6" fill="#A61C4F" opacity="0.72"><animate attributeName="opacity" values="0.25;0.95;0.25" dur="3.8s" begin="3.25s" repeatCount="indefinite"/></rect></g>
+    <circle r="102" fill="none" stroke="#D42A68" stroke-width="1" stroke-dasharray="4 7" opacity="0.6">
+      <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="42s" repeatCount="indefinite"/>
+    </circle>
+    <g>
+      <circle r="84" fill="none" stroke="#A3194B" stroke-width="1.5" stroke-dasharray="140 200" opacity="0.82"/>
+      <circle cx="84" cy="0" r="4.5" fill="#D42A68"/>
+      <animateTransform attributeName="transform" type="rotate" from="360" to="0" dur="16s" repeatCount="indefinite"/>
+    </g>
+    <circle r="66" fill="#FFFFFF" stroke="#D42A68" stroke-width="1.8"/>
+    <text x="0" y="13" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="38" font-style="italic" font-weight="700" fill="#A3194B">RM</text>
+    <circle cx="52" cy="44" r="9" fill="#FFFFFF"/>
+    <circle cx="52" cy="44" r="5.5" fill="#1B7A50">
+      <animate attributeName="opacity" values="1;0.4;1" dur="2.1s" repeatCount="indefinite"/>
+    </circle>
+    <text x="0" y="150" text-anchor="middle" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9.6" font-weight="700" letter-spacing="1.4" fill="#8A5E71">BLR  .  INDIA</text>
+  </g>
+</svg>

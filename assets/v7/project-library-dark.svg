@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="226" viewBox="0 0 880 226" role="img" aria-label="Library Management project showcase card">
+  <defs>
+    <clipPath id="proj7-library-dark-clip">
+      <rect x="0.75" y="0.75" width="878.5" height="224.5" rx="18"/>
+    </clipPath>
+    <linearGradient id="proj7-library-dark-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#140B10"/>
+      <stop offset="65%" stop-color="#1D0E16"/>
+      <stop offset="100%" stop-color="#2A121F"/>
+    </linearGradient>
+    <radialGradient id="proj7-library-dark-glow" cx="84%" cy="50%" r="44%">
+      <stop offset="0%" stop-color="#FF2E74" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#FF2E74" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <g clip-path="url(#proj7-library-dark-clip)">
+    <rect x="0" y="0" width="880" height="226" fill="url(#proj7-library-dark-bg)"/>
+    <rect x="0" y="0" width="880" height="226" fill="url(#proj7-library-dark-glow)"/>
+    <rect x="0" y="0" width="5" height="226" fill="#F03878"/>
+  </g>
+  <rect x="0.75" y="0.75" width="878.5" height="224.5" rx="18" fill="none" stroke="#B8295E" stroke-width="1.1" opacity="0.78"/>
+
+  <text x="34" y="34" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.4" font-weight="700" letter-spacing="1.2" fill="#A17C8C">03  .  DATABASE ENGINEERING  .  MYSQL</text>
+  <circle cx="442" cy="30" r="3.6" fill="#FF6EA2"/>
+  <text x="452" y="34" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10" font-weight="700" letter-spacing="0.8" fill="#FF6EA2">MYSQL 3NF</text>
+
+  <text x="34" y="74" font-family="Georgia, 'Times New Roman', serif" font-size="34" font-style="italic" font-weight="700" fill="#FCF3F6">Library Management</text>
+  <text x="34" y="99" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="13.2" fill="#DFC2CE">Normalized relational RDBMS handling circulation,</text>
+  <text x="34" y="117" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="13.2" fill="#DFC2CE">membership tiers, penalty triggers, and audit logs.</text>
+
+  <text x="34" y="156" font-family="Georgia, 'Times New Roman', serif" font-size="25" font-weight="700" fill="#FF6EA2">3NF</text><text x="34" y="172" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9.8" fill="#A17C8C">normal form</text><line x1="172" y1="132" x2="172" y2="172" stroke="#351927" stroke-width="1"/><text x="188" y="156" font-family="Georgia, 'Times New Roman', serif" font-size="25" font-weight="700" fill="#FF6EA2">ACID</text><text x="188" y="172" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9.8" fill="#A17C8C">strict integrity</text><line x1="326" y1="132" x2="326" y2="172" stroke="#351927" stroke-width="1"/><text x="342" y="156" font-family="Georgia, 'Times New Roman', serif" font-size="25" font-weight="700" fill="#FF6EA2">SQL</text><text x="342" y="172" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9.8" fill="#A17C8C">auto triggers</text>
+  <rect x="34.0" y="186" width="68.0" height="24" rx="12" fill="#341222" stroke="#B8295E" stroke-width="0.9"/><text x="68.0" y="201.8" text-anchor="middle" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10" font-weight="700" fill="#DFC2CE">MySQL</text><rect x="110.0" y="186" width="80.8" height="24" rx="12" fill="#341222" stroke="#B8295E" stroke-width="0.9"/><text x="150.4" y="201.8" text-anchor="middle" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10" font-weight="700" fill="#DFC2CE">Triggers</text><rect x="198.8" y="186" width="96.0" height="24" rx="12" fill="#341222" stroke="#B8295E" stroke-width="0.9"/><text x="246.8" y="201.8" text-anchor="middle" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10" font-weight="700" fill="#DFC2CE">Procedures</text><rect x="302.8" y="186" width="80.8" height="24" rx="12" fill="#341222" stroke="#B8295E" stroke-width="0.9"/><text x="343.2" y="201.8" text-anchor="middle" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10" font-weight="700" fill="#DFC2CE">Indexing</text>
+
+  <line x1="534" y1="24" x2="534" y2="202" stroke="#351927" stroke-width="1"/>
+  <path d="M 694 74 H 720" fill="none" stroke="#B8295E" stroke-width="1.5" opacity="0.8"/><circle r="3.4" fill="#FF6EA2"><animateMotion dur="2.2s" repeatCount="indefinite" path="M 694 74 H 720"/></circle><path d="M 788 100 V 126" fill="none" stroke="#B8295E" stroke-width="1.5" opacity="0.8"/><circle r="3.4" fill="#FF6EA2"><animateMotion dur="2.6s" repeatCount="indefinite" path="M 788 100 V 126"/></circle><path d="M 720 152 H 694" fill="none" stroke="#B8295E" stroke-width="1.5" opacity="0.8"/><circle r="3.4" fill="#FF6EA2"><animateMotion dur="3.0s" repeatCount="indefinite" path="M 720 152 H 694"/></circle><rect x="558" y="48" width="136" height="52" rx="10" fill="#140B10" stroke="#FF6EA2" stroke-width="1.15"/><text x="626.0" y="70" text-anchor="middle" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.8" font-weight="700" fill="#FCF3F6">3NF Schema</text><text x="626.0" y="87" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="10.4" fill="#A17C8C">Core Entities</text><rect x="720" y="48" width="136" height="52" rx="10" fill="#140B10" stroke="#B8295E" stroke-width="1.15"/><text x="788.0" y="70" text-anchor="middle" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.8" font-weight="700" fill="#FCF3F6">FK Checks</text><text x="788.0" y="87" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="10.4" fill="#A17C8C">Constraints</text><rect x="720" y="126" width="136" height="52" rx="10" fill="#140B10" stroke="#B8295E" stroke-width="1.15"/><text x="788.0" y="148" text-anchor="middle" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.8" font-weight="700" fill="#FCF3F6">SQL Triggers</text><text x="788.0" y="165" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="10.4" fill="#A17C8C">Fine Engine</text><rect x="558" y="126" width="136" height="52" rx="10" fill="#2A121F" stroke="#FF6EA2" stroke-width="1.15"/><text x="626.0" y="148" text-anchor="middle" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.8" font-weight="700" fill="#FCF3F6">ACID Commit</text><text x="626.0" y="165" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="10.4" fill="#A17C8C">Audit Index</text>
+</svg>
