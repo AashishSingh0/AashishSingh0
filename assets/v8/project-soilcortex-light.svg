@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="232" viewBox="0 0 880 232" role="img" aria-label="SoilCortex project showcase card">
+  <defs>
+    <clipPath id="proj8-soilcortex-light-clip">
+      <rect x="0.75" y="0.75" width="878.5" height="230.5" rx="18"/>
+    </clipPath>
+    <linearGradient id="proj8-soilcortex-light-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="65%" stop-color="#FAF0F4"/>
+      <stop offset="100%" stop-color="#F2DCE5"/>
+    </linearGradient>
+    <radialGradient id="proj8-soilcortex-light-glow" cx="84%" cy="50%" r="44%">
+      <stop offset="0%" stop-color="#E54B83" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#E54B83" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <g clip-path="url(#proj8-soilcortex-light-clip)">
+    <rect x="0" y="0" width="880" height="232" fill="url(#proj8-soilcortex-light-bg)"/>
+    <rect x="0" y="0" width="880" height="232" fill="url(#proj8-soilcortex-light-glow)"/>
+    <rect x="0" y="0" width="5" height="232" fill="#A3194B"/>
+  </g>
+  <rect x="0.75" y="0.75" width="878.5" height="230.5" rx="18" fill="none" stroke="#C94777" stroke-width="1.1" opacity="0.78"/>
+
+  <text x="34" y="34" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.4" font-weight="700" letter-spacing="1.2" fill="#8A5E71">02  .  EDGE IOT  .  APPLIED ML  .  PRODUCTION</text>
+  <circle cx="442" cy="30" r="3.6" fill="#1B7A50"/>
+  <text x="452" y="34" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10" font-weight="700" letter-spacing="0.8" fill="#1B7A50">LIVE + HW</text>
+
+  <text x="34" y="74" font-family="Georgia, 'Times New Roman', serif" font-size="34" font-style="italic" font-weight="700" fill="#200C15">SoilCortex</text>
+  <text x="34" y="100" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="13.2" fill="#593042">7-in-1 RS485 Modbus NPK &amp; DHT11 telemetry with crop ML,</text>
+  <text x="34" y="118" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="13.2" fill="#593042">MobileNetV2 leaf diagnosis, and APMC Mandi ROI engine.</text>
+
+  <text x="34" y="158" font-family="Georgia, 'Times New Roman', serif" font-size="25" font-weight="700" fill="#A3194B">99.5%</text><text x="34" y="174" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9.8" fill="#8A5E71">RF crop accuracy</text><line x1="172" y1="134" x2="172" y2="174" stroke="#E8CFD9" stroke-width="1"/><text x="188" y="158" font-family="Georgia, 'Times New Roman', serif" font-size="25" font-weight="700" fill="#A3194B">7-in-1</text><text x="188" y="174" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9.8" fill="#8A5E71">Modbus sensors</text><line x1="326" y1="134" x2="326" y2="174" stroke="#E8CFD9" stroke-width="1"/><text x="342" y="158" font-family="Georgia, 'Times New Roman', serif" font-size="25" font-weight="700" fill="#A3194B">8</text><text x="342" y="174" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9.8" fill="#8A5E71">voice languages</text>
+  <rect x="34.0" y="189" width="61.2" height="24" rx="12" fill="#F6E2EA" stroke="#C94777" stroke-width="0.9"/><text x="64.6" y="204.8" text-anchor="middle" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9.8" font-weight="700" fill="#593042">Python</text><rect x="102.2" y="189" width="58.0" height="24" rx="12" fill="#F6E2EA" stroke="#C94777" stroke-width="0.9"/><text x="131.2" y="204.8" text-anchor="middle" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9.8" font-weight="700" fill="#593042">Flask</text><rect x="167.2" y="189" width="104.4" height="24" rx="12" fill="#F6E2EA" stroke="#C94777" stroke-width="0.9"/><text x="219.4" y="204.8" text-anchor="middle" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9.8" font-weight="700" fill="#593042">Scikit-Learn</text><rect x="278.6" y="189" width="61.2" height="24" rx="12" fill="#F6E2EA" stroke="#C94777" stroke-width="0.9"/><text x="309.2" y="204.8" text-anchor="middle" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9.8" font-weight="700" fill="#593042">OpenCV</text><rect x="346.8" y="189" width="61.2" height="24" rx="12" fill="#F6E2EA" stroke="#C94777" stroke-width="0.9"/><text x="377.4" y="204.8" text-anchor="middle" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9.8" font-weight="700" fill="#593042">Modbus</text>
+
+  <line x1="534" y1="24" x2="534" y2="208" stroke="#E8CFD9" stroke-width="1"/>
+  <path d="M 694 77 H 720" fill="none" stroke="#C94777" stroke-width="1.5" opacity="0.8"/><circle r="3.4" fill="#D42A68"><animateMotion dur="2.2s" repeatCount="indefinite" path="M 694 77 H 720"/></circle><path d="M 788 103 V 129" fill="none" stroke="#C94777" stroke-width="1.5" opacity="0.8"/><circle r="3.4" fill="#D42A68"><animateMotion dur="2.6s" repeatCount="indefinite" path="M 788 103 V 129"/></circle><path d="M 720 155 H 694" fill="none" stroke="#C94777" stroke-width="1.5" opacity="0.8"/><circle r="3.4" fill="#D42A68"><animateMotion dur="3.0s" repeatCount="indefinite" path="M 720 155 H 694"/></circle><rect x="558" y="51" width="136" height="52" rx="10" fill="#FFFFFF" stroke="#D42A68" stroke-width="1.15"/><text x="626.0" y="73" text-anchor="middle" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.8" font-weight="700" fill="#200C15">RS485 NPK</text><text x="626.0" y="90" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="10.4" fill="#8A5E71">Modbus RTU</text><rect x="720" y="51" width="136" height="52" rx="10" fill="#FFFFFF" stroke="#C94777" stroke-width="1.15"/><text x="788.0" y="73" text-anchor="middle" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.8" font-weight="700" fill="#200C15">AI Core API</text><text x="788.0" y="90" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="10.4" fill="#8A5E71">Flask Engine</text><rect x="720" y="129" width="136" height="52" rx="10" fill="#FFFFFF" stroke="#C94777" stroke-width="1.15"/><text x="788.0" y="151" text-anchor="middle" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.8" font-weight="700" fill="#200C15">RF + Vision</text><text x="788.0" y="168" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="10.4" fill="#8A5E71">MobileNetV2</text><rect x="558" y="129" width="136" height="52" rx="10" fill="#F2DCE5" stroke="#D42A68" stroke-width="1.15"/><text x="626.0" y="151" text-anchor="middle" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.8" font-weight="700" fill="#200C15">Voice UI</text><text x="626.0" y="168" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="10.4" fill="#8A5E71">8 Languages</text>
+</svg>

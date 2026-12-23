@@ -1,21 +1,23 @@
 #!/usr/bin/env python3
 """
-Generate dual-theme (Light / Dark) GitHub profile SVGs combining the exact
-visual aesthetics shown inside the laptop in both reference reels:
-  - Reel 1 (@srii_tech_): rich deep burgundy/wine velvet gradients, rose-crimson
-    glow, italic serif masthead, macOS terminal card, full-width project showcase
-    cards with big KPIs + glowing flow diagrams, 3x2 skills grid, commit log KPIs
-  - Reel 2 (@neev_buildss): vibrant crimson-square bullets, CLI command headers,
-    glowing square wave + peak highlight cluster on the heatmap, rising pixel-block
-    stats bars, and segmented animated "$ git push origin main" progress bar
+Generate rich, dual-theme (Light / Dark) burgundy-crimson GitHub profile SVGs
+for AashishSingh0 combining the visual aesthetics inside both reference reels:
+  - Hero: velvety burgundy gradient, italic serif masthead, glowing orbital RM frame
+  - 01 ABOUT: expanded macOS terminal + stacked primary/ecosystem language cards
+  - 02 PROJECTS: 4 full-width showcase cards with real metrics + animated flow diagrams
+  - 03 STACK: expanded 3x2 capability matrix (24 verified tools & competencies)
+  - 04 CREDENTIALS: education timeline (VTU 9.24) + NPTEL IIT certs + E-Cell Rank 133
+  - 05 COMMIT LOG: 52-week crimson heatmap with honest notice when public history is sparse
+  - FOOTER: anonymized recent activity + animated segmented "$ git push origin main" bar
 
-Outputs to assets/v7/ to bypass stale GitHub camo image caches immediately.
+Outputs to assets/v8/ so GitHub camo displays every update immediately.
 Pure Python standard library (zero pip dependencies).
 """
 
 from __future__ import annotations
 
 import argparse
+import base64
 import datetime as dt
 import html
 import json
@@ -29,8 +31,9 @@ from pathlib import Path
 
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
-ASSETS_DIR = ROOT_DIR / "assets" / "v7"
-SAMPLE_DATA_PATH = Path(__file__).resolve().parent / "sample_data.json"
+ASSETS_DIR = ROOT_DIR / "assets" / "v8"
+SCRIPTS_DIR = Path(__file__).resolve().parent
+SAMPLE_DATA_PATH = SCRIPTS_DIR / "sample_data.json"
 GRAPHQL_URL = "https://api.github.com/graphql"
 
 FONT_SERIF = "Georgia, 'Times New Roman', serif"
@@ -113,11 +116,11 @@ PROJECTS = [
         "is_live": True,
         "title": "Hajri",
         "desc_lines": [
-            "Multi-tenant attendance & workforce payroll SaaS solving",
-            "proxy punches and volatile field connectivity.",
+            "Multi-tenant attendance & payroll SaaS with 4-tier RBAC,",
+            "dual calendar (BS & AD), and 3-language localization.",
         ],
-        "kpis": [("300m", "GPS geofence"), ("0%", "punch loss offline"), ("4-tier", "RBAC security")],
-        "tags": ["FastAPI", "React 19", "PostgreSQL", "IndexedDB"],
+        "kpis": [("300m", "Haversine fence"), ("0%", "offline punch loss"), ("4-tier", "RBAC payroll")],
+        "tags": ["FastAPI", "React 19", "PostgreSQL", "IndexedDB", "JWT"],
         "flow": [("GPS + Selfie", "Mobile PWA"), ("Haversine", "300m Fence"), ("Offline Queue", "IndexedDB"), ("FastAPI + PG", "Payroll API")],
     },
     {
@@ -128,11 +131,11 @@ PROJECTS = [
         "is_live": True,
         "title": "SoilCortex",
         "desc_lines": [
-            "End-to-end agronomy platform pairing RS485 Modbus NPK",
-            "probes with crop ML, leaf vision, and voice guidance.",
+            "7-in-1 RS485 Modbus NPK & DHT11 telemetry with crop ML,",
+            "MobileNetV2 leaf diagnosis, and APMC Mandi ROI engine.",
         ],
         "kpis": [("99.5%", "RF crop accuracy"), ("7-in-1", "Modbus sensors"), ("8", "voice languages")],
-        "tags": ["Python", "Flask", "Scikit-Learn", "OpenCV"],
+        "tags": ["Python", "Flask", "Scikit-Learn", "OpenCV", "Modbus"],
         "flow": [("RS485 NPK", "Modbus RTU"), ("AI Core API", "Flask Engine"), ("RF + Vision", "MobileNetV2"), ("Voice UI", "8 Languages")],
     },
     {
@@ -143,11 +146,11 @@ PROJECTS = [
         "is_live": False,
         "title": "Library Management",
         "desc_lines": [
-            "Normalized relational RDBMS handling circulation,",
-            "membership tiers, penalty triggers, and audit logs.",
+            "Fully normalized 3NF RDBMS managing book circulation,",
+            "membership tiers, automated penalty triggers, and audits.",
         ],
         "kpis": [("3NF", "normal form"), ("ACID", "strict integrity"), ("SQL", "auto triggers")],
-        "tags": ["MySQL", "Triggers", "Procedures", "Indexing"],
+        "tags": ["MySQL", "Triggers", "Procedures", "Indexes", "XAMPP"],
         "flow": [("3NF Schema", "Core Entities"), ("FK Checks", "Constraints"), ("SQL Triggers", "Fine Engine"), ("ACID Commit", "Audit Index")],
     },
     {
@@ -158,22 +161,34 @@ PROJECTS = [
         "is_live": False,
         "title": "Desktop E-Learning",
         "desc_lines": [
-            "Multi-threaded desktop learning platform with clean",
-            "role separation, timed quizzes, and file persistence.",
+            "Multi-threaded Swing desktop learning app with role auth,",
+            "timed assessments, and background score serialization.",
         ],
         "kpis": [("MVC", "clean pattern"), ("Multi", "thread workers"), ("Swing", "desktop GUI")],
-        "tags": ["Java", "Java Swing", "OOP", "File I/O"],
+        "tags": ["Java", "Java Swing", "OOP", "Threads", "File I/O"],
         "flow": [("Swing Views", "Role UI"), ("MVC Ctrl", "Event Bus"), ("Worker Thread", "Quiz Timer"), ("File Persist", "Safe Scores")],
     },
 ]
 
 SKILL_CARDS = [
-    ("Python & Backend", "FastAPI  .  Flask  .  SQLAlchemy", "REST APIs  .  JWT Auth  .  RBAC"),
-    ("Frontend & Mobile", "React 19  .  Vite  .  Tailwind CSS", "JavaScript  .  IndexedDB  .  PWAs"),
-    ("Databases & SQL", "PostgreSQL  .  MySQL (3NF)", "Triggers  .  Procedures  .  Indexing"),
-    ("Applied ML & Vision", "Scikit-Learn  .  MobileNetV2", "OpenCV  .  NumPy  .  Pandas"),
-    ("Edge IoT & Hardware", "RS485 Modbus RTU  .  NPK Probes", "ThingSpeak  .  8-Lang Voice UI"),
-    ("Systems & Tooling", "Java  .  Java Swing  .  MVC", "Git  .  GitHub Actions  .  Linux"),
+    ("Python & Backend", "FastAPI  .  Flask  .  Node.js", "SQLAlchemy  .  REST APIs  .  JWT Auth"),
+    ("Frontend & Mobile", "React 19  .  Vite  .  Tailwind CSS", "JavaScript (ES6+)  .  IndexedDB  .  PWAs"),
+    ("Databases & Cloud", "PostgreSQL  .  MySQL  .  SQLite", "3NF  .  Triggers  .  ThingSpeak Cloud"),
+    ("Applied ML & Vision", "Scikit-Learn  .  Random Forest", "MobileNetV2  .  OpenCV  .  Pandas"),
+    ("Edge IoT & Systems", "RS485 Modbus RTU  .  NPK Probes", "Java  .  Java Swing  .  8-Lang Voice"),
+    ("Core CS & Tooling", "DSA  .  OOP  .  RBAC  .  Multi-Tenant", "Git  .  Actions  .  Postman  .  Linux"),
+]
+
+EDUCATION = [
+    ("2023 to 2027", "B.E. Computer Science & Engineering", "R R Institute of Technology (VTU), Bangalore", "CGPA 9.24 / 10"),
+    ("2021 to 2023", "Higher Secondary (+2 / PUC, PCMC)", "Xavier International School", "71.75% Aggregate"),
+    ("2021", "Secondary Education Examination (Class X)", "Education Home Higher Secondary School", "100% (4.0 GPA)"),
+]
+
+MILESTONES = [
+    ("IIT KANPUR  .  NPTEL", "Data Structures & Algorithms", "Elite Grade  .  12-week rigorous course (2025)"),
+    ("IIT MADRAS  .  NPTEL", "Python for Data Science", "Elite Grade  .  4-week intensive course (2026)"),
+    ("IIT BOMBAY E-CELL NETWORK", "Lead, RRIT E-Cell", "National Entrepreneurship Challenge Rank 133 (2025)"),
 ]
 
 FALLBACK_LANGUAGES = [
@@ -423,7 +438,7 @@ def graphql_request(token, username):
         headers={
             "Authorization": f"bearer {token}",
             "Content-Type": "application/json",
-            "User-Agent": "AashishSingh0-profile-generator/7.0",
+            "User-Agent": "AashishSingh0-profile-generator/8.0",
         },
         method="POST",
     )
@@ -570,11 +585,20 @@ def transform_graphql_user(user, username):
     }
 
 
+def load_avatar_data_uri(theme_name):
+    """Load local studio-blended portrait JPEG as an embedded SVG data URI."""
+    path = SCRIPTS_DIR / f"avatar-{theme_name}.jpg"
+    if not path.exists():
+        return ""
+    encoded = base64.b64encode(path.read_bytes()).decode("ascii")
+    return f"data:image/jpeg;base64,{encoded}"
+
+
 def render_hero(data, theme_name):
     t = THEMES[theme_name]
     w, h = 880, 356
-    uid = f"hero7-{theme_name}"
-    # Subtle floating contribution squares orbiting the halo (Reel 2 meets Reel 1)
+    uid = f"hero8-{theme_name}"
+    avatar_uri = load_avatar_data_uri(theme_name)
     rng = random.Random(202699)
     orbit_squares = []
     for i in range(14):
@@ -589,6 +613,19 @@ def render_hero(data, theme_name):
             f'<rect x="{ox - sz / 2:.1f}" y="{oy - sz / 2:.1f}" width="{sz}" height="{sz}" rx="1.6" fill="{col}" opacity="0.72">'
             f'<animate attributeName="opacity" values="0.25;0.95;0.25" dur="3.8s" begin="{delay}s" repeatCount="indefinite"/>'
             f"</rect>"
+        )
+    hi = t["accent_bright"] if theme_name == "dark" else t["accent"]
+    if avatar_uri:
+        portrait_inner = (
+            f'<clipPath id="{uid}-avatar-clip"><circle cx="0" cy="0" r="72"/></clipPath>'
+            f'<circle r="74" fill="{t["card"]}" stroke="{t["accent_bright"]}" stroke-width="2.2"/>'
+            f'<image href="{avatar_uri}" x="-72" y="-72" width="144" height="144" '
+            f'preserveAspectRatio="xMidYMid slice" clip-path="url(#{uid}-avatar-clip)"/>'
+        )
+    else:
+        portrait_inner = (
+            f'<circle r="72" fill="{t["card"]}" stroke="{t["accent_bright"]}" stroke-width="2"/>'
+            f'<text x="0" y="13" text-anchor="middle" font-family="{FONT_SERIF}" font-size="38" font-style="italic" font-weight="700" fill="{hi}">RM</text>'
         )
 
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="Rahul Kumar Mahato, Software Engineer, VTU CSE 27, Bangalore">
@@ -628,43 +665,38 @@ def render_hero(data, theme_name):
   </g>
   <rect x="0.75" y="0.75" width="{w - 1.5}" height="{h - 1.5}" rx="20" fill="none" stroke="{t["border_accent"]}" stroke-width="1.2" opacity="0.82"/>
 
-  <!-- Status eyebrow with Reel 2 square bullet -->
   <rect x="52" y="44" width="9" height="9" rx="2" fill="{t["accent"]}">
     <animate attributeName="opacity" values="1;0.35;1" dur="2.2s" repeatCount="indefinite"/>
   </rect>
   <text x="70" y="52.5" font-family="{FONT_MONO}" font-size="11.2" font-weight="700" letter-spacing="1.4" fill="{t["ink_secondary"]}">OPEN TO SWE &amp; ML  .  @{esc(data["username"].upper())}</text>
 
-  <!-- Reel 1 bold burgundy serif + italic display masthead -->
   <text x="50" y="130" font-family="{FONT_SERIF}" font-size="58" font-weight="700" letter-spacing="-1.2" fill="{t["ink"]}">Rahul Kumar</text>
-  <text x="50" y="190" font-family="{FONT_SERIF}" font-size="58" font-style="italic" font-weight="700" letter-spacing="-1.0" fill="{t["accent_bright"] if theme_name == 'dark' else t['accent']}">Mahato.</text>
+  <text x="50" y="190" font-family="{FONT_SERIF}" font-size="58" font-style="italic" font-weight="700" letter-spacing="-1.0" fill="{hi}">Mahato.</text>
 
   <text x="52" y="226" font-family="{FONT_MONO}" font-size="12.2" font-weight="700" letter-spacing="1.15" fill="{t["ink_secondary"]}">SOFTWARE ENGINEER  |  VTU CSE &apos;27  |  BANGALORE</text>
-  <text x="52" y="252" font-family="{FONT_SANS}" font-size="14.6" fill="{t["ink_muted"]}">Engineering multi-tenant cloud platforms, offline PWAs, and edge AI systems.</text>
+  <text x="52" y="252" font-family="{FONT_SANS}" font-size="14.6" fill="{t["ink_muted"]}">Building multi-tenant cloud platforms, offline PWAs, and edge AI systems.</text>
 
-  <text x="52" y="280" font-family="{FONT_MONO}" font-size="11.4" font-weight="700" fill="{t["accent_bright"] if theme_name == 'dark' else t['accent']}">CGPA 9.24   .   5+ PROJECTS   .   3 LIVE APPS</text>
+  <text x="52" y="280" font-family="{FONT_MONO}" font-size="11.4" font-weight="700" fill="{hi}">CGPA 9.24   .   5+ PROJECTS   .   3 LIVE APPS   .   2x ELITE NPTEL</text>
 
-  <!-- Glowing solid pill buttons (Portfolio & Email only) -->
   <rect x="52" y="296" width="138" height="34" rx="17" fill="{t["btn_bg"]}"/>
   <text x="121" y="317.5" text-anchor="middle" font-family="{FONT_MONO}" font-size="11.2" font-weight="700" letter-spacing="1.1" fill="{t["btn_text"]}">PORTFOLIO</text>
 
   <rect x="202" y="296" width="122" height="34" rx="17" fill="{t["card"]}" stroke="{t["border_accent"]}" stroke-width="1.15"/>
   <text x="263" y="317.5" text-anchor="middle" font-family="{FONT_MONO}" font-size="11.2" font-weight="700" letter-spacing="1.1" fill="{t["ink"]}">EMAIL</text>
 
-  <!-- Right-side glowing orbital portrait-frame + twinkling contribution squares -->
   <g transform="translate(716, 174)">
     <g>{"".join(orbit_squares)}</g>
     <circle r="102" fill="none" stroke="{t["accent_bright"]}" stroke-width="1" stroke-dasharray="4 7" opacity="0.6">
       <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="42s" repeatCount="indefinite"/>
     </circle>
     <g>
-      <circle r="84" fill="none" stroke="{t["accent"]}" stroke-width="1.5" stroke-dasharray="140 200" opacity="0.82"/>
-      <circle cx="84" cy="0" r="4.5" fill="{t["accent_bright"]}"/>
+      <circle r="86" fill="none" stroke="{t["accent"]}" stroke-width="1.5" stroke-dasharray="145 200" opacity="0.82"/>
+      <circle cx="86" cy="0" r="4.5" fill="{t["accent_bright"]}"/>
       <animateTransform attributeName="transform" type="rotate" from="360" to="0" dur="16s" repeatCount="indefinite"/>
     </g>
-    <circle r="66" fill="{t["card"]}" stroke="{t["accent_bright"]}" stroke-width="1.8"/>
-    <text x="0" y="13" text-anchor="middle" font-family="{FONT_SERIF}" font-size="38" font-style="italic" font-weight="700" fill="{t["accent_bright"] if theme_name == 'dark' else t['accent']}">RM</text>
-    <circle cx="52" cy="44" r="9" fill="{t["card"]}"/>
-    <circle cx="52" cy="44" r="5.5" fill="{t["live"]}">
+    {portrait_inner}
+    <circle cx="56" cy="48" r="9.5" fill="{t["card"]}"/>
+    <circle cx="56" cy="48" r="5.5" fill="{t["live"]}">
       <animate attributeName="opacity" values="1;0.4;1" dur="2.1s" repeatCount="indefinite"/>
     </circle>
     <text x="0" y="150" text-anchor="middle" font-family="{FONT_MONO}" font-size="9.6" font-weight="700" letter-spacing="1.4" fill="{t["ink_muted"]}">BLR  .  INDIA</text>
@@ -675,7 +707,8 @@ def render_hero(data, theme_name):
 
 def render_about(data, theme_name):
     t = THEMES[theme_name]
-    w, h = 880, 298
+    w, h = 880, 326
+    hi = t["accent_bright"] if theme_name == "dark" else t["accent"]
     langs = (data.get("languages") or FALLBACK_LANGUAGES)[:2]
     l1 = langs[0]
     l2 = langs[1] if len(langs) > 1 else {"name": "JavaScript", "percent": 24.5}
@@ -684,11 +717,10 @@ def render_about(data, theme_name):
   <rect x="4" y="10" width="10" height="10" rx="2" fill="{t["accent"]}"/>
   <text x="22" y="20" font-family="{FONT_MONO}" font-size="11" font-weight="700" letter-spacing="1.4" fill="{t["accent"]}">01  ABOUT</text>
   <text x="112" y="20" font-family="{FONT_MONO}" font-size="10.4" fill="{t["ink_muted"]}">git log --graph</text>
-  <text x="4" y="56" font-family="{FONT_SERIF}" font-size="33" font-weight="700" fill="{t["ink"]}">Hello, I&apos;m <tspan font-style="italic" fill="{t["accent_bright"] if theme_name == 'dark' else t['accent']}">Rahul.</tspan></text>
+  <text x="4" y="56" font-family="{FONT_SERIF}" font-size="33" font-weight="700" fill="{t["ink"]}">Hello, I&apos;m <tspan font-style="italic" fill="{hi}">Rahul.</tspan></text>
   <line x1="296" y1="47" x2="876" y2="47" stroke="{t["divider"]}" stroke-width="1"/>
 
-  <!-- macOS Terminal Card -->
-  <rect x="0.75" y="76" width="548" height="220" rx="16" fill="{t["term_bg"]}" stroke="{t["border_accent"]}" stroke-width="1.15" opacity="0.98"/>
+  <rect x="0.75" y="76" width="548" height="248" rx="16" fill="{t["term_bg"]}" stroke="{t["border_accent"]}" stroke-width="1.15" opacity="0.98"/>
   <rect x="1.5" y="76.8" width="546.5" height="32" rx="15" fill="{t["term_bar"]}"/>
   <rect x="1.5" y="96" width="546.5" height="13" fill="{t["term_bar"]}"/>
   <circle cx="22" cy="92" r="5" fill="#FF5F56"/>
@@ -696,46 +728,57 @@ def render_about(data, theme_name):
   <circle cx="58" cy="92" r="5" fill="#27C93F"/>
   <text x="274" y="96" text-anchor="middle" font-family="{FONT_MONO}" font-size="10.8" fill="{t["term_dim"]}">rahul@bangalore:~</text>
 
-  <text x="24" y="134" font-family="{FONT_MONO}" font-size="12.2" font-weight="700" fill="{t["term_prompt"]}">$ whoami</text>
-  <text x="24" y="154" font-family="{FONT_MONO}" font-size="12" fill="{t["term_text"]}">Rahul Kumar Mahato | Software Engineer</text>
+  <text x="24" y="132" font-family="{FONT_MONO}" font-size="12" font-weight="700" fill="{t["term_prompt"]}">$ whoami</text>
+  <text x="24" y="151" font-family="{FONT_MONO}" font-size="11.8" fill="{t["term_text"]}">Rahul Kumar Mahato | Software Engineer, Bangalore</text>
 
-  <text x="24" y="182" font-family="{FONT_MONO}" font-size="12.2" font-weight="700" fill="{t["term_prompt"]}">$ cat education.txt</text>
-  <text x="24" y="202" font-family="{FONT_MONO}" font-size="12" fill="{t["term_text"]}">B.E. CSE, VTU &apos;27 | CGPA 9.24 / 10 | 2x Elite NPTEL</text>
+  <text x="24" y="177" font-family="{FONT_MONO}" font-size="12" font-weight="700" fill="{t["term_prompt"]}">$ cat education.txt</text>
+  <text x="24" y="196" font-family="{FONT_MONO}" font-size="11.8" fill="{t["term_text"]}">B.E. CSE, RRIT (VTU &apos;27) | CGPA 9.24 / 10</text>
 
-  <text x="24" y="230" font-family="{FONT_MONO}" font-size="12.2" font-weight="700" fill="{t["term_prompt"]}">$ cat build_focus.txt</text>
-  <text x="24" y="250" font-family="{FONT_MONO}" font-size="12" fill="{t["term_text"]}">Cloud SaaS  .  Offline PWAs  .  RS485 IoT &amp; Applied ML</text>
+  <text x="24" y="222" font-family="{FONT_MONO}" font-size="12" font-weight="700" fill="{t["term_prompt"]}">$ cat leadership.txt</text>
+  <text x="24" y="241" font-family="{FONT_MONO}" font-size="11.8" fill="{t["term_text"]}">Lead, RRIT E-Cell (IIT Bombay) | NEC Rank 133</text>
 
-  <text x="24" y="276" font-family="{FONT_MONO}" font-size="12.2" font-weight="700" fill="{t["term_prompt"]}">$ <tspan fill="{t["live"]}">ready</tspan><tspan fill="{t["term_prompt"]}"> _</tspan>
+  <text x="24" y="267" font-family="{FONT_MONO}" font-size="12" font-weight="700" fill="{t["term_prompt"]}">$ cat focus.txt</text>
+  <text x="24" y="286" font-family="{FONT_MONO}" font-size="11.8" fill="{t["term_text"]}">Cloud SaaS . Offline PWAs . Modbus IoT . Applied ML</text>
+
+  <text x="24" y="309" font-family="{FONT_MONO}" font-size="12" font-weight="700" fill="{t["term_prompt"]}">$ <tspan fill="{t["live"]}">open_to_swe_ml_roles</tspan><tspan fill="{t["term_prompt"]}"> _</tspan>
     <animate attributeName="opacity" values="1;0.3;1" dur="1.5s" repeatCount="indefinite"/>
   </text>
 
-  <!-- Right Stacked Burgundy Language Cards -->
-  <rect x="568" y="76" width="311" height="102" rx="16" fill="{t["card_tint"]}" stroke="{t["border_accent"]}" stroke-width="1.15"/>
-  <rect x="568" y="94" width="4.5" height="66" rx="2.2" fill="{t["accent"]}"/>
-  <text x="592" y="104" font-family="{FONT_MONO}" font-size="10.4" font-weight="700" letter-spacing="1.2" fill="{t["accent_bright"] if theme_name == 'dark' else t['accent']}">PRIMARY LANGUAGE</text>
-  <text x="592" y="140" font-family="{FONT_SERIF}" font-size="30" font-style="italic" font-weight="700" fill="{t["ink"]}">{esc(l1["name"])}</text>
-  <text x="854" y="138" text-anchor="end" font-family="{FONT_MONO}" font-size="16.5" font-weight="700" fill="{t["accent_bright"] if theme_name == 'dark' else t['accent']}">{float(l1["percent"]):.1f}%</text>
-  <text x="592" y="161" font-family="{FONT_SANS}" font-size="12" fill="{t["ink_muted"]}">FastAPI, Flask, ML pipelines &amp; Modbus</text>
+  <!-- Stacked highlight cards -->
+  <rect x="568" y="76" width="311" height="75" rx="14" fill="{t["card_tint"]}" stroke="{t["border_accent"]}" stroke-width="1.15"/>
+  <rect x="568" y="91" width="4.5" height="45" rx="2.2" fill="{t["accent"]}"/>
+  <text x="590" y="99" font-family="{FONT_MONO}" font-size="9.6" font-weight="700" letter-spacing="1.1" fill="{hi}">PRIMARY LANGUAGE</text>
+  <text x="590" y="128" font-family="{FONT_SERIF}" font-size="25" font-style="italic" font-weight="700" fill="{t["ink"]}">{esc(l1["name"])}</text>
+  <text x="854" y="126" text-anchor="end" font-family="{FONT_MONO}" font-size="15.5" font-weight="700" fill="{hi}">{float(l1["percent"]):.1f}%</text>
+  <text x="590" y="143" font-family="{FONT_SANS}" font-size="10.8" fill="{t["ink_muted"]}">FastAPI, Flask, ML &amp; Modbus telemetry</text>
 
-  <rect x="568" y="194" width="311" height="102" rx="16" fill="{t["card_tint"]}" stroke="{t["border"]}" stroke-width="1.15"/>
-  <rect x="568" y="212" width="4.5" height="66" rx="2.2" fill="{t["accent_bright"]}" opacity="0.85"/>
-  <text x="592" y="222" font-family="{FONT_MONO}" font-size="10.4" font-weight="700" letter-spacing="1.2" fill="{t["ink_muted"]}">CORE ECOSYSTEM</text>
-  <text x="592" y="258" font-family="{FONT_SERIF}" font-size="30" font-style="italic" font-weight="700" fill="{t["ink"]}">{esc(l2["name"])}</text>
-  <text x="854" y="256" text-anchor="end" font-family="{FONT_MONO}" font-size="16.5" font-weight="700" fill="{t["accent_bright"] if theme_name == 'dark' else t['accent']}">{float(l2["percent"]):.1f}%</text>
-  <text x="592" y="279" font-family="{FONT_SANS}" font-size="12" fill="{t["ink_muted"]}">React 19 PWAs, IndexedDB &amp; UI systems</text>
+  <rect x="568" y="162" width="311" height="75" rx="14" fill="{t["card_tint"]}" stroke="{t["border"]}" stroke-width="1.15"/>
+  <rect x="568" y="177" width="4.5" height="45" rx="2.2" fill="{t["accent_bright"]}" opacity="0.85"/>
+  <text x="590" y="185" font-family="{FONT_MONO}" font-size="9.6" font-weight="700" letter-spacing="1.1" fill="{t["ink_muted"]}">CORE ECOSYSTEM</text>
+  <text x="590" y="214" font-family="{FONT_SERIF}" font-size="25" font-style="italic" font-weight="700" fill="{t["ink"]}">{esc(l2["name"])}</text>
+  <text x="854" y="212" text-anchor="end" font-family="{FONT_MONO}" font-size="15.5" font-weight="700" fill="{hi}">{float(l2["percent"]):.1f}%</text>
+  <text x="590" y="229" font-family="{FONT_SANS}" font-size="10.8" fill="{t["ink_muted"]}">React 19 PWAs, IndexedDB &amp; UI systems</text>
+
+  <rect x="568" y="248" width="311" height="76" rx="14" fill="{t["card_deep"]}" stroke="{t["border_accent"]}" stroke-width="1.05"/>
+  <rect x="568" y="263" width="4.5" height="46" rx="2.2" fill="{t["live"]}"/>
+  <text x="590" y="272" font-family="{FONT_MONO}" font-size="9.6" font-weight="700" letter-spacing="1.1" fill="{t["live"]}">SHIPPING RECORD</text>
+  <text x="590" y="301" font-family="{FONT_SERIF}" font-size="25" font-style="italic" font-weight="700" fill="{t["ink"]}">5+ Projects</text>
+  <text x="854" y="299" text-anchor="end" font-family="{FONT_MONO}" font-size="12.5" font-weight="700" fill="{t["live"]}">3 LIVE</text>
+  <text x="590" y="315" font-family="{FONT_SANS}" font-size="10.8" fill="{t["ink_muted"]}">Production SaaS, IoT, RDBMS &amp; Desktop</text>
 </svg>
 '''
 
 
 def render_projects_header(theme_name):
     t = THEMES[theme_name]
+    hi = t["accent_bright"] if theme_name == "dark" else t["accent"]
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="880" height="64" viewBox="0 0 880 64" role="img" aria-label="02 Featured Projects">
   <rect x="4" y="10" width="10" height="10" rx="2" fill="{t["accent"]}"/>
   <text x="22" y="20" font-family="{FONT_MONO}" font-size="11" font-weight="700" letter-spacing="1.4" fill="{t["accent"]}">02  PROJECTS</text>
   <text x="134" y="20" font-family="{FONT_MONO}" font-size="10.4" fill="{t["ink_muted"]}">gh repo list --pinned</text>
-  <text x="4" y="56" font-family="{FONT_SERIF}" font-size="33" font-weight="700" fill="{t["ink"]}">Things I&apos;ve <tspan font-style="italic" fill="{t["accent_bright"] if theme_name == 'dark' else t['accent']}">shipped.</tspan></text>
+  <text x="4" y="56" font-family="{FONT_SERIF}" font-size="33" font-weight="700" fill="{t["ink"]}">Things I&apos;ve <tspan font-style="italic" fill="{hi}">shipped.</tspan></text>
   <line x1="330" y1="47" x2="876" y2="47" stroke="{t["divider"]}" stroke-width="1"/>
-  <text x="876" y="34" text-anchor="end" font-family="{FONT_MONO}" font-size="10.4" font-weight="600" fill="{t["ink_muted"]}">5+ PROJECTS  .  3 LIVE APPS</text>
+  <text x="876" y="34" text-anchor="end" font-family="{FONT_MONO}" font-size="10.4" font-weight="600" fill="{t["ink_muted"]}">CLICK ANY CARD FOR CASE STUDY</text>
 </svg>
 '''
 
@@ -769,29 +812,30 @@ def render_flow_diagram(flow_steps, x0, y0, t):
 
 def render_project_wide(proj, theme_name):
     t = THEMES[theme_name]
-    w, h = 880, 226
-    uid = f"proj7-{proj['slug']}-{theme_name}"
+    hi = t["accent_bright"] if theme_name == "dark" else t["accent"]
+    w, h = 880, 232
+    uid = f"proj8-{proj['slug']}-{theme_name}"
     dot_col = t["live"] if proj["is_live"] else t["accent_bright"]
 
     kpis_svg = []
     for i, (num, lbl) in enumerate(proj["kpis"]):
         kx = 34 + i * 154
         if i > 0:
-            kpis_svg.append(f'<line x1="{kx - 16}" y1="132" x2="{kx - 16}" y2="172" stroke="{t["divider"]}" stroke-width="1"/>')
+            kpis_svg.append(f'<line x1="{kx - 16}" y1="134" x2="{kx - 16}" y2="174" stroke="{t["divider"]}" stroke-width="1"/>')
         kpis_svg.append(
-            f'<text x="{kx}" y="156" font-family="{FONT_SERIF}" font-size="25" font-weight="700" fill="{t["accent_bright"] if theme_name == "dark" else t["accent"]}">{esc(num)}</text>'
-            f'<text x="{kx}" y="172" font-family="{FONT_MONO}" font-size="9.8" fill="{t["ink_muted"]}">{esc(lbl)}</text>'
+            f'<text x="{kx}" y="158" font-family="{FONT_SERIF}" font-size="25" font-weight="700" fill="{hi}">{esc(num)}</text>'
+            f'<text x="{kx}" y="174" font-family="{FONT_MONO}" font-size="9.8" fill="{t["ink_muted"]}">{esc(lbl)}</text>'
         )
 
     pills = []
     px = 34
     for tag in proj["tags"]:
-        pw = max(68, len(tag) * 7.6 + 20)
+        pw = max(58, len(tag) * 7.2 + 18)
         pills.append(
-            f'<rect x="{px:.1f}" y="186" width="{pw:.1f}" height="24" rx="12" fill="{t["accent_soft"]}" stroke="{t["border_accent"]}" stroke-width="0.9"/>'
-            f'<text x="{px + pw / 2:.1f}" y="201.8" text-anchor="middle" font-family="{FONT_MONO}" font-size="10" font-weight="700" fill="{t["ink_secondary"]}">{esc(tag)}</text>'
+            f'<rect x="{px:.1f}" y="189" width="{pw:.1f}" height="24" rx="12" fill="{t["accent_soft"]}" stroke="{t["border_accent"]}" stroke-width="0.9"/>'
+            f'<text x="{px + pw / 2:.1f}" y="204.8" text-anchor="middle" font-family="{FONT_MONO}" font-size="9.8" font-weight="700" fill="{t["ink_secondary"]}">{esc(tag)}</text>'
         )
-        px += pw + 8
+        px += pw + 7
 
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="{esc(proj["title"])} project showcase card">
   <defs>
@@ -821,20 +865,21 @@ def render_project_wide(proj, theme_name):
   <text x="452" y="34" font-family="{FONT_MONO}" font-size="10" font-weight="700" letter-spacing="0.8" fill="{dot_col}">{esc(proj["status"])}</text>
 
   <text x="34" y="74" font-family="{FONT_SERIF}" font-size="34" font-style="italic" font-weight="700" fill="{t["ink"]}">{esc(proj["title"])}</text>
-  <text x="34" y="99" font-family="{FONT_SANS}" font-size="13.2" fill="{t["ink_secondary"]}">{esc(proj["desc_lines"][0])}</text>
-  <text x="34" y="117" font-family="{FONT_SANS}" font-size="13.2" fill="{t["ink_secondary"]}">{esc(proj["desc_lines"][1])}</text>
+  <text x="34" y="100" font-family="{FONT_SANS}" font-size="13.2" fill="{t["ink_secondary"]}">{esc(proj["desc_lines"][0])}</text>
+  <text x="34" y="118" font-family="{FONT_SANS}" font-size="13.2" fill="{t["ink_secondary"]}">{esc(proj["desc_lines"][1])}</text>
 
   {"".join(kpis_svg)}
   {"".join(pills)}
 
-  <line x1="534" y1="24" x2="534" y2="202" stroke="{t["divider"]}" stroke-width="1"/>
-  {render_flow_diagram(proj["flow"], 558, 48, t)}
+  <line x1="534" y1="24" x2="534" y2="208" stroke="{t["divider"]}" stroke-width="1"/>
+  {render_flow_diagram(proj["flow"], 558, 51, t)}
 </svg>
 '''
 
 
 def render_skills_grid(theme_name):
     t = THEMES[theme_name]
+    hi = t["accent_bright"] if theme_name == "dark" else t["accent"]
     w, h = 880, 276
     cards = []
     cw, ch, gx, gy = 282, 92, 17, 16
@@ -847,22 +892,70 @@ def render_skills_grid(theme_name):
             f'<rect x="{cx + 0.75:.1f}" y="{cy}" width="{cw - 1.5:.1f}" height="{ch}" rx="14" fill="{t["card_tint"]}" stroke="{t["border"]}" stroke-width="1.15"/>'
             f'<rect x="{cx + 18:.1f}" y="{cy}" width="48" height="3.2" rx="1.6" fill="{t["accent"]}"/>'
             f'<text x="{cx + 20:.1f}" y="{cy + 30}" font-family="{FONT_SERIF}" font-size="17" font-weight="700" fill="{t["ink"]}">{esc(title)}</text>'
-            f'<text x="{cx + 20:.1f}" y="{cy + 55}" font-family="{FONT_MONO}" font-size="10.4" font-weight="600" fill="{t["accent_bright"] if theme_name == "dark" else t["accent"]}">{esc(line1)}</text>'
-            f'<text x="{cx + 20:.1f}" y="{cy + 74}" font-family="{FONT_SANS}" font-size="11.4" fill="{t["ink_muted"]}">{esc(line2)}</text>'
+            f'<text x="{cx + 20:.1f}" y="{cy + 55}" font-family="{FONT_MONO}" font-size="10.2" font-weight="600" fill="{hi}">{esc(line1)}</text>'
+            f'<text x="{cx + 20:.1f}" y="{cy + 74}" font-family="{FONT_SANS}" font-size="11.2" fill="{t["ink_muted"]}">{esc(line2)}</text>'
         )
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="03 Technical Skills 3x2 grid">
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="03 Technical Stack 3x2 grid">
   <rect x="4" y="10" width="10" height="10" rx="2" fill="{t["accent"]}"/>
   <text x="22" y="20" font-family="{FONT_MONO}" font-size="11" font-weight="700" letter-spacing="1.4" fill="{t["accent"]}">03  STACK</text>
-  <text x="108" y="20" font-family="{FONT_MONO}" font-size="10.4" fill="{t["ink_muted"]}">ls ~/stack | wc -l 18</text>
-  <text x="4" y="56" font-family="{FONT_SERIF}" font-size="33" font-weight="700" fill="{t["ink"]}">Tools of the <tspan font-style="italic" fill="{t["accent_bright"] if theme_name == 'dark' else t['accent']}">craft.</tspan></text>
+  <text x="108" y="20" font-family="{FONT_MONO}" font-size="10.4" fill="{t["ink_muted"]}">ls ~/stack | wc -l 24</text>
+  <text x="4" y="56" font-family="{FONT_SERIF}" font-size="33" font-weight="700" fill="{t["ink"]}">Tools of the <tspan font-style="italic" fill="{hi}">craft.</tspan></text>
   <line x1="278" y1="47" x2="876" y2="47" stroke="{t["divider"]}" stroke-width="1"/>
   {"".join(cards)}
 </svg>
 '''
 
 
+def render_credentials(theme_name):
+    """NEW 04 CREDENTIALS section: Education Timeline + IIT/NPTEL & E-Cell Rank 133."""
+    t = THEMES[theme_name]
+    hi = t["accent_bright"] if theme_name == "dark" else t["accent"]
+    w, h = 880, 316
+
+    edu_svg = []
+    # Connecting vertical crimson timeline spine
+    edu_svg.append(f'<line x1="34" y1="126" x2="34" y2="270" stroke="{t["border_accent"]}" stroke-width="1.5" opacity="0.65"/>')
+    for idx, (period, degree, school, score) in enumerate(EDUCATION):
+        ey = 122 + idx * 72
+        dot_fill = t["accent_bright"] if idx == 0 else t["card"]
+        edu_svg.append(
+            f'<circle cx="34" cy="{ey + 4}" r="5.5" fill="{dot_fill}" stroke="{t["accent"]}" stroke-width="1.8"/>'
+            f'<text x="52" y="{ey}" font-family="{FONT_MONO}" font-size="10" font-weight="700" fill="{hi}">{esc(period)}</text>'
+            f'<text x="404" y="{ey}" text-anchor="end" font-family="{FONT_MONO}" font-size="10.2" font-weight="700" fill="{t["live"] if idx == 0 else t["ink_secondary"]}">{esc(score)}</text>'
+            f'<text x="52" y="{ey + 21}" font-family="{FONT_SERIF}" font-size="15.5" font-weight="700" fill="{t["ink"]}">{esc(degree)}</text>'
+            f'<text x="52" y="{ey + 39}" font-family="{FONT_SANS}" font-size="11.6" fill="{t["ink_muted"]}">{esc(school)}</text>'
+        )
+
+    ms_svg = []
+    for idx, (eyebrow, title, detail) in enumerate(MILESTONES):
+        my = 76 + idx * 80
+        ms_svg.append(
+            f'<rect x="448" y="{my}" width="431" height="70" rx="14" fill="{t["card_tint"]}" stroke="{t["border_accent"] if idx < 2 else t["border"]}" stroke-width="1.1"/>'
+            f'<rect x="448" y="{my + 16}" width="4" height="38" rx="2" fill="{t["accent"] if idx < 2 else t["live"]}"/>'
+            f'<text x="470" y="{my + 22}" font-family="{FONT_MONO}" font-size="9.6" font-weight="700" letter-spacing="1.0" fill="{hi if idx < 2 else t["live"]}">{esc(eyebrow)}</text>'
+            f'<text x="470" y="{my + 43}" font-family="{FONT_SERIF}" font-size="17" font-style="italic" font-weight="700" fill="{t["ink"]}">{esc(title)}</text>'
+            f'<text x="470" y="{my + 60}" font-family="{FONT_SANS}" font-size="11.4" fill="{t["ink_muted"]}">{esc(detail)}</text>'
+        )
+
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="04 Credentials, Education, Certifications, and Leadership">
+  <rect x="4" y="10" width="10" height="10" rx="2" fill="{t["accent"]}"/>
+  <text x="22" y="20" font-family="{FONT_MONO}" font-size="11" font-weight="700" letter-spacing="1.4" fill="{t["accent"]}">04  CREDENTIALS</text>
+  <text x="156" y="20" font-family="{FONT_MONO}" font-size="10.4" fill="{t["ink_muted"]}">cat milestones.log</text>
+  <text x="4" y="56" font-family="{FONT_SERIF}" font-size="33" font-weight="700" fill="{t["ink"]}">Education &amp; <tspan font-style="italic" fill="{hi}">honors.</tspan></text>
+  <line x1="336" y1="47" x2="876" y2="47" stroke="{t["divider"]}" stroke-width="1"/>
+
+  <rect x="0.75" y="76" width="428" height="230" rx="16" fill="{t["card_tint"]}" stroke="{t["border"]}" stroke-width="1.15"/>
+  <text x="26" y="102" font-family="{FONT_MONO}" font-size="10" font-weight="700" letter-spacing="1.2" fill="{hi}">EDUCATION TIMELINE</text>
+  {"".join(edu_svg)}
+
+  {"".join(ms_svg)}
+</svg>
+'''
+
+
 def render_commit_log(data, theme_name):
     t = THEMES[theme_name]
+    hi = t["accent_bright"] if theme_name == "dark" else t["accent"]
     w, h = 880, 356
     days = sorted(data.get("calendar_days") or [], key=lambda d: d["date"])
     if not days:
@@ -963,18 +1056,28 @@ def render_commit_log(data, theme_name):
     status_bg = t["preview_bg"] if is_sample else t["live_bg"]
     status_lbl = esc(str(data.get("data_label", "LIVE SYNC")).upper())
 
+    # Honest, clean explanation overlay ONLY when public-only feed is sparse (<10 active days)
+    notice_svg = ""
+    if not is_sample and active_days < 10 and int(data.get("restricted_contributions") or 0) == 0:
+        notice_svg = (
+            f'<rect x="76" y="206" width="600" height="62" rx="12" fill="{t["card"]}" stroke="{t["border_accent"]}" stroke-width="1" opacity="0.94"/>'
+            f'<rect x="92" y="222" width="8" height="8" rx="2" fill="{t["accent"]}"/>'
+            f'<text x="110" y="230" font-family="{FONT_MONO}" font-size="11" font-weight="700" fill="{t["ink"]}">Public-only GitHub feed connected ({total_contrib} commits/events visible).</text>'
+            f'<text x="110" y="252" font-family="{FONT_SANS}" font-size="11.6" fill="{t["ink_muted"]}">Add read-only secret PROFILE_GH_TOKEN (read:user) to light up private history anonymously.</text>'
+        )
+
     swatches = []
     sx = 738
     for lvl in range(5):
         swatches.append(f'<rect x="{sx}" y="315" width="11" height="11" rx="2.5" fill="{t["levels"][lvl]}"/>')
         sx += 15
 
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="04 Commit Log crimson contribution heatmap">
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="05 Commit Log crimson contribution heatmap">
   <defs>
-    <clipPath id="cl7-clip-{theme_name}">
+    <clipPath id="cl8-clip-{theme_name}">
       <rect x="{x0}" y="{y0}" width="{visible_weeks * pitch:.1f}" height="{7 * pitch:.1f}" rx="4"/>
     </clipPath>
-    <linearGradient id="cl7-wave-{theme_name}" x1="0%" y1="0%" x2="100%" y2="0%">
+    <linearGradient id="cl8-wave-{theme_name}" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="{t["accent_glow"]}" stop-opacity="0"/>
       <stop offset="50%" stop-color="{t["accent_glow"]}" stop-opacity="0.28"/>
       <stop offset="100%" stop-color="{t["accent_glow"]}" stop-opacity="0"/>
@@ -982,9 +1085,9 @@ def render_commit_log(data, theme_name):
   </defs>
 
   <rect x="4" y="10" width="10" height="10" rx="2" fill="{t["accent"]}"/>
-  <text x="22" y="20" font-family="{FONT_MONO}" font-size="11" font-weight="700" letter-spacing="1.4" fill="{t["accent"]}">04  COMMIT LOG</text>
+  <text x="22" y="20" font-family="{FONT_MONO}" font-size="11" font-weight="700" letter-spacing="1.4" fill="{t["accent"]}">05  COMMIT LOG</text>
   <text x="148" y="20" font-family="{FONT_MONO}" font-size="10.4" fill="{t["ink_muted"]}">streak --graph</text>
-  <text x="4" y="56" font-family="{FONT_SERIF}" font-size="33" font-weight="700" fill="{t["ink"]}">A year of <tspan font-style="italic" fill="{t["accent_bright"] if theme_name == 'dark' else t['accent']}">building.</tspan></text>
+  <text x="4" y="56" font-family="{FONT_SERIF}" font-size="33" font-weight="700" fill="{t["ink"]}">A year of <tspan font-style="italic" fill="{hi}">building.</tspan></text>
   <line x1="298" y1="47" x2="876" y2="47" stroke="{t["divider"]}" stroke-width="1"/>
 
   <rect x="0.75" y="74" width="{w - 1.5}" height="278" rx="18" fill="{t["card_tint"]}" stroke="{t["border_accent"]}" stroke-width="1.15"/>
@@ -1001,23 +1104,24 @@ def render_commit_log(data, theme_name):
   <text x="506" y="130" text-anchor="end" font-family="{FONT_SERIF}" font-size="31" font-weight="700" fill="{t["ink"]}">{total_contrib:,}</text>
   <text x="506" y="148" text-anchor="end" font-family="{FONT_MONO}" font-size="9.4" fill="{t["ink_muted"]}">CONTRIBS</text>
 
-  <text x="612" y="130" text-anchor="end" font-family="{FONT_SERIF}" font-size="31" font-weight="700" fill="{t["accent_bright"] if theme_name == 'dark' else t['accent']}">{cur_streak}</text>
+  <text x="612" y="130" text-anchor="end" font-family="{FONT_SERIF}" font-size="31" font-weight="700" fill="{hi}">{cur_streak}</text>
   <text x="612" y="148" text-anchor="end" font-family="{FONT_MONO}" font-size="9.4" fill="{t["ink_muted"]}">STREAK</text>
 
   <text x="724" y="130" text-anchor="end" font-family="{FONT_SERIF}" font-size="31" font-weight="700" fill="{t["ink"]}">{lng_streak}</text>
   <text x="724" y="148" text-anchor="end" font-family="{FONT_MONO}" font-size="9.4" fill="{t["ink_muted"]}">LONGEST</text>
 
-  <text x="844" y="130" text-anchor="end" font-family="{FONT_SERIF}" font-size="31" font-weight="700" fill="{t["accent_bright"] if theme_name == 'dark' else t['accent']}">{active_days}</text>
+  <text x="844" y="130" text-anchor="end" font-family="{FONT_SERIF}" font-size="31" font-weight="700" fill="{hi}">{active_days}</text>
   <text x="844" y="148" text-anchor="end" font-family="{FONT_MONO}" font-size="9.4" fill="{t["ink_muted"]}">ACTIVE {day_noun.upper()}</text>
 
   <g>{"".join(month_labels)}</g>
   <g>{"".join(day_labels)}</g>
   <g>{"".join(cells)}</g>
-  <g clip-path="url(#cl7-clip-{theme_name})">
-    <rect x="-140" y="{y0}" width="140" height="{7 * pitch:.1f}" fill="url(#cl7-wave-{theme_name})">
+  <g clip-path="url(#cl8-clip-{theme_name})">
+    <rect x="-140" y="{y0}" width="140" height="{7 * pitch:.1f}" fill="url(#cl8-wave-{theme_name})">
       <animate attributeName="x" values="-140;880" dur="6.8s" repeatCount="indefinite"/>
     </rect>
   </g>
+  {notice_svg}
 
   <line x1="34" y1="302" x2="846" y2="302" stroke="{t["divider"]}" stroke-width="1"/>
   <text x="34" y="325" font-family="{FONT_MONO}" font-size="10.4" fill="{t["ink_muted"]}">Peak: {max_count} ({esc(peak_date)})   .   Avg: {avg_active:.1f}/day   .   Best: {esc(best_wd)}   .   Private names hidden</text>
@@ -1030,6 +1134,7 @@ def render_commit_log(data, theme_name):
 
 def render_glance_footer(data, theme_name):
     t = THEMES[theme_name]
+    hi = t["accent_bright"] if theme_name == "dark" else t["accent"]
     w, h = 880, 218
     acts = []
     for idx, item in enumerate((data.get("recent_activity") or [])[:3]):
@@ -1038,14 +1143,12 @@ def render_glance_footer(data, theme_name):
         txt = sanitize_text(item.get("text", ""), 84)
         acts.append(
             f'<rect x="38" y="{ay - 8}" width="7.5" height="7.5" rx="1.6" fill="{t["accent"] if idx == 0 else t["border_accent"]}"/>'
-            f'<text x="58" y="{ay}" font-family="{FONT_MONO}" font-size="10.8" font-weight="700" fill="{t["accent_bright"] if theme_name == "dark" else t["accent"]}">{esc(dt_lbl)}</text>'
+            f'<text x="58" y="{ay}" font-family="{FONT_MONO}" font-size="10.8" font-weight="700" fill="{hi}">{esc(dt_lbl)}</text>'
             f'<text x="136" y="{ay}" font-family="{FONT_SANS}" font-size="13" fill="{t["ink_secondary"]}">{esc(txt)}</text>'
         )
 
-    # Reel 2 segmented crimson pixel-square git push bar (vibrant on frame 0 + living pulse wave)
     seg_blocks = []
-    total_segs = 54
-    for i in range(total_segs):
+    for i in range(54):
         bx = 6 + i * 16.0
         col = t["accent_bright"] if i >= 44 else t["accent"]
         delay = round(i * 0.055, 2)
@@ -1059,11 +1162,11 @@ def render_glance_footer(data, theme_name):
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="Recent activity and git push status footer">
   <rect x="0.75" y="0.75" width="{w - 1.5}" height="128" rx="18" fill="{t["card_tint"]}" stroke="{t["border"]}" stroke-width="1.15"/>
   <rect x="34" y="23" width="8.5" height="8.5" rx="1.8" fill="{t["accent"]}"/>
-  <text x="50" y="32" font-family="{FONT_MONO}" font-size="10.6" font-weight="700" letter-spacing="1.4" fill="{t["accent_bright"] if theme_name == 'dark' else t['accent']}">RECENT ACTIVITY</text>
+  <text x="50" y="32" font-family="{FONT_MONO}" font-size="10.6" font-weight="700" letter-spacing="1.4" fill="{hi}">RECENT ACTIVITY</text>
   <text x="846" y="32" text-anchor="end" font-family="{FONT_MONO}" font-size="9.8" fill="{t["ink_muted"]}">UPDATED {esc(data.get("updated_label", "").upper())}  .  ANONYMIZED</text>
   {"".join(acts)}
 
-  <text x="6" y="162" font-family="{FONT_MONO}" font-size="11.4" font-weight="700" fill="{t["accent_bright"] if theme_name == 'dark' else t['accent']}">$ git push origin main</text>
+  <text x="6" y="162" font-family="{FONT_MONO}" font-size="11.4" font-weight="700" fill="{hi}">$ git push origin main</text>
   <text x="874" y="162" text-anchor="end" font-family="{FONT_MONO}" font-size="10.6" fill="{t["ink_muted"]}">objects: 100% ({total_contrib:,} contributions), done.</text>
 
   <g>{"".join(seg_blocks)}</g>
@@ -1101,7 +1204,7 @@ def resolve_profile_data(username, offline=False, strict=False):
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Generate v7 burgundy/crimson reel-fusion GitHub profile SVGs.")
+    parser = argparse.ArgumentParser(description="Generate v8 rich burgundy-crimson GitHub profile SVGs.")
     parser.add_argument("--username", default=os.environ.get("GITHUB_USERNAME", "AashishSingh0"))
     parser.add_argument("--offline", action="store_true", help="Force local sample data without network calls.")
     parser.add_argument("--strict", action="store_true", help="Fail non-zero if live GitHub GraphQL fetch fails.")
@@ -1117,6 +1220,7 @@ def main():
         for proj in PROJECTS:
             written.append(write_asset(f"project-{proj['slug']}-{theme}.svg", render_project_wide(proj, theme)))
         written.append(write_asset(f"skills-{theme}.svg", render_skills_grid(theme)))
+        written.append(write_asset(f"credentials-{theme}.svg", render_credentials(theme)))
         written.append(write_asset(f"commit-log-{theme}.svg", render_commit_log(data, theme)))
         written.append(write_asset(f"glance-footer-{theme}.svg", render_glance_footer(data, theme)))
 
