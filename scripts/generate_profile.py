@@ -510,7 +510,7 @@ def graphql_request(token, username):
               name
               isPrivate
             }
-            contributions(first: 1, orderBy: {direction: DESC}) {
+            contributions(first: 1, orderBy: {field: OCCURRED_AT, direction: DESC}) {
               totalCount
               nodes {
                 occurredAt
@@ -1633,5 +1633,6 @@ if __name__ == "__main__":
     try:
         main()
     except Exception as exc:
+        print(f"::error::{exc}", file=sys.stderr)
         print(f"ERROR: {exc}", file=sys.stderr)
         sys.exit(1)
