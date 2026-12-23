@@ -32,7 +32,7 @@ from pathlib import Path
 
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
-ASSETS_DIR = ROOT_DIR / "assets" / "v8"
+ASSETS_DIR = ROOT_DIR / "assets" / "v9"
 SCRIPTS_DIR = Path(__file__).resolve().parent
 SAMPLE_DATA_PATH = SCRIPTS_DIR / "sample_data.json"
 GRAPHQL_URL = "https://api.github.com/graphql"
@@ -69,7 +69,7 @@ THEMES = {
         "term_text": "#F7ECF0",
         "term_dim": "#A98294",
         "term_prompt": "#FF6B9D",
-        "levels": ["#F1E4EA", "#E8B3C6", "#D2658D", "#A61C4F", "#610D2C"],
+        "levels": ["#EADAE2", "#E5ACC2", "#CE618A", "#A41B4E", "#610D2C"],
         "live": "#1B7A50",
         "live_bg": "#E2F2EA",
         "preview": "#9A1949",
@@ -100,7 +100,7 @@ THEMES = {
         "term_text": "#F9EEF2",
         "term_dim": "#9F7788",
         "term_prompt": "#FF6EA2",
-        "levels": ["#1B1117", "#59132E", "#961E4A", "#D92A68", "#FF639A"],
+        "levels": ["#2C1B25", "#5C1530", "#991E4B", "#DC2B69", "#FF639A"],
         "live": "#5ED698",
         "live_bg": "#11281D",
         "preview": "#FF6EA2",
@@ -1012,7 +1012,7 @@ def render_commit_log(data, theme_name):
     ]
 
     month_labels = []
-    seen_months = set()
+    prev_ym = None
     last_lx = -999.0
     cells = []
     for c in range(visible_weeks):
@@ -1020,14 +1020,14 @@ def render_commit_log(data, theme_name):
         top_entry = cell_map.get((wk_idx, 0))
         if top_entry and top_entry[1]:
             dt_obj = top_entry[1]
-            key = (dt_obj.year, dt_obj.month)
+            ym = (dt_obj.year, dt_obj.month)
             lx = x0 + c * pitch
-            if key not in seen_months and dt_obj.day <= 10 and (lx - last_lx) >= 42:
-                seen_months.add(key)
+            if ym != prev_ym and (lx - last_lx) >= 28:
                 month_labels.append(
                     f'<text x="{lx:.1f}" y="{y0 - 10}" font-family="{FONT_MONO}" font-size="10" fill="{t["ink_muted"]}">{esc(dt_obj.strftime("%b"))}</text>'
                 )
                 last_lx = lx
+            prev_ym = ym
         for r in range(7):
             entry = cell_map.get((wk_idx, r))
             if entry is None:
@@ -1043,6 +1043,10 @@ def render_commit_log(data, theme_name):
                     f'<animate attributeName="fill" values="{t["levels"][lvl]};{t["accent_bright"]};{t["levels"][lvl]}" dur="4.8s" begin="{delay}s" repeatCount="indefinite"/>'
                     f"</rect>"
                 )
+            elif lvl == 0:
+                cells.append(
+                    f'<rect x="{px:.1f}" y="{py:.1f}" width="{sq}" height="{sq}" rx="2.6" fill="{t["levels"][0]}" stroke="{t["border"]}" stroke-width="0.45"/>'
+                )
             else:
                 cells.append(f'<rect x="{px:.1f}" y="{py:.1f}" width="{sq}" height="{sq}" rx="2.6" fill="{t["levels"][lvl]}"/>')
 
@@ -1057,15 +1061,8 @@ def render_commit_log(data, theme_name):
     status_bg = t["preview_bg"] if is_sample else t["live_bg"]
     status_lbl = esc(str(data.get("data_label", "LIVE SYNC")).upper())
 
-    # Honest, clean explanation overlay ONLY when public-only feed is sparse (<10 active days)
+    # Clean heatmap: never overlay internal setup messages over the public profile grid
     notice_svg = ""
-    if not is_sample and active_days < 10 and int(data.get("restricted_contributions") or 0) == 0:
-        notice_svg = (
-            f'<rect x="76" y="206" width="668" height="62" rx="12" fill="{t["card"]}" stroke="{t["border_accent"]}" stroke-width="1" opacity="0.94"/>'
-            f'<rect x="92" y="222" width="8" height="8" rx="2" fill="{t["accent"]}"/>'
-            f'<text x="110" y="230" font-family="{FONT_MONO}" font-size="11" font-weight="700" fill="{t["ink"]}">Only public activity visible right now ({total_contrib} contributions).</text>'
-            f'<text x="110" y="252" font-family="{FONT_SANS}" font-size="11.4" fill="{t["ink_muted"]}">Enable &quot;Include private contributions on my profile&quot; in GitHub Settings (keeps repos private).</text>'
-        )
 
     swatches = []
     sx = 738
@@ -1080,7 +1077,7 @@ def render_commit_log(data, theme_name):
     </clipPath>
     <linearGradient id="cl8-wave-{theme_name}" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="{t["accent_glow"]}" stop-opacity="0"/>
-      <stop offset="50%" stop-color="{t["accent_glow"]}" stop-opacity="0.28"/>
+      <stop offset="50%" stop-color="{t["accent_glow"]}" stop-opacity="0.14"/>
       <stop offset="100%" stop-color="{t["accent_glow"]}" stop-opacity="0"/>
     </linearGradient>
   </defs>
@@ -1173,7 +1170,7 @@ def render_glance_footer(data, theme_name):
   <g>{"".join(seg_blocks)}</g>
 
   <text x="6" y="210" font-family="{FONT_SERIF}" font-size="14" font-style="italic" font-weight="700" fill="{t["ink"]}">Rahul Kumar Mahato</text>
-  <text x="874" y="209" text-anchor="end" font-family="{FONT_MONO}" font-size="10.4" font-weight="700" fill="{t["live"]}">Everyone, is-live.</text>
+  <text x="874" y="209" text-anchor="end" font-family="{FONT_MONO}" font-size="10.4" font-weight="700" fill="{t["live"]}">status: live</text>
 </svg>
 '''
 
