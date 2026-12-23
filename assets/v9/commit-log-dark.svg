@@ -27,7 +27,7 @@
   </circle>
   <text x="55" y="152.3" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="8.6" font-weight="700" letter-spacing="0.6" fill="#5ED698">LIVE SYNC</text>
 
-  <text x="506" y="130" text-anchor="end" font-family="Georgia, 'Times New Roman', serif" font-size="31" font-weight="700" fill="#FCF3F6">13</text>
+  <text x="506" y="130" text-anchor="end" font-family="Georgia, 'Times New Roman', serif" font-size="31" font-weight="700" fill="#FCF3F6">14</text>
   <text x="506" y="148" text-anchor="end" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9.4" fill="#A17C8C">CONTRIBS</text>
 
   <text x="612" y="130" text-anchor="end" font-family="Georgia, 'Times New Roman', serif" font-size="31" font-weight="700" fill="#FF6EA2">1</text>
@@ -50,7 +50,7 @@
   
 
   <line x1="34" y1="302" x2="846" y2="302" stroke="#351927" stroke-width="1"/>
-  <text x="34" y="325" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.4" fill="#A17C8C">Peak: 13 (Dec 23)   .   Avg: 13.0/day   .   Best: Wednesday   .   Private names hidden</text>
+  <text x="34" y="325" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.4" fill="#A17C8C">Peak: 14 (Dec 23)   .   Avg: 14.0/day   .   Best: Wednesday   .   Private names hidden</text>
   <text x="728" y="325" text-anchor="end" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9.6" fill="#A17C8C">Less</text>
   <rect x="738" y="315" width="11" height="11" rx="2.5" fill="#2C1B25"/><rect x="753" y="315" width="11" height="11" rx="2.5" fill="#5C1530"/><rect x="768" y="315" width="11" height="11" rx="2.5" fill="#991E4B"/><rect x="783" y="315" width="11" height="11" rx="2.5" fill="#DC2B69"/><rect x="798" y="315" width="11" height="11" rx="2.5" fill="#FF639A"/>
   <text x="818" y="325" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9.6" fill="#A17C8C">More</text>

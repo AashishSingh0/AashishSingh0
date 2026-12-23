@@ -27,7 +27,7 @@
   </circle>
   <text x="55" y="152.3" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="8.6" font-weight="700" letter-spacing="0.6" fill="#1B7A50">LIVE SYNC</text>
 
-  <text x="506" y="130" text-anchor="end" font-family="Georgia, 'Times New Roman', serif" font-size="31" font-weight="700" fill="#200C15">13</text>
+  <text x="506" y="130" text-anchor="end" font-family="Georgia, 'Times New Roman', serif" font-size="31" font-weight="700" fill="#200C15">14</text>
   <text x="506" y="148" text-anchor="end" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9.4" fill="#8A5E71">CONTRIBS</text>
 
   <text x="612" y="130" text-anchor="end" font-family="Georgia, 'Times New Roman', serif" font-size="31" font-weight="700" fill="#A3194B">1</text>
@@ -50,7 +50,7 @@
   
 
   <line x1="34" y1="302" x2="846" y2="302" stroke="#E8CFD9" stroke-width="1"/>
-  <text x="34" y="325" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.4" fill="#8A5E71">Peak: 13 (Dec 23)   .   Avg: 13.0/day   .   Best: Wednesday   .   Private names hidden</text>
+  <text x="34" y="325" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.4" fill="#8A5E71">Peak: 14 (Dec 23)   .   Avg: 14.0/day   .   Best: Wednesday   .   Private names hidden</text>
   <text x="728" y="325" text-anchor="end" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9.6" fill="#8A5E71">Less</text>
   <rect x="738" y="315" width="11" height="11" rx="2.5" fill="#EADAE2"/><rect x="753" y="315" width="11" height="11" rx="2.5" fill="#E5ACC2"/><rect x="768" y="315" width="11" height="11" rx="2.5" fill="#CE618A"/><rect x="783" y="315" width="11" height="11" rx="2.5" fill="#A41B4E"/><rect x="798" y="315" width="11" height="11" rx="2.5" fill="#610D2C"/>
   <text x="818" y="325" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9.6" fill="#8A5E71">More</text>
