@@ -378,14 +378,14 @@ def graphql_request(token, username):
               name
               isPrivate
             }
-            contributions(first: 1, orderBy: {field: OCCURRED_AT, direction: DESC}) {
+            contributions(first: 1, orderBy: {direction: DESC}) {
               totalCount
               nodes {
                 occurredAt
               }
             }
           }
-          pullRequestContributions(first: 6, orderBy: {field: OCCURRED_AT, direction: DESC}) {
+          pullRequestContributions(first: 6, orderBy: {direction: DESC}) {
             nodes {
               occurredAt
               pullRequest {
@@ -396,7 +396,7 @@ def graphql_request(token, username):
               }
             }
           }
-          issueContributions(first: 6, orderBy: {field: OCCURRED_AT, direction: DESC}) {
+          issueContributions(first: 6, orderBy: {direction: DESC}) {
             nodes {
               occurredAt
               issue {
