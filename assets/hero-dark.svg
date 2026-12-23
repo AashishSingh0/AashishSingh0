@@ -1,123 +1,134 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="880" height="268" viewBox="0 0 880 268" role="img" aria-label="Rahul Kumar Mahato, Software Engineer, VTU CSE 27, Bangalore">
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="294" viewBox="0 0 880 294" role="img" aria-label="Rahul Kumar Mahato, Software Engineer, VTU CSE 27, Bangalore">
   <defs>
     <clipPath id="hero-dark-clip">
-      <rect x="1" y="1" width="878" height="266" rx="18"/>
+      <rect x="1" y="1" width="878" height="292" rx="20"/>
     </clipPath>
-    <pattern id="hero-dark-dots" width="22" height="22" patternUnits="userSpaceOnUse">
-      <circle cx="2" cy="2" r="1" fill="#26211A"/>
+    <pattern id="hero-dark-grid" width="44" height="44" patternUnits="userSpaceOnUse">
+      <path d="M 44 0 L 0 0 0 44" fill="none" stroke="#1D1914" stroke-width="0.8"/>
     </pattern>
-    <radialGradient id="hero-dark-glow" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#DFC078" stop-opacity="0.28"/>
-      <stop offset="60%" stop-color="#DFC078" stop-opacity="0.06"/>
-      <stop offset="100%" stop-color="#DFC078" stop-opacity="0"/>
+    <radialGradient id="hero-dark-aura-r" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#DFBF75" stop-opacity="0.30"/>
+      <stop offset="55%" stop-color="#DFBF75" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#DFBF75" stop-opacity="0"/>
     </radialGradient>
-    <linearGradient id="hero-dark-bar" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#D8B76E" stop-opacity="0"/>
-      <stop offset="50%" stop-color="#EBD193" stop-opacity="0.9"/>
-      <stop offset="100%" stop-color="#D8B76E" stop-opacity="0"/>
+    <radialGradient id="hero-dark-aura-l" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#DFBF75" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#DFBF75" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="hero-dark-shimmer" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#DAB870" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#EED496" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#DAB870" stop-opacity="0"/>
     </linearGradient>
-    <style>
-      .fade-in {
-        animation: heroFade 0.8s ease-out both;
-      }
-      @keyframes heroFade {
-        from { opacity: 0.92; transform: translateY(2px); }
-        to { opacity: 1; transform: translateY(0); }
-      }
-    </style>
+    <linearGradient id="hero-dark-top-edge" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#DAB870" stop-opacity="0"/>
+      <stop offset="28%" stop-color="#DAB870" stop-opacity="0.65"/>
+      <stop offset="72%" stop-color="#EED496" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#DAB870" stop-opacity="0"/>
+    </linearGradient>
   </defs>
 
   <g clip-path="url(#hero-dark-clip)">
-    <rect x="0" y="0" width="880" height="268" fill="#11100E"/>
-    <rect x="0" y="0" width="880" height="268" fill="url(#hero-dark-dots)" opacity="0.65"/>
+    <rect x="0" y="0" width="880" height="294" fill="#0F0E0C"/>
+    <rect x="0" y="0" width="880" height="294" fill="url(#hero-dark-grid)" opacity="0.62"/>
 
-    <!-- Subtle vertical editorial hairline -->
-    <line x1="600" y1="24" x2="600" y2="244" stroke="#302A21" stroke-width="1" opacity="0.6"/>
-
-    <!-- Ambient glow behind kinetic emblem -->
-    <circle cx="738" cy="134" r="138" fill="url(#hero-dark-glow)">
-      <animate attributeName="opacity" values="0.65;1;0.65" dur="6.5s" repeatCount="indefinite"/>
+    <!-- Layered ambient editorial glow -->
+    <ellipse cx="140" cy="40" rx="220" ry="120" fill="url(#hero-dark-aura-l)"/>
+    <circle cx="728" cy="144" r="158" fill="url(#hero-dark-aura-r)">
+      <animate attributeName="opacity" values="0.7;1;0.7" dur="6.8s" repeatCount="indefinite"/>
     </circle>
 
-    <!-- Bottom animated gold hairline -->
-    <rect x="-260" y="264" width="260" height="3" fill="url(#hero-dark-bar)">
-      <animate attributeName="x" values="-260;880" dur="7s" repeatCount="indefinite"/>
+    <!-- Soft top gold crest line -->
+    <rect x="0" y="0" width="880" height="2.4" fill="url(#hero-dark-top-edge)"/>
+
+    <!-- Subtle editorial divider -->
+    <line x1="582" y1="28" x2="582" y2="266" stroke="#2F281F" stroke-width="1" opacity="0.65"/>
+
+    <!-- Animated bottom scanning shimmer -->
+    <rect x="-280" y="290.5" width="280" height="3" fill="url(#hero-dark-shimmer)">
+      <animate attributeName="x" values="-280;880" dur="7.5s" repeatCount="indefinite"/>
     </rect>
   </g>
 
-  <rect x="0.75" y="0.75" width="878.5" height="266.5" rx="18" fill="none" stroke="#302A21" stroke-width="1.2"/>
-  <path d="M18 32 V18 H32 M848 18 H862 V32 M18 236 V250 H32 M848 250 H862 V236" fill="none" stroke="#D8B76E" stroke-width="1.2" opacity="0.42"/>
+  <rect x="0.75" y="0.75" width="878.5" height="292.5" rx="20" fill="none" stroke="#2F281F" stroke-width="1.2"/>
+  <path d="M18 34 V18 H34 M846 18 H862 V34 M18 260 V276 H34 M846 276 H862 V260" fill="none" stroke="#DAB870" stroke-width="1.25" opacity="0.48"/>
 
   <!-- Eyebrow pill -->
-  <g class="fade-in">
-    <rect x="48" y="42" width="234" height="24" rx="12" fill="#1A1714" stroke="#302A21" stroke-width="1"/>
-    <circle cx="63" cy="54" r="3.5" fill="#D8B76E">
-      <animate attributeName="opacity" values="1;0.35;1" dur="2.8s" repeatCount="indefinite"/>
-    </circle>
-    <text x="75" y="58" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.2" font-weight="600" letter-spacing="1.2" fill="#C9BFA9">PROFILE  |  @AASHISHSINGH0</text>
-  </g>
+  <rect x="50" y="42" width="276" height="24" rx="12" fill="#181512" stroke="#2F281F" stroke-width="1"/>
+  <circle cx="65" cy="54" r="3.4" fill="#79C59A">
+    <animate attributeName="opacity" values="1;0.38;1" dur="2.6s" repeatCount="indefinite"/>
+  </circle>
+  <text x="77" y="57.7" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9.6" font-weight="600" letter-spacing="1.05" fill="#CBC0AA">OPEN TO SWE &amp; ML  |  @AASHISHSINGH0</text>
 
-  <!-- Hero display name -->
-  <text x="48" y="120" font-family="Georgia, 'Times New Roman', serif" font-size="44" font-weight="700" letter-spacing="-0.6" fill="#F5EFE4">Rahul Kumar Mahato</text>
+  <!-- Dual-font editorial masthead -->
+  <text x="50" y="124" font-family="Georgia, 'Times New Roman', serif" font-size="45" font-weight="700" letter-spacing="-0.8" fill="#F6F0E6">Rahul Kumar Mahato</text>
 
-  <!-- Editorial accent rule -->
-  <rect x="48" y="136" width="66" height="2.2" rx="1.1" fill="#D8B76E">
-    <animate attributeName="width" values="52;88;52" dur="5.2s" repeatCount="indefinite"/>
+  <!-- Dynamic accent bar -->
+  <rect x="50" y="140" width="76" height="2.4" rx="1.2" fill="#DAB870">
+    <animate attributeName="width" values="56;98;56" dur="5.4s" repeatCount="indefinite"/>
   </rect>
-  <circle cx="144" cy="137.1" r="1.8" fill="#EBD193" opacity="0.7"/>
+  <polygon points="158,141.2 162,137.2 166,141.2 162,145.2" fill="#EED496" opacity="0.75"/>
 
-  <!-- Subtitle -->
-  <text x="48" y="166" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="500" letter-spacing="0.15" fill="#C9BFA9">Software Engineer | VTU CSE &#x27;27 | Bangalore</text>
-  <text x="48" y="188" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="12.2" letter-spacing="0.2" fill="#8F8473">Full-Stack Cloud Platforms  |  Offline-First PWAs  |  Edge IoT &amp; Applied ML</text>
+  <!-- Role subtitle & focus strip -->
+  <text x="50" y="172" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="16.5" font-weight="600" letter-spacing="0.1" fill="#CBC0AA">Software Engineer | VTU CSE &#x27;27 | Bangalore</text>
+  <text x="50" y="196" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="12.2" fill="#928674">Multi-Tenant Cloud  .  Offline-First PWAs  .  RS485 Edge IoT  .  Applied ML</text>
 
-  <!-- Metric badges -->
-  <g class="fade-in" style="animation-delay:0.00s"><rect x="48" y="206" width="104" height="28" rx="14" fill="#231E15" stroke="#463A26" stroke-width="1"/><text x="100.0" y="224" text-anchor="middle" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11" font-weight="600" letter-spacing="0.4" fill="#D8B76E">CGPA 9.24</text></g><g class="fade-in" style="animation-delay:0.15s"><rect x="162" y="206" width="112" height="28" rx="14" fill="#231E15" stroke="#463A26" stroke-width="1"/><text x="218.0" y="224" text-anchor="middle" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11" font-weight="600" letter-spacing="0.4" fill="#D8B76E">5+ Projects</text></g><g class="fade-in" style="animation-delay:0.30s"><rect x="284" y="206" width="112" height="28" rx="14" fill="#231E15" stroke="#463A26" stroke-width="1"/><text x="340.0" y="224" text-anchor="middle" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11" font-weight="600" letter-spacing="0.4" fill="#D8B76E">3 Live Apps</text></g>
+  <!-- Credential badges -->
+  <g><rect x="50" y="220" width="104" height="29" rx="14.5" fill="#181512" stroke="#483B26" stroke-width="1"/><circle cx="63" cy="234.5" r="2.2" fill="#DAB870"/><text x="107.0" y="238.5" text-anchor="middle" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.4" font-weight="600" letter-spacing="0.35" fill="#F6F0E6">CGPA 9.24</text></g><g><rect x="164" y="220" width="112" height="29" rx="14.5" fill="#181512" stroke="#483B26" stroke-width="1"/><circle cx="177" cy="234.5" r="2.2" fill="#DAB870"/><text x="225.0" y="238.5" text-anchor="middle" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.4" font-weight="600" letter-spacing="0.35" fill="#F6F0E6">5+ Projects</text></g><g><rect x="286" y="220" width="112" height="29" rx="14.5" fill="#181512" stroke="#483B26" stroke-width="1"/><circle cx="299" cy="234.5" r="2.2" fill="#DAB870"/><text x="347.0" y="238.5" text-anchor="middle" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.4" font-weight="600" letter-spacing="0.35" fill="#F6F0E6">3 Live Apps</text></g><g><rect x="408" y="220" width="110" height="29" rx="14.5" fill="#181512" stroke="#483B26" stroke-width="1"/><circle cx="421" cy="234.5" r="2.2" fill="#DAB870"/><text x="468.0" y="238.5" text-anchor="middle" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.4" font-weight="600" letter-spacing="0.35" fill="#F6F0E6">VTU CSE &#x27;27</text></g>
 
-  <!-- Right-side kinetic geometric vector emblem -->
-  <g transform="translate(738, 134)">
-    <!-- Compass ticks -->
-    <g stroke="#D8B76E" stroke-width="1" opacity="0.45">
-      <line x1="0" y1="-98" x2="0" y2="-90"/>
-      <line x1="0" y1="90" x2="0" y2="98"/>
-      <line x1="-98" y1="0" x2="-90" y2="0"/>
-      <line x1="90" y1="0" x2="98" y2="0"/>
+  <!-- Subtle bottom-left status caption -->
+  <text x="50" y="268" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="8.8" letter-spacing="1.1" fill="#928674">BANGALORE, INDIA  |  BUILDING DEPENDABLE SYSTEMS</text>
+
+  <!-- Right architectural astrolabe sculpture -->
+  <g transform="translate(730, 144)">
+    <!-- Cardinal axis lines -->
+    <g stroke="#463B2C" stroke-width="0.9" opacity="0.55">
+      <line x1="0" y1="-106" x2="0" y2="-92"/>
+      <line x1="0" y1="92" x2="0" y2="106"/>
+      <line x1="-106" y1="0" x2="-92" y2="0"/>
+      <line x1="92" y1="0" x2="106" y2="0"/>
     </g>
 
-    <!-- Outer dashed rotating orbit -->
+    <!-- Outer graduated dial ring -->
     <g>
-      <circle r="84" fill="none" stroke="#D8B76E" stroke-width="1" stroke-dasharray="3 7" opacity="0.55"/>
-      <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="44s" repeatCount="indefinite"/>
+      <circle r="92" fill="none" stroke="#DAB870" stroke-width="1" stroke-dasharray="2 8" opacity="0.55"/>
+      <circle r="85" fill="none" stroke="#463B2C" stroke-width="0.65" opacity="0.6"/>
+      <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="56s" repeatCount="indefinite"/>
     </g>
 
-    <!-- Middle counter-rotating ring with satellite nodes -->
+    <!-- Counter-rotating satellite orbit -->
     <g>
-      <circle r="62" fill="none" stroke="#443A2C" stroke-width="1" opacity="0.9"/>
-      <circle cx="62" cy="0" r="3.2" fill="#EBD193"/>
-      <circle cx="-44" cy="-43.7" r="2.2" fill="#D8B76E" opacity="0.7"/>
-      <animateTransform attributeName="transform" type="rotate" from="360" to="0" dur="28s" repeatCount="indefinite"/>
+      <circle r="66" fill="none" stroke="#DAB870" stroke-width="0.85" stroke-dasharray="18 10 4 10" opacity="0.52"/>
+      <circle cx="66" cy="0" r="3.4" fill="#EED496"/>
+      <circle cx="-46.6" cy="-46.6" r="2.2" fill="#DAB870" opacity="0.78"/>
+      <animateTransform attributeName="transform" type="rotate" from="360" to="0" dur="30s" repeatCount="indefinite"/>
     </g>
 
-    <!-- Tilted ellipse orbital path -->
-    <g transform="rotate(-24)">
-      <ellipse rx="72" ry="24" fill="none" stroke="#D8B76E" stroke-width="0.9" opacity="0.38"/>
-      <circle r="2.8" fill="#EBD193">
-        <animateMotion dur="9s" repeatCount="indefinite" path="M -72 0 A 72 24 0 1 0 72 0 A 72 24 0 1 0 -72 0"/>
+    <!-- Dual tilted orbital ellipses -->
+    <g transform="rotate(-26)">
+      <ellipse rx="78" ry="26" fill="none" stroke="#DAB870" stroke-width="0.9" opacity="0.38"/>
+      <circle r="2.6" fill="#EED496">
+        <animateMotion dur="9.5s" repeatCount="indefinite" path="M -78 0 A 78 26 0 1 0 78 0 A 78 26 0 1 0 -78 0"/>
       </circle>
     </g>
-
-    <!-- Central isometric architectural diamond -->
-    <g>
-      <polygon points="0,-32 28,-16 0,0 -28,-16" fill="#292216" stroke="#D8B76E" stroke-width="1.3"/>
-      <polygon points="-28,-16 0,0 0,32 -28,16" fill="#1A1714" stroke="#D8B76E" stroke-width="1.2" opacity="0.95"/>
-      <polygon points="28,-16 0,0 0,32 28,16" fill="#161411" stroke="#D8B76E" stroke-width="1.2" opacity="0.95"/>
-      <polygon points="0,-16 14,-8 0,0 -14,-8" fill="#D8B76E" opacity="0.22"/>
-      <circle cx="0" cy="0" r="3.6" fill="#EBD193">
-        <animate attributeName="r" values="3.1;4.4;3.1" dur="3.6s" repeatCount="indefinite"/>
-        <animate attributeName="opacity" values="0.8;1;0.8" dur="3.6s" repeatCount="indefinite"/>
-      </circle>
-      <animateTransform attributeName="transform" type="translate" values="0,-2;0,3;0,-2" dur="5.8s" repeatCount="indefinite"/>
+    <g transform="rotate(26)">
+      <ellipse rx="74" ry="22" fill="none" stroke="#463B2C" stroke-width="0.8" opacity="0.45"/>
     </g>
 
-    <text x="0" y="114" text-anchor="middle" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9.2" letter-spacing="1.6" fill="#8F8473">EST. 2022  |  BLR</text>
+    <!-- Floating isometric architectural cube core -->
+    <g>
+      <polygon points="0,-36 31,-18 0,0 -31,-18" fill="#2A2215" stroke="#DAB870" stroke-width="1.35"/>
+      <polygon points="-31,-18 0,0 0,36 -31,18" fill="#181512" stroke="#DAB870" stroke-width="1.2"/>
+      <polygon points="31,-18 0,0 0,36 31,18" fill="#151310" stroke="#DAB870" stroke-width="1.2"/>
+      <polygon points="0,-19 16.5,-9.5 0,0 -16.5,-9.5" fill="#DAB870" opacity="0.24"/>
+      <line x1="0" y1="-36" x2="0" y2="0" stroke="#EED496" stroke-width="0.7" opacity="0.5"/>
+      <circle cx="0" cy="0" r="3.8" fill="#EED496">
+        <animate attributeName="r" values="3.2;4.8;3.2" dur="3.5s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0.85;1;0.85" dur="3.5s" repeatCount="indefinite"/>
+      </circle>
+      <animateTransform attributeName="transform" type="translate" values="0,-3;0,3;0,-3" dur="6s" repeatCount="indefinite"/>
+    </g>
+
+    <text x="0" y="122" text-anchor="middle" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="8.8" letter-spacing="1.6" fill="#928674">EST. 2022  |  BLR</text>
   </g>
 </svg>

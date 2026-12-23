@@ -8,13 +8,27 @@
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/bento-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="./assets/bento-light.svg">
-    <img alt="GitHub engineering metrics, top languages, and recent activity" src="./assets/bento-light.svg" width="100%">
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/section-metrics-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="./assets/section-metrics-light.svg">
+    <img alt="01 Engineering Metrics" src="./assets/section-metrics-light.svg" width="100%">
   </picture>
 </p>
 
-### Featured Projects
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/bento-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="./assets/bento-light.svg">
+    <img alt="GitHub engineering metrics, streaks, activity rhythm, and recent activity" src="./assets/bento-light.svg" width="100%">
+  </picture>
+</p>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/section-projects-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="./assets/section-projects-light.svg">
+    <img alt="02 Featured Projects" src="./assets/section-projects-light.svg" width="100%">
+  </picture>
+</p>
 
 <table>
   <tr>
@@ -23,7 +37,7 @@
         <picture>
           <source media="(prefers-color-scheme: dark)" srcset="./assets/project-hajri-dark.svg">
           <source media="(prefers-color-scheme: light)" srcset="./assets/project-hajri-light.svg">
-          <img alt="Hajri: Multi-tenant smart attendance and workforce payroll PWA" src="./assets/project-hajri-light.svg" width="100%">
+          <img alt="Hajri: Multi-tenant attendance and workforce payroll PWA" src="./assets/project-hajri-light.svg" width="100%">
         </picture>
       </a>
     </td>
@@ -61,9 +75,25 @@
 
 <p align="center">
   <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/section-activity-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="./assets/section-activity-light.svg">
+    <img alt="03 Contribution Landscape" src="./assets/section-activity-light.svg" width="100%">
+  </picture>
+</p>
+
+<p align="center">
+  <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/contrib-3d-dark.svg">
     <source media="(prefers-color-scheme: light)" srcset="./assets/contrib-3d-light.svg">
     <img alt="3D isometric contribution calendar for AashishSingh0" src="./assets/contrib-3d-light.svg" width="100%">
+  </picture>
+</p>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/section-stack-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="./assets/section-stack-light.svg">
+    <img alt="04 Technical Stack" src="./assets/section-stack-light.svg" width="100%">
   </picture>
 </p>
 

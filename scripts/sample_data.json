@@ -7,14 +7,12 @@
   "cgpa": "9.24",
   "projects_count": "5+",
   "live_apps_count": "3",
-  "public_repos": 5,
-  "total_stars": 14,
   "total_commits": 412,
   "restricted_contributions": 0,
   "total_contributions": 486,
   "current_streak": 12,
-  "longest_streak": 29,
-  "languages_source": "Portfolio Stack",
+  "longest_streak": 24,
+  "languages_source": "Core Stack Mix",
   "languages": [
     { "name": "Python", "percent": 41.0 },
     { "name": "JavaScript", "percent": 24.5 },
@@ -24,9 +22,9 @@
   ],
   "recent_activity": [
     {
-      "date": "Dec 21",
-      "kind": "COMMIT",
-      "text": "Updated profile SVG generator and Dual Light/Dark theme tokens"
+      "date": "Dec 23",
+      "kind": "BUILD",
+      "text": "Upgraded profile SVG engine with dual-theme editorial headers"
     },
     {
       "date": "Dec 18",
@@ -35,7 +33,7 @@
     },
     {
       "date": "Dec 12",
-      "kind": "RELEASE",
+      "kind": "SHIP",
       "text": "Refined Haversine geofence sync queue notes on portfolio"
     }
   ],
