@@ -85,7 +85,7 @@
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/contrib-3d-dark.svg">
     <source media="(prefers-color-scheme: light)" srcset="./assets/contrib-3d-light.svg">
-    <img alt="3D isometric contribution calendar for AashishSingh0" src="./assets/contrib-3d-light.svg" width="100%">
+    <img alt="Animated 52-week contribution-square heatmap for AashishSingh0" src="./assets/contrib-3d-light.svg" width="100%">
   </picture>
 </p>
 

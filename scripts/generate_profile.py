@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """
-Generate dual-theme (Light / Dark) editorial SVGs for the AashishSingh0 GitHub profile.
+Generate dual-theme (Light / Dark) contribution-square editorial SVGs
+for the AashishSingh0 GitHub profile.
 
 Uses only the Python standard library so GitHub Actions requires zero pip installs.
 Fetches live statistics via the GitHub GraphQL API when a token is available, and
@@ -31,78 +32,140 @@ FONT_SERIF = "Georgia, 'Times New Roman', serif"
 FONT_SANS = "'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif"
 FONT_MONO = "'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace"
 
-WEEKDAY_SHORT = ["SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"]
 WEEKDAY_DISPLAY = ["MON", "TUE", "WED", "THU", "FRI", "SAT", "SUN"]
 WEEKDAY_FULL = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
+
+# Crisp 5x7 bitmap font for monumental "RAHUL" display matrix
+FONT_5X7 = {
+    "R": [
+        "11110",
+        "10001",
+        "10001",
+        "11110",
+        "10100",
+        "10010",
+        "10001",
+    ],
+    "A": [
+        "01110",
+        "10001",
+        "10001",
+        "11111",
+        "10001",
+        "10001",
+        "10001",
+    ],
+    "H": [
+        "10001",
+        "10001",
+        "10001",
+        "11111",
+        "10001",
+        "10001",
+        "10001",
+    ],
+    "U": [
+        "10001",
+        "10001",
+        "10001",
+        "10001",
+        "10001",
+        "10001",
+        "01110",
+    ],
+    "L": [
+        "10000",
+        "10000",
+        "10000",
+        "10000",
+        "10000",
+        "10000",
+        "11111",
+    ],
+}
+
+# Crisp 5x5 bitmap font for secondary "KUMAR MAHATO" matrix line
+FONT_5X5 = {
+    "K": ["10001", "10010", "11100", "10010", "10001"],
+    "U": ["10001", "10001", "10001", "10001", "01110"],
+    "M": ["10001", "11011", "10101", "10001", "10001"],
+    "A": ["01110", "10001", "11111", "10001", "10001"],
+    "R": ["11110", "10001", "11110", "10010", "10001"],
+    "H": ["10001", "10001", "11111", "10001", "10001"],
+    "T": ["11111", "00100", "00100", "00100", "00100"],
+    "O": ["01110", "10001", "10001", "10001", "01110"],
+}
+
+# 17x17 contribution-square pixel monogram ("RM" inside subtle architectural frame)
+RM_MOSAIC = [
+    "11100000000000111",
+    "10000000000000001",
+    "10000000000000001",
+    "00000000000000000",
+    "00111100010001000",
+    "00100010011011000",
+    "00100010010101000",
+    "00111100010001000",
+    "00101000010001000",
+    "00100100010001000",
+    "00100010010001000",
+    "00000000000000000",
+    "00000111111100000",
+    "00000000000000000",
+    "10000000000000001",
+    "10000000000000001",
+    "11100000000000111",
+]
 
 THEMES = {
     "light": {
         "bg": "#FAF7F2",
-        "bg_alt": "#F2ECE1",
+        "bg_alt": "#F1EBE0",
         "surface": "#FFFDF9",
-        "surface_soft": "#F5F0E7",
-        "border": "#DED4C2",
-        "border_strong": "#C7B69B",
-        "ink": "#201811",
-        "ink_secondary": "#574839",
-        "ink_muted": "#82725F",
-        "gold": "#966F24",
-        "gold_bright": "#BC933E",
-        "gold_soft": "#ECE0C6",
+        "border": "#DDD2BE",
+        "border_strong": "#C5B498",
+        "ink": "#1F1710",
+        "ink_secondary": "#564738",
+        "ink_muted": "#82715E",
+        "gold": "#956E22",
+        "gold_bright": "#C4973A",
+        "gold_flash": "#DFB861",
+        "gold_soft": "#ECE0C5",
         "gold_glow": "#D4AE5D",
-        "grid_line": "#EAE2D3",
-        "pill_bg": "#F2E9D7",
-        "pill_border": "#D6C39E",
-        "bar_bg": "#E9E1D2",
-        "track": "#EAE2D4",
-        "shadow": "#DDD2BE",
-        "lang_palette": ["#966F24", "#5F4626", "#C29B4F", "#3D3024", "#A48B63", "#7C6D58"],
-        "iso_levels": [
-            ("#EDE6DA", "#DDD3C2", "#CFC3B0"),
-            ("#E2CCA0", "#C9AC75", "#B4955D"),
-            ("#CAA255", "#AF873C", "#96712C"),
-            ("#A37A29", "#87621D", "#6F4E14"),
-            ("#6A4B16", "#53390F", "#3F2A09"),
-        ],
-        "iso_base": "#E3DACB",
-        "iso_base_left": "#D2C5B1",
-        "iso_base_right": "#C3B49E",
+        "pill_bg": "#F1E8D5",
+        "pill_border": "#D6C29C",
+        "track": "#EAE2D3",
+        "sq_empty": "#EFE8DC",
+        "sq_dim": "#E5DAC7",
+        # 5 contribution-square intensity levels (0..4)
+        "levels": ["#EDE6DA", "#E1CAA0", "#CAA153", "#9F7626", "#644512"],
+        "lang_palette": ["#8C661E", "#5C4324", "#C39B4D", "#3B2E22", "#A48B62", "#7C6D58"],
         "status_live": "#276449",
         "status_live_bg": "#E5EFE9",
         "status_preview": "#87621D",
         "status_preview_bg": "#F2E8D3",
     },
     "dark": {
-        "bg": "#0F0E0C",
-        "bg_alt": "#151310",
-        "surface": "#181512",
-        "surface_soft": "#1F1B16",
-        "border": "#2F281F",
-        "border_strong": "#463B2C",
+        "bg": "#0F0D0B",
+        "bg_alt": "#15120F",
+        "surface": "#181511",
+        "border": "#2E271E",
+        "border_strong": "#463B2B",
         "ink": "#F6F0E6",
-        "ink_secondary": "#CBC0AA",
-        "ink_muted": "#928674",
-        "gold": "#DAB870",
-        "gold_bright": "#EED496",
+        "ink_secondary": "#CCC0AA",
+        "ink_muted": "#928573",
+        "gold": "#DCB96F",
+        "gold_bright": "#F0D696",
+        "gold_flash": "#FFF0C2",
         "gold_soft": "#2A2215",
         "gold_glow": "#DFBF75",
-        "grid_line": "#1D1914",
         "pill_bg": "#221C13",
         "pill_border": "#483B26",
-        "bar_bg": "#231E18",
-        "track": "#26211A",
-        "shadow": "#070605",
-        "lang_palette": ["#E5C57B", "#B8934A", "#8B6E37", "#D1C2A6", "#6E5B3E", "#9C907B"],
-        "iso_levels": [
-            ("#24201A", "#1C1813", "#15120E"),
-            ("#544528", "#42351E", "#322716"),
-            ("#8A6E35", "#725A2A", "#5B4720"),
-            ("#BE9849", "#A07E3A", "#84662E"),
-            ("#EACC80", "#CCB065", "#AC904B"),
-        ],
-        "iso_base": "#1E1B16",
-        "iso_base_left": "#16130F",
-        "iso_base_right": "#100E0B",
+        "track": "#252019",
+        "sq_empty": "#1B1712",
+        "sq_dim": "#241E17",
+        "levels": ["#221E18", "#504124", "#866B33", "#BD9748", "#EDD084"],
+        "lang_palette": ["#E9C97E", "#BA954B", "#8D7038", "#D2C3A6", "#6F5B3D", "#9B8F7A"],
         "status_live": "#79C59A",
         "status_live_bg": "#17271F",
         "status_preview": "#E0C078",
@@ -111,10 +174,10 @@ THEMES = {
 }
 
 SECTIONS = [
-    ("metrics", "01", "ENGINEERING METRICS", "Contributions, consistency, stack mix, and recent cadence"),
-    ("projects", "02", "FEATURED PROJECTS", "Selected production systems, IoT telemetry, and core builds"),
-    ("activity", "03", "CONTRIBUTION LANDSCAPE", "52-week isometric activity map and weekly rhythm"),
-    ("stack", "04", "TECHNICAL STACK", "Grouped tools from raw sensor frames to cloud APIs"),
+    ("metrics", "01", "ENGINEERING METRICS", "Square-built telemetry, streaks, and stack mix"),
+    ("projects", "02", "FEATURED PROJECTS", "Selected production systems, IoT, and core builds"),
+    ("activity", "03", "CONTRIBUTION LANDSCAPE", "52-week animated contribution-square heatmap"),
+    ("stack", "04", "TECHNICAL STACK", "Grouped tools from sensor frames to cloud APIs"),
 ]
 
 PROJECTS = [
@@ -181,25 +244,53 @@ STACK_GROUPS = [
         "index": "01",
         "title": "BACKEND & CLOUD",
         "icon": "server",
-        "items": ["Python", "FastAPI", "Flask", "SQLAlchemy", "REST APIs", "JWT Auth"],
+        "items": [
+            ("Python", 5),
+            ("FastAPI", 5),
+            ("Flask", 4),
+            ("SQLAlchemy", 4),
+            ("REST APIs", 5),
+            ("JWT Auth", 4),
+        ],
     },
     {
         "index": "02",
         "title": "FRONTEND & PWA",
         "icon": "layers",
-        "items": ["React 19", "Vite", "Tailwind CSS", "JavaScript", "IndexedDB", "Offline Sync"],
+        "items": [
+            ("React 19", 5),
+            ("Vite", 4),
+            ("Tailwind CSS", 5),
+            ("JavaScript", 5),
+            ("IndexedDB", 4),
+            ("Offline Sync", 4),
+        ],
     },
     {
         "index": "03",
         "title": "DATA & DATABASES",
         "icon": "database",
-        "items": ["PostgreSQL", "MySQL (3NF)", "SQL Triggers", "Indexing", "NumPy", "Pandas"],
+        "items": [
+            ("PostgreSQL", 5),
+            ("MySQL (3NF)", 5),
+            ("SQL Triggers", 4),
+            ("Indexing", 4),
+            ("NumPy", 4),
+            ("Pandas", 4),
+        ],
     },
     {
         "index": "04",
         "title": "AI, IOT & SYSTEMS",
         "icon": "chip",
-        "items": ["Scikit-Learn", "MobileNetV2", "OpenCV", "RS485 Modbus", "Java Swing", "Git & Linux"],
+        "items": [
+            ("Scikit-Learn", 5),
+            ("MobileNetV2", 4),
+            ("OpenCV", 4),
+            ("RS485 Modbus", 4),
+            ("Java Swing", 4),
+            ("Git & Linux", 5),
+        ],
     },
 ]
 
@@ -217,7 +308,6 @@ def esc(text):
 
 
 def sanitize_text(text, max_len=70):
-    """Strip disallowed punctuation (em-dash, arrows) and clamp length cleanly."""
     cleaned = str(text or "")
     for bad, rep in (
         ("\u2014", ", "),
@@ -239,7 +329,6 @@ def sanitize_text(text, max_len=70):
 
 
 def build_sample_calendar(end_date=None):
-    """Create a realistic deterministic 52-week calendar for offline local preview."""
     if end_date is None:
         end_date = dt.date(2026, 12, 23)
     rng = random.Random(20270924)
@@ -277,7 +366,7 @@ def build_sample_calendar(end_date=None):
             {
                 "date": cur.isoformat(),
                 "count": count,
-                "weekday": (cur.weekday() + 1) % 7,  # 0=Sun .. 6=Sat
+                "weekday": (cur.weekday() + 1) % 7,
             }
         )
         cur += dt.timedelta(days=1)
@@ -286,7 +375,6 @@ def build_sample_calendar(end_date=None):
 
 
 def compute_calendar_stats(days):
-    """Compute streaks, active days, peak day, and Mon..Sun weekday distribution."""
     if not days:
         return {
             "current_streak": 0,
@@ -299,10 +387,7 @@ def compute_calendar_stats(days):
             "total_days": 0,
         }
     ordered = sorted(days, key=lambda d: d["date"])
-    longest = 0
-    run = 0
-    active_days = 0
-    peak_count = 0
+    longest = run = active_days = peak_count = 0
     peak_date = ""
     weekday_mon_sun = [0] * 7
 
@@ -362,22 +447,26 @@ def load_sample_data():
     days = build_sample_calendar(dt.date.today())
     stats = compute_calendar_stats(days)
     total_contrib = sum(d["count"] for d in days)
-    data["calendar_days"] = days
-    data["total_contributions"] = total_contrib
-    data["total_commits"] = max(1, int(total_contrib * 0.86))
-    data["restricted_contributions"] = 0
-    data["current_streak"] = stats["current_streak"]
-    data["longest_streak"] = stats["longest_streak"]
-    data["active_days"] = stats["active_days"]
-    data["peak_count"] = stats["peak_count"]
-    data["peak_date"] = stats["peak_date"]
-    data["weekday_mon_sun"] = stats["weekday_mon_sun"]
-    data["best_weekday"] = stats["best_weekday"]
-    data["total_days"] = stats["total_days"]
-    data["updated_label"] = format_updated_stamp()
-    data["is_sample"] = True
-    data["data_label"] = "Preview Data"
-    data["languages_source"] = "Core Stack Mix"
+    data.update(
+        {
+            "calendar_days": days,
+            "total_contributions": total_contrib,
+            "total_commits": max(1, int(total_contrib * 0.86)),
+            "restricted_contributions": 0,
+            "current_streak": stats["current_streak"],
+            "longest_streak": stats["longest_streak"],
+            "active_days": stats["active_days"],
+            "peak_count": stats["peak_count"],
+            "peak_date": stats["peak_date"],
+            "weekday_mon_sun": stats["weekday_mon_sun"],
+            "best_weekday": stats["best_weekday"],
+            "total_days": stats["total_days"],
+            "updated_label": format_updated_stamp(),
+            "is_sample": True,
+            "data_label": "Preview Data",
+            "languages_source": "Core Stack Mix",
+        }
+    )
     return data
 
 
@@ -461,7 +550,7 @@ def graphql_request(token, username):
         headers={
             "Authorization": f"bearer {token}",
             "Content-Type": "application/json",
-            "User-Agent": "AashishSingh0-profile-generator/2.0",
+            "User-Agent": "AashishSingh0-profile-generator/3.0",
         },
         method="POST",
     )
@@ -496,7 +585,6 @@ def transform_graphql_user(user, username):
     public_commits = int(contrib.get("totalCommitContributions") or 0)
     restricted_count = int(contrib.get("restrictedContributionsCount") or 0)
 
-    # Aggregate languages only from non-profile public non-fork repos
     repo_nodes = (user.get("repositories") or {}).get("nodes") or []
     lang_bytes = {}
     for repo in repo_nodes:
@@ -527,7 +615,7 @@ def transform_graphql_user(user, username):
         languages = FALLBACK_LANGUAGES
         languages_source = "Core Stack Mix"
 
-    # Strict privacy safeguard: never emit private repo names, PR titles, or issue titles
+    # Strict privacy guard: never expose private repository names, PR titles, or issue titles
     events = []
     private_commits_seen = False
     for entry in contrib.get("commitContributionsByRepository") or []:
@@ -594,7 +682,6 @@ def transform_graphql_user(user, username):
     events.sort(key=lambda pair: pair[0], reverse=True)
     recent_activity = [item for _, item in events[:3]]
 
-    # Fill remaining activity slots with genuine live-computed cadence insights
     derived = []
     if restricted_count > 0:
         derived.append(
@@ -659,25 +746,89 @@ def transform_graphql_user(user, username):
     }
 
 
-def render_section_header(slug, index, title, subtitle, theme_name):
-    t = THEMES[theme_name]
-    w, h = 880, 44
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="{esc(title)}">
-  <rect x="0" y="13" width="28" height="18" rx="9" fill="{t["pill_bg"]}" stroke="{t["pill_border"]}" stroke-width="0.9"/>
-  <text x="14" y="25.5" text-anchor="middle" font-family="{FONT_MONO}" font-size="9.4" font-weight="700" letter-spacing="0.4" fill="{t["gold"]}">{esc(index)}</text>
-  <text x="40" y="26" font-family="{FONT_MONO}" font-size="11.2" font-weight="700" letter-spacing="1.8" fill="{t["ink"]}">{esc(title)}</text>
-  <line x1="252" y1="22" x2="544" y2="22" stroke="{t["border"]}" stroke-width="1"/>
-  <circle cx="544" cy="22" r="2" fill="{t["gold"]}" opacity="0.75"/>
-  <text x="{w - 2}" y="25.8" text-anchor="end" font-family="{FONT_SANS}" font-size="11" fill="{t["ink_muted"]}">{esc(subtitle)}</text>
-</svg>
-'''
+def render_bitmap_text(text, font_map, x0, y0, sq, gap, rx, t, wave_dur=5.2, col_step=0.09, base_level=3):
+    """Render text out of animated contribution squares with a smooth diagonal light wave."""
+    parts = []
+    pitch = sq + gap
+    col_offset = 0
+    base_fill = t["levels"][base_level]
+    bright_fill = t["levels"][4]
+    flash_fill = t["gold_flash"]
+
+    for ch in text:
+        if ch == " ":
+            col_offset += 2
+            continue
+        glyph = font_map.get(ch)
+        if not glyph:
+            continue
+        width_cols = len(glyph[0])
+        for r, row_bits in enumerate(glyph):
+            for c, bit in enumerate(row_bits):
+                gx = col_offset + c
+                px = x0 + gx * pitch
+                py = y0 + r * pitch
+                if bit == "1":
+                    delay = round((gx * col_step + r * 0.05) % wave_dur, 2)
+                    # Always visible at frame 0; wave lights each square sequentially
+                    parts.append(
+                        f'<rect x="{px:.1f}" y="{py:.1f}" width="{sq}" height="{sq}" rx="{rx}" fill="{base_fill}">'
+                        f'<animate attributeName="fill" values="{base_fill};{bright_fill};{flash_fill};{bright_fill};{base_fill}" '
+                        f'keyTimes="0;0.14;0.24;0.36;1" dur="{wave_dur}s" begin="{delay}s" repeatCount="indefinite"/>'
+                        f"</rect>"
+                    )
+                else:
+                    parts.append(
+                        f'<rect x="{px:.1f}" y="{py:.1f}" width="{sq}" height="{sq}" rx="{rx}" fill="{t["sq_dim"]}" opacity="0.55"/>'
+                    )
+        col_offset += width_cols + 1
+    return "".join(parts)
 
 
 def render_hero(data, theme_name):
     t = THEMES[theme_name]
-    w, h = 880, 294
+    w, h = 880, 316
     uid = f"hero-{theme_name}"
 
+    # Monumental "RAHUL" (29 cols x 7 rows)
+    rahul_svg = render_bitmap_text("RAHUL", FONT_5X7, 46, 64, 13.4, 2.5, 2.6, t, wave_dur=5.4, col_step=0.11, base_level=3)
+    # Crisp flush "KUMAR MAHATO" (67 cols x 5 rows -> ~459px wide, aligned to RAHUL)
+    sub_name_svg = render_bitmap_text("KUMAR MAHATO", FONT_5X5, 46, 186, 5.65, 1.25, 1.2, t, wave_dur=5.4, col_step=0.055, base_level=2)
+
+    # Right 17x17 contribution-square pixel monogram ("RM")
+    rng = random.Random(20261223)
+    mx0, my0, m_sq, m_gap = 608, 44, 10.6, 2.0
+    m_pitch = m_sq + m_gap
+    mosaic_parts = []
+    for r, row_bits in enumerate(RM_MOSAIC):
+        for c, bit in enumerate(row_bits):
+            px = mx0 + c * m_pitch
+            py = my0 + r * m_pitch
+            if bit == "1":
+                delay = round(((c + r) * 0.11) % 4.8, 2)
+                base_col = t["levels"][3] if (2 <= r <= 12) else t["levels"][2]
+                mosaic_parts.append(
+                    f'<rect x="{px:.1f}" y="{py:.1f}" width="{m_sq}" height="{m_sq}" rx="2.1" fill="{base_col}">'
+                    f'<animate attributeName="fill" values="{base_col};{t["levels"][4]};{t["gold_flash"]};{t["levels"][4]};{base_col}" '
+                    f'keyTimes="0;0.12;0.22;0.34;1" dur="4.8s" begin="{delay}s" repeatCount="indefinite"/>'
+                    f"</rect>"
+                )
+            else:
+                roll = rng.random()
+                if roll < 0.18:
+                    c_bg = t["levels"][1]
+                    delay = round(rng.uniform(0, 4.5), 2)
+                    mosaic_parts.append(
+                        f'<rect x="{px:.1f}" y="{py:.1f}" width="{m_sq}" height="{m_sq}" rx="2.1" fill="{t["sq_empty"]}" opacity="0.9">'
+                        f'<animate attributeName="fill" values="{t["sq_empty"]};{c_bg};{t["sq_empty"]}" dur="4.6s" begin="{delay}s" repeatCount="indefinite"/>'
+                        f"</rect>"
+                    )
+                else:
+                    mosaic_parts.append(
+                        f'<rect x="{px:.1f}" y="{py:.1f}" width="{m_sq}" height="{m_sq}" rx="2.1" fill="{t["sq_empty"]}" opacity="0.72"/>'
+                    )
+
+    # Credential pills aligned cleanly under role line
     badge_items = [
         ("CGPA 9.24", 104),
         ("5+ Projects", 112),
@@ -685,217 +836,169 @@ def render_hero(data, theme_name):
         ("VTU CSE '27", 110),
     ]
     pills_svg = []
-    px = 50
+    px = 46
     for label, bw in badge_items:
         pills_svg.append(
-            f'<g>'
-            f'<rect x="{px}" y="220" width="{bw}" height="29" rx="14.5" fill="{t["surface"]}" stroke="{t["pill_border"]}" stroke-width="1"/>'
-            f'<circle cx="{px + 13}" cy="234.5" r="2.2" fill="{t["gold"]}"/>'
-            f'<text x="{px + bw / 2 + 5:.1f}" y="238.5" text-anchor="middle" font-family="{FONT_MONO}" font-size="10.4" font-weight="600" letter-spacing="0.35" fill="{t["ink"]}">{esc(label)}</text>'
-            f"</g>"
+            f'<rect x="{px}" y="264" width="{bw}" height="28" rx="7" fill="{t["surface"]}" stroke="{t["pill_border"]}" stroke-width="1"/>'
+            f'<rect x="{px + 9}" y="275" width="6" height="6" rx="1.4" fill="{t["gold"]}"/>'
+            f'<text x="{px + bw / 2 + 5:.1f}" y="281.8" text-anchor="middle" font-family="{FONT_MONO}" font-size="10.2" font-weight="600" letter-spacing="0.3" fill="{t["ink"]}">{esc(label)}</text>'
         )
         px += bw + 10
 
-    ticks = (
-        f'<path d="M18 34 V18 H34 M846 18 H862 V34 M18 260 V276 H34 M846 276 H862 V260" '
-        f'fill="none" stroke="{t["gold"]}" stroke-width="1.25" opacity="0.48"/>'
-    )
+    # Tiny live building-blocks pulse inside eyebrow pill
+    eyebrow_squares = []
+    for i in range(4):
+        d = round(i * 0.35, 2)
+        eyebrow_squares.append(
+            f'<rect x="{280 + i * 9}" y="34" width="6" height="6" rx="1.4" fill="{t["levels"][2]}">'
+            f'<animate attributeName="fill" values="{t["levels"][1]};{t["levels"][4]};{t["levels"][1]}" dur="2.2s" begin="{d}s" repeatCount="indefinite"/>'
+            f"</rect>"
+        )
 
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="Rahul Kumar Mahato, Software Engineer, VTU CSE 27, Bangalore">
   <defs>
     <clipPath id="{uid}-clip">
       <rect x="1" y="1" width="{w - 2}" height="{h - 2}" rx="20"/>
     </clipPath>
-    <pattern id="{uid}-grid" width="44" height="44" patternUnits="userSpaceOnUse">
-      <path d="M 44 0 L 0 0 0 44" fill="none" stroke="{t["grid_line"]}" stroke-width="0.8"/>
+    <pattern id="{uid}-sqbg" width="16" height="16" patternUnits="userSpaceOnUse">
+      <rect x="1.5" y="1.5" width="13" height="13" rx="2.5" fill="none" stroke="{t["sq_dim"]}" stroke-width="0.7" opacity="0.55"/>
     </pattern>
-    <radialGradient id="{uid}-aura-r" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="{t["gold_glow"]}" stop-opacity="0.30"/>
-      <stop offset="55%" stop-color="{t["gold_glow"]}" stop-opacity="0.08"/>
+    <radialGradient id="{uid}-aura" cx="78%" cy="48%" r="42%">
+      <stop offset="0%" stop-color="{t["gold_glow"]}" stop-opacity="0.22"/>
       <stop offset="100%" stop-color="{t["gold_glow"]}" stop-opacity="0"/>
     </radialGradient>
-    <radialGradient id="{uid}-aura-l" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="{t["gold_glow"]}" stop-opacity="0.14"/>
-      <stop offset="100%" stop-color="{t["gold_glow"]}" stop-opacity="0"/>
-    </radialGradient>
-    <linearGradient id="{uid}-shimmer" x1="0%" y1="0%" x2="100%" y2="0%">
+    <linearGradient id="{uid}-sweep" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="{t["gold"]}" stop-opacity="0"/>
-      <stop offset="50%" stop-color="{t["gold_bright"]}" stop-opacity="0.95"/>
-      <stop offset="100%" stop-color="{t["gold"]}" stop-opacity="0"/>
-    </linearGradient>
-    <linearGradient id="{uid}-top-edge" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="{t["gold"]}" stop-opacity="0"/>
-      <stop offset="28%" stop-color="{t["gold"]}" stop-opacity="0.65"/>
-      <stop offset="72%" stop-color="{t["gold_bright"]}" stop-opacity="0.65"/>
+      <stop offset="50%" stop-color="{t["gold_flash"]}" stop-opacity="0.95"/>
       <stop offset="100%" stop-color="{t["gold"]}" stop-opacity="0"/>
     </linearGradient>
   </defs>
 
   <g clip-path="url(#{uid}-clip)">
     <rect x="0" y="0" width="{w}" height="{h}" fill="{t["bg"]}"/>
-    <rect x="0" y="0" width="{w}" height="{h}" fill="url(#{uid}-grid)" opacity="0.62"/>
-
-    <!-- Layered ambient editorial glow -->
-    <ellipse cx="140" cy="40" rx="220" ry="120" fill="url(#{uid}-aura-l)"/>
-    <circle cx="728" cy="144" r="158" fill="url(#{uid}-aura-r)">
-      <animate attributeName="opacity" values="0.7;1;0.7" dur="6.8s" repeatCount="indefinite"/>
-    </circle>
-
-    <!-- Soft top gold crest line -->
-    <rect x="0" y="0" width="{w}" height="2.4" fill="url(#{uid}-top-edge)"/>
-
-    <!-- Subtle editorial divider -->
-    <line x1="582" y1="28" x2="582" y2="266" stroke="{t["border"]}" stroke-width="1" opacity="0.65"/>
-
-    <!-- Animated bottom scanning shimmer -->
-    <rect x="-280" y="{h - 3.5}" width="280" height="3" fill="url(#{uid}-shimmer)">
-      <animate attributeName="x" values="-280;880" dur="7.5s" repeatCount="indefinite"/>
+    <rect x="0" y="0" width="{w}" height="{h}" fill="url(#{uid}-sqbg)" opacity="0.52"/>
+    <rect x="0" y="0" width="{w}" height="{h}" fill="url(#{uid}-aura)"/>
+    <line x1="566" y1="26" x2="566" y2="290" stroke="{t["border"]}" stroke-width="1" opacity="0.7"/>
+    <rect x="-260" y="{h - 3.5}" width="260" height="3" fill="url(#{uid}-sweep)">
+      <animate attributeName="x" values="-260;880" dur="6.8s" repeatCount="indefinite"/>
     </rect>
   </g>
 
   <rect x="0.75" y="0.75" width="{w - 1.5}" height="{h - 1.5}" rx="20" fill="none" stroke="{t["border"]}" stroke-width="1.2"/>
-  {ticks}
 
-  <!-- Eyebrow pill -->
-  <rect x="50" y="42" width="276" height="24" rx="12" fill="{t["surface"]}" stroke="{t["border"]}" stroke-width="1"/>
-  <circle cx="65" cy="54" r="3.4" fill="{t["status_live"]}">
-    <animate attributeName="opacity" values="1;0.38;1" dur="2.6s" repeatCount="indefinite"/>
-  </circle>
-  <text x="77" y="57.7" font-family="{FONT_MONO}" font-size="9.6" font-weight="600" letter-spacing="1.05" fill="{t["ink_secondary"]}">OPEN TO SWE &amp; ML  |  @{esc(data["username"].upper())}</text>
-
-  <!-- Dual-font editorial masthead -->
-  <text x="50" y="124" font-family="{FONT_SERIF}" font-size="45" font-weight="700" letter-spacing="-0.8" fill="{t["ink"]}">{esc(data["display_name"])}</text>
-
-  <!-- Dynamic accent bar -->
-  <rect x="50" y="140" width="76" height="2.4" rx="1.2" fill="{t["gold"]}">
-    <animate attributeName="width" values="56;98;56" dur="5.4s" repeatCount="indefinite"/>
+  <!-- Eyebrow pill with animated contribution squares -->
+  <rect x="46" y="25" width="280" height="24" rx="6" fill="{t["surface"]}" stroke="{t["border"]}" stroke-width="1"/>
+  <rect x="57" y="33.5" width="7" height="7" rx="1.6" fill="{t["status_live"]}">
+    <animate attributeName="opacity" values="1;0.35;1" dur="2.4s" repeatCount="indefinite"/>
   </rect>
-  <polygon points="158,141.2 162,137.2 166,141.2 162,145.2" fill="{t["gold_bright"]}" opacity="0.75"/>
+  <text x="72" y="40.8" font-family="{FONT_MONO}" font-size="9.6" font-weight="600" letter-spacing="0.9" fill="{t["ink_secondary"]}">OPEN TO SWE &amp; ML  |  @AASHISHSINGH0</text>
+  {"".join(eyebrow_squares)}
 
-  <!-- Role subtitle & focus strip -->
-  <text x="50" y="172" font-family="{FONT_SANS}" font-size="16.5" font-weight="600" letter-spacing="0.1" fill="{t["ink_secondary"]}">{esc(data["subtitle"])}</text>
-  <text x="50" y="196" font-family="{FONT_SANS}" font-size="12.2" fill="{t["ink_muted"]}">Multi-Tenant Cloud  .  Offline-First PWAs  .  RS485 Edge IoT  .  Applied ML</text>
+  <!-- Contribution-square pixel display name -->
+  <g aria-hidden="true">
+    {rahul_svg}
+    {sub_name_svg}
+  </g>
 
-  <!-- Credential badges -->
+  <!-- Subtitle & credential badges -->
+  <text x="46" y="248" font-family="{FONT_SANS}" font-size="15.8" font-weight="600" fill="{t["ink_secondary"]}">{esc(data["subtitle"])}</text>
   {"".join(pills_svg)}
 
-  <!-- Subtle bottom-left status caption -->
-  <text x="50" y="268" font-family="{FONT_MONO}" font-size="8.8" letter-spacing="1.1" fill="{t["ink_muted"]}">BANGALORE, INDIA  |  BUILDING DEPENDABLE SYSTEMS</text>
-
-  <!-- Right architectural astrolabe sculpture -->
-  <g transform="translate(730, 144)">
-    <!-- Cardinal axis lines -->
-    <g stroke="{t["border_strong"]}" stroke-width="0.9" opacity="0.55">
-      <line x1="0" y1="-106" x2="0" y2="-92"/>
-      <line x1="0" y1="92" x2="0" y2="106"/>
-      <line x1="-106" y1="0" x2="-92" y2="0"/>
-      <line x1="92" y1="0" x2="106" y2="0"/>
-    </g>
-
-    <!-- Outer graduated dial ring -->
-    <g>
-      <circle r="92" fill="none" stroke="{t["gold"]}" stroke-width="1" stroke-dasharray="2 8" opacity="0.55"/>
-      <circle r="85" fill="none" stroke="{t["border_strong"]}" stroke-width="0.65" opacity="0.6"/>
-      <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="56s" repeatCount="indefinite"/>
-    </g>
-
-    <!-- Counter-rotating satellite orbit -->
-    <g>
-      <circle r="66" fill="none" stroke="{t["gold"]}" stroke-width="0.85" stroke-dasharray="18 10 4 10" opacity="0.52"/>
-      <circle cx="66" cy="0" r="3.4" fill="{t["gold_bright"]}"/>
-      <circle cx="-46.6" cy="-46.6" r="2.2" fill="{t["gold"]}" opacity="0.78"/>
-      <animateTransform attributeName="transform" type="rotate" from="360" to="0" dur="30s" repeatCount="indefinite"/>
-    </g>
-
-    <!-- Dual tilted orbital ellipses -->
-    <g transform="rotate(-26)">
-      <ellipse rx="78" ry="26" fill="none" stroke="{t["gold"]}" stroke-width="0.9" opacity="0.38"/>
-      <circle r="2.6" fill="{t["gold_bright"]}">
-        <animateMotion dur="9.5s" repeatCount="indefinite" path="M -78 0 A 78 26 0 1 0 78 0 A 78 26 0 1 0 -78 0"/>
-      </circle>
-    </g>
-    <g transform="rotate(26)">
-      <ellipse rx="74" ry="22" fill="none" stroke="{t["border_strong"]}" stroke-width="0.8" opacity="0.45"/>
-    </g>
-
-    <!-- Floating isometric architectural cube core -->
-    <g>
-      <polygon points="0,-36 31,-18 0,0 -31,-18" fill="{t["gold_soft"]}" stroke="{t["gold"]}" stroke-width="1.35"/>
-      <polygon points="-31,-18 0,0 0,36 -31,18" fill="{t["surface"]}" stroke="{t["gold"]}" stroke-width="1.2"/>
-      <polygon points="31,-18 0,0 0,36 31,18" fill="{t["bg_alt"]}" stroke="{t["gold"]}" stroke-width="1.2"/>
-      <polygon points="0,-19 16.5,-9.5 0,0 -16.5,-9.5" fill="{t["gold"]}" opacity="0.24"/>
-      <line x1="0" y1="-36" x2="0" y2="0" stroke="{t["gold_bright"]}" stroke-width="0.7" opacity="0.5"/>
-      <circle cx="0" cy="0" r="3.8" fill="{t["gold_bright"]}">
-        <animate attributeName="r" values="3.2;4.8;3.2" dur="3.5s" repeatCount="indefinite"/>
-        <animate attributeName="opacity" values="0.85;1;0.85" dur="3.5s" repeatCount="indefinite"/>
-      </circle>
-      <animateTransform attributeName="transform" type="translate" values="0,-3;0,3;0,-3" dur="6s" repeatCount="indefinite"/>
-    </g>
-
-    <text x="0" y="122" text-anchor="middle" font-family="{FONT_MONO}" font-size="8.8" letter-spacing="1.6" fill="{t["ink_muted"]}">EST. 2022  |  BLR</text>
-  </g>
+  <!-- Right 17x17 contribution-square monogram mosaic -->
+  <rect x="594" y="30" width="240" height="240" rx="16" fill="{t["surface"]}" stroke="{t["border"]}" stroke-width="1.1"/>
+  <g>{"".join(mosaic_parts)}</g>
+  <text x="714" y="286" text-anchor="middle" font-family="{FONT_MONO}" font-size="8.8" font-weight="600" letter-spacing="1.2" fill="{t["ink_muted"]}">PIXEL MOSAIC  |  EST. 2022</text>
 </svg>
 '''
 
 
-def build_smooth_sparkline(days, x, y, width, height, t):
-    """Build a smooth cubic-bezier 12-week weekly-totals area sparkline."""
+def render_section_header(slug, index, title, subtitle, theme_name):
+    t = THEMES[theme_name]
+    w, h = 880, 44
+    sq_pulse = []
+    for i in range(5):
+        d = round(i * 0.28, 2)
+        sq_pulse.append(
+            f'<rect x="{258 + i * 10}" y="18" width="7.2" height="7.2" rx="1.6" fill="{t["levels"][2]}">'
+            f'<animate attributeName="fill" values="{t["levels"][1]};{t["levels"][4]};{t["levels"][1]}" dur="2.8s" begin="{d}s" repeatCount="indefinite"/>'
+            f"</rect>"
+        )
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="{esc(title)}">
+  <rect x="0" y="12" width="28" height="20" rx="5" fill="{t["pill_bg"]}" stroke="{t["pill_border"]}" stroke-width="0.9"/>
+  <text x="14" y="25.5" text-anchor="middle" font-family="{FONT_MONO}" font-size="9.4" font-weight="700" letter-spacing="0.4" fill="{t["gold"]}">{esc(index)}</text>
+  <text x="40" y="25.8" font-family="{FONT_MONO}" font-size="11.2" font-weight="700" letter-spacing="1.7" fill="{t["ink"]}">{esc(title)}</text>
+  {"".join(sq_pulse)}
+  <line x1="316" y1="21.6" x2="546" y2="21.6" stroke="{t["border"]}" stroke-width="1"/>
+  <rect x="545" y="19.1" width="5" height="5" rx="1.2" fill="{t["gold"]}"/>
+  <text x="{w - 2}" y="25.6" text-anchor="end" font-family="{FONT_SANS}" font-size="11" fill="{t["ink_muted"]}">{esc(subtitle)}</text>
+</svg>
+'''
+
+
+def build_square_sparkline(days, x, y, t):
+    """12-week stacked contribution-square sparkline (6 rows tall max)."""
     recent = days[-84:] if len(days) >= 84 else days
     buckets = []
     chunk = max(1, math.ceil(len(recent) / 12))
     for i in range(0, len(recent), chunk):
         buckets.append(sum(d["count"] for d in recent[i : i + chunk]))
-    if len(buckets) < 2:
-        buckets = [2, 5, 4, 7, 6, 9]
+    buckets = buckets[-12:]
+    if len(buckets) < 12:
+        buckets = [0] * (12 - len(buckets)) + buckets
     vmax = max(buckets) or 1
-    step_x = width / max(1, len(buckets) - 1)
-    pts = []
-    for i, val in enumerate(buckets):
-        px = x + i * step_x
-        py = y + height - (val / vmax) * (height - 10) - 2
-        pts.append((px, py))
+    sq, gap = 8.4, 2.6
+    pitch = sq + gap
+    rows = 6
+    parts = []
+    for c, val in enumerate(buckets):
+        filled = int(round((val / vmax) * rows)) if val > 0 else 0
+        for r in range(rows):
+            px = x + c * pitch
+            py = y + (rows - 1 - r) * pitch
+            if r < filled:
+                lvl = min(4, 1 + int((r / max(1, rows - 1)) * 3))
+                base_col = t["levels"][lvl]
+                delay = round(c * 0.14 + r * 0.04, 2)
+                parts.append(
+                    f'<rect x="{px:.1f}" y="{py:.1f}" width="{sq}" height="{sq}" rx="1.8" fill="{base_col}">'
+                    f'<animate attributeName="fill" values="{base_col};{t["levels"][4]};{base_col}" '
+                    f'dur="3.8s" begin="{delay}s" repeatCount="indefinite"/>'
+                    f"</rect>"
+                )
+            else:
+                parts.append(
+                    f'<rect x="{px:.1f}" y="{py:.1f}" width="{sq}" height="{sq}" rx="1.8" fill="{t["sq_empty"]}"/>'
+                )
+    return "".join(parts)
 
-    # Smooth horizontal-tangent cubic bezier segments
-    segs = [f"M {pts[0][0]:.1f} {pts[0][1]:.1f}"]
-    for i in range(len(pts) - 1):
-        x1, y1 = pts[i]
-        x2, y2 = pts[i + 1]
-        cx = (x1 + x2) / 2.0
-        segs.append(f"C {cx:.1f} {y1:.1f}, {cx:.1f} {y2:.1f}, {x2:.1f} {y2:.1f}")
-    line_d = " ".join(segs)
-    area_d = f"{line_d} L {pts[-1][0]:.1f} {y + height:.1f} L {pts[0][0]:.1f} {y + height:.1f} Z"
-    lx, ly = pts[-1]
-    return (
-        f'<path d="{area_d}" fill="{t["gold"]}" opacity="0.16"/>'
-        f'<path d="{line_d}" fill="none" stroke="{t["gold"]}" stroke-width="2" stroke-linecap="round"/>'
-        f'<circle cx="{lx:.1f}" cy="{ly:.1f}" r="5" fill="{t["gold_bright"]}" opacity="0.24">'
-        f'<animate attributeName="r" values="4;7.5;4" dur="2.8s" repeatCount="indefinite"/>'
-        f"</circle>"
-        f'<circle cx="{lx:.1f}" cy="{ly:.1f}" r="2.8" fill="{t["gold_bright"]}"/>'
-    )
 
-
-def render_ring_gauge(cx, cy, r, ratio, value_text, label_text, color, t):
-    """Compact architectural arc gauge inside the Streak bento tile."""
-    clamped = max(0.06, min(1.0, ratio))
-    circumference = 2.0 * math.pi * r
-    dash = clamped * circumference
-    return (
-        f'<g>'
-        f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="{t["track"]}" stroke-width="4.2"/>'
-        f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="{color}" stroke-width="4.2" '
-        f'stroke-linecap="round" stroke-dasharray="{dash:.1f} {circumference:.1f}" '
-        f'transform="rotate(-90 {cx} {cy})"/>'
-        f'<text x="{cx}" y="{cy + 5.5}" text-anchor="middle" font-family="{FONT_SERIF}" font-size="18" font-weight="700" fill="{t["ink"]}">{esc(value_text)}</text>'
-        f'<text x="{cx}" y="{cy + r + 15}" text-anchor="middle" font-family="{FONT_MONO}" font-size="8.6" font-weight="600" letter-spacing="0.5" fill="{t["ink_muted"]}">{esc(label_text)}</text>'
-        f"</g>"
-    )
+def render_streak_matrix(x, y, cur_val, lng_val, t):
+    """Compact 2x7 contribution-square streak matrix strips."""
+    parts = []
+    sq, gap = 9.2, 2.8
+    pitch = sq + gap
+    # Current streak strip (14 squares scaled to longest or 14)
+    total_cur_cells = 14
+    lit_cur = min(total_cur_cells, cur_val if cur_val <= total_cur_cells else int(round((cur_val / max(1, lng_val)) * total_cur_cells)))
+    for i in range(total_cur_cells):
+        px = x + i * pitch
+        if i < lit_cur:
+            lvl = 4 if i == lit_cur - 1 else (3 if i >= lit_cur - 4 else 2)
+            base_col = t["levels"][lvl]
+            delay = round(i * 0.12, 2)
+            parts.append(
+                f'<rect x="{px:.1f}" y="{y}" width="{sq}" height="{sq}" rx="2" fill="{base_col}">'
+                f'<animate attributeName="fill" values="{base_col};{t["gold_flash"]};{base_col}" dur="3.4s" begin="{delay}s" repeatCount="indefinite"/>'
+                f"</rect>"
+            )
+        else:
+            parts.append(f'<rect x="{px:.1f}" y="{y}" width="{sq}" height="{sq}" rx="2" fill="{t["sq_empty"]}"/>')
+    return "".join(parts)
 
 
 def render_bento(data, theme_name):
     t = THEMES[theme_name]
-    w, h = 880, 412
-    uid = f"bento-{theme_name}"
+    w, h = 880, 420
     is_sample = bool(data.get("is_sample"))
     status_color = t["status_preview"] if is_sample else t["status_live"]
     status_bg = t["status_preview_bg"] if is_sample else t["status_live_bg"]
@@ -905,7 +1008,7 @@ def render_bento(data, theme_name):
     total_commits = int(data["total_commits"])
     restricted = int(data.get("restricted_contributions") or 0)
     if restricted > 0 and total_commits > 0:
-        commit_sub = f"Public commits: {total_commits:,}  |  Private: {restricted:,}"
+        commit_sub = f"Public: {total_commits:,}  |  Private: {restricted:,}"
     elif restricted > 0:
         commit_sub = f"Includes {restricted:,} anonymous private counts"
     else:
@@ -919,44 +1022,65 @@ def render_bento(data, theme_name):
     peak_date = data.get("peak_date") or "N/A"
     active_pct = int(round((active_days / total_days) * 100.0))
 
-    spark_svg = build_smooth_sparkline(data.get("calendar_days", []), 218, 88, 128, 52, t)
+    spark_svg = build_square_sparkline(data.get("calendar_days", []), 218, 86, t)
+    streak_strip = render_streak_matrix(400, 138, cur_streak, lng_streak, t)
 
-    # Dual arc gauges for Coding Streak tile (never empty!)
-    cur_ratio = (cur_streak / max(1, lng_streak)) if lng_streak > 0 else 0.08
-    lng_ratio = min(1.0, lng_streak / 30.0) if lng_streak > 0 else 0.08
-    streak_svg = (
-        render_ring_gauge(436, 112, 26, cur_ratio, str(cur_streak), "CURRENT", t["ink"], t)
-        + render_ring_gauge(548, 112, 26, lng_ratio, str(lng_streak), "LONGEST", t["gold"], t)
-    )
+    # Mini 4x10 activity density square grid inside Activity Rhythm tile
+    rng = random.Random(202607)
+    rhythm_squares = []
+    density_lit = max(3, int(round((active_days / total_days) * 40)))
+    for i in range(40):
+        c = i % 10
+        r = i // 10
+        rx_p = 636 + c * 9.8
+        ry_p = 140 + r * 4.4
+        # Distribute lit squares nicely
+        if rng.random() < (density_lit / 40.0):
+            lvl = rng.choice([2, 3, 4])
+            rhythm_squares.append(f'<rect x="{rx_p:.1f}" y="{ry_p:.1f}" width="7.4" height="3.2" rx="0.9" fill="{t["levels"][lvl]}"/>')
+        else:
+            rhythm_squares.append(f'<rect x="{rx_p:.1f}" y="{ry_p:.1f}" width="7.4" height="3.2" rx="0.9" fill="{t["sq_empty"]}"/>')
 
-    # Stacked language bar
+    # Discrete 39-square waffle Language Mix bar (contribution-square style!)
     langs = (data.get("languages") or FALLBACK_LANGUAGES)[:6]
-    bar_x, bar_y, bar_w, bar_h = 44, 218, 438, 12
-    bar_segments = []
-    cur_x = bar_x
     total_pct = sum(float(l["percent"]) for l in langs) or 100.0
+    total_cells = 39
+    alloc = []
     for idx, lang in enumerate(langs):
-        seg_w = (float(lang["percent"]) / total_pct) * bar_w
-        if idx == len(langs) - 1:
-            seg_w = max(0.0, (bar_x + bar_w) - cur_x)
+        exact = (float(lang["percent"]) / total_pct) * total_cells
+        alloc.append((idx, max(1, int(round(exact)))))
+    # Adjust total cells to match 39 precisely
+    diff = total_cells - sum(v for _, v in alloc)
+    if diff != 0 and alloc:
+        alloc[0] = (alloc[0][0], max(1, alloc[0][1] + diff))
+    waffle_cells = []
+    ci = 0
+    for idx, count_c in alloc:
         color = t["lang_palette"][idx % len(t["lang_palette"])]
-        bar_segments.append(
-            f'<rect x="{cur_x:.1f}" y="{bar_y}" width="{seg_w + 0.5:.1f}" height="{bar_h}" fill="{color}"/>'
-        )
-        cur_x += seg_w
+        for _ in range(count_c):
+            if ci >= total_cells:
+                break
+            wx = 44 + ci * 11.2
+            delay = round(ci * 0.06, 2)
+            waffle_cells.append(
+                f'<rect x="{wx:.1f}" y="218" width="9" height="14" rx="2.2" fill="{color}">'
+                f'<animate attributeName="opacity" values="0.88;1;0.88" dur="3.6s" begin="{delay}s" repeatCount="indefinite"/>'
+                f"</rect>"
+            )
+            ci += 1
 
     legend_svg = []
     for idx, lang in enumerate(langs):
         col = idx % 3
         row = idx // 3
         lx = 44 + col * 149
-        ly = 252 + row * 22
+        ly = 256 + row * 22
         color = t["lang_palette"][idx % len(t["lang_palette"])]
         name = sanitize_text(lang["name"], 13)
         pct = f"{float(lang['percent']):.1f}%"
         legend_svg.append(
             f'<g>'
-            f'<circle cx="{lx + 4}" cy="{ly - 3.5}" r="4" fill="{color}"/>'
+            f'<rect x="{lx}" y="{ly - 8}" width="8.5" height="8.5" rx="2" fill="{color}"/>'
             f'<text x="{lx + 14}" y="{ly}" font-family="{FONT_SANS}" font-size="11.2" font-weight="500" fill="{t["ink"]}">{esc(name)}</text>'
             f'<text x="{lx + 140}" y="{ly}" text-anchor="end" font-family="{FONT_MONO}" font-size="10.2" fill="{t["ink_muted"]}">{esc(pct)}</text>'
             f"</g>"
@@ -968,7 +1092,7 @@ def render_bento(data, theme_name):
         col = idx % 2
         row = idx // 2
         sx = 534 + col * 160
-        sy = 219 + row * 40
+        sy = 222 + row * 40
         snap_svg.append(
             f'<g>'
             f'<text x="{sx}" y="{sy}" font-family="{FONT_MONO}" font-size="9" letter-spacing="0.8" fill="{t["ink_muted"]}">{esc(item["label"].upper())}</text>'
@@ -976,23 +1100,22 @@ def render_bento(data, theme_name):
             f"</g>"
         )
 
-    # Timeline-connected Recent Activity strip (strictly sanitized)
     activity = data.get("recent_activity") or []
     act_svg = []
     if len(activity) > 1:
         act_svg.append(
-            f'<line x1="106" y1="330" x2="106" y2="{330 + (min(3, len(activity)) - 1) * 23}" stroke="{t["border_strong"]}" stroke-width="1" opacity="0.7"/>'
+            f'<line x1="106" y1="336" x2="106" y2="{336 + (min(3, len(activity)) - 1) * 23}" stroke="{t["border_strong"]}" stroke-width="1" opacity="0.7"/>'
         )
     for idx, item in enumerate(activity[:3]):
-        ry = 333 + idx * 23
+        ry = 340 + idx * 23
         date_txt = sanitize_text(item.get("date", ""), 10)
         kind_txt = sanitize_text(item.get("kind", "EVENT"), 8).upper()
         body_txt = sanitize_text(item.get("text", ""), 74)
-        dot_fill = t["gold_bright"] if idx == 0 else t["surface"]
+        sq_fill = t["levels"][4] if idx == 0 else t["levels"][2]
         act_svg.append(
             f'<g>'
             f'<text x="94" y="{ry}" text-anchor="end" font-family="{FONT_MONO}" font-size="9.8" fill="{t["ink_muted"]}">{esc(date_txt)}</text>'
-            f'<polygon points="106,{ry - 7.5} 110,{ry - 3.5} 106,{ry + 0.5} 102,{ry - 3.5}" fill="{dot_fill}" stroke="{t["gold"]}" stroke-width="1.1"/>'
+            f'<rect x="102" y="{ry - 8}" width="8" height="8" rx="1.8" fill="{sq_fill}"/>'
             f'<rect x="120" y="{ry - 10.5}" width="60" height="14.5" rx="4" fill="{t["pill_bg"]}" stroke="{t["pill_border"]}" stroke-width="0.8"/>'
             f'<text x="150" y="{ry - 0.3}" text-anchor="middle" font-family="{FONT_MONO}" font-size="8.4" font-weight="700" letter-spacing="0.45" fill="{t["gold"]}">{esc(kind_txt)}</text>'
             f'<text x="194" y="{ry}" font-family="{FONT_SANS}" font-size="11.6" fill="{t["ink_secondary"]}">{esc(body_txt)}</text>'
@@ -1000,143 +1123,138 @@ def render_bento(data, theme_name):
         )
 
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="GitHub engineering metrics, streaks, activity cadence, and recent activity">
-  <defs>
-    <clipPath id="{uid}-bar-clip">
-      <rect x="{bar_x}" y="{bar_y}" width="{bar_w}" height="{bar_h}" rx="6"/>
-    </clipPath>
-  </defs>
-
   <rect x="0.75" y="0.75" width="{w - 1.5}" height="{h - 1.5}" rx="18" fill="{t["bg"]}" stroke="{t["border"]}" stroke-width="1.2"/>
 
-  <!-- Top telemetry bar -->
   <text x="26" y="31" font-family="{FONT_MONO}" font-size="10" font-weight="600" letter-spacing="1.2" fill="{t["ink_muted"]}">UPDATED  {esc(data.get("updated_label", "").upper())}</text>
   <text x="220" y="31" font-family="{FONT_MONO}" font-size="9.4" letter-spacing="0.6" fill="{t["gold"]}">PRIVATE REPO NAMES HIDDEN</text>
 
-  <rect x="742" y="15" width="114" height="22" rx="11" fill="{status_bg}" stroke="{status_color}" stroke-width="0.85"/>
-  <circle cx="757" cy="26" r="3" fill="{status_color}">
-    <animate attributeName="opacity" values="1;0.4;1" dur="2.6s" repeatCount="indefinite"/>
-  </circle>
-  <text x="766" y="29.5" font-family="{FONT_MONO}" font-size="9.2" font-weight="700" letter-spacing="0.8" fill="{status_color}">{status_text}</text>
+  <rect x="742" y="15" width="114" height="22" rx="6" fill="{status_bg}" stroke="{status_color}" stroke-width="0.85"/>
+  <rect x="753" y="22.5" width="7" height="7" rx="1.6" fill="{status_color}">
+    <animate attributeName="opacity" values="1;0.35;1" dur="2.5s" repeatCount="indefinite"/>
+  </rect>
+  <text x="767" y="29.5" font-family="{FONT_MONO}" font-size="9.1" font-weight="700" letter-spacing="0.75" fill="{status_color}">{status_text}</text>
 
-  <!-- Row 1 Tile A: Contributions & Smooth Sparkline -->
-  <rect x="24" y="48" width="344" height="118" rx="14" fill="{t["surface"]}" stroke="{t["border"]}" stroke-width="1"/>
+  <!-- Row 1 Tile A: Contributions + Stacked Square Sparkline -->
+  <rect x="24" y="48" width="344" height="122" rx="14" fill="{t["surface"]}" stroke="{t["border"]}" stroke-width="1"/>
   <text x="44" y="72" font-family="{FONT_MONO}" font-size="9.4" font-weight="700" letter-spacing="1.05" fill="{t["ink_muted"]}">CONTRIBUTIONS (1Y)</text>
-  <text x="348" y="72" text-anchor="end" font-family="{FONT_MONO}" font-size="8.6" font-weight="600" letter-spacing="0.6" fill="{t["gold"]}">12W TREND</text>
+  <text x="348" y="72" text-anchor="end" font-family="{FONT_MONO}" font-size="8.6" font-weight="600" letter-spacing="0.6" fill="{t["gold"]}">12W BLOCKS</text>
   <text x="44" y="122" font-family="{FONT_SERIF}" font-size="42" font-weight="700" fill="{t["ink"]}">{total_contrib:,}</text>
-  <text x="44" y="148" font-family="{FONT_SANS}" font-size="11.2" fill="{t["ink_secondary"]}">{esc(commit_sub)}</text>
-  {spark_svg}
+  <text x="44" y="150" font-family="{FONT_SANS}" font-size="11.2" fill="{t["ink_secondary"]}">{esc(commit_sub)}</text>
+  <g>{spark_svg}</g>
 
-  <!-- Row 1 Tile B: Coding Streak Dual Arc Gauges -->
-  <rect x="380" y="48" width="224" height="118" rx="14" fill="{t["surface"]}" stroke="{t["border"]}" stroke-width="1"/>
+  <!-- Row 1 Tile B: Coding Streak Matrix -->
+  <rect x="380" y="48" width="224" height="122" rx="14" fill="{t["surface"]}" stroke="{t["border"]}" stroke-width="1"/>
   <text x="400" y="72" font-family="{FONT_MONO}" font-size="9.4" font-weight="700" letter-spacing="1.05" fill="{t["ink_muted"]}">CODING STREAK (DAYS)</text>
-  {streak_svg}
+  <text x="400" y="112" font-family="{FONT_SERIF}" font-size="34" font-weight="700" fill="{t["ink"]}">{cur_streak}</text>
+  <text x="400" y="128" font-family="{FONT_MONO}" font-size="8.6" font-weight="600" fill="{t["ink_muted"]}">CURRENT</text>
+  <line x1="490" y1="84" x2="490" y2="128" stroke="{t["border"]}" stroke-width="1"/>
+  <text x="506" y="112" font-family="{FONT_SERIF}" font-size="34" font-weight="700" fill="{t["gold"]}">{lng_streak}</text>
+  <text x="506" y="128" font-family="{FONT_MONO}" font-size="8.6" font-weight="600" fill="{t["ink_muted"]}">LONGEST</text>
+  <g>{streak_strip}</g>
+  <text x="400" y="160" font-family="{FONT_MONO}" font-size="8.1" fill="{t["ink_muted"]}">Active streak blocks</text>
 
-  <!-- Row 1 Tile C: Activity Rhythm (Replaces empty 0 repos / 0 stars!) -->
-  <rect x="616" y="48" width="240" height="118" rx="14" fill="{t["surface"]}" stroke="{t["border"]}" stroke-width="1"/>
+  <!-- Row 1 Tile C: Activity Rhythm -->
+  <rect x="616" y="48" width="240" height="122" rx="14" fill="{t["surface"]}" stroke="{t["border"]}" stroke-width="1"/>
   <text x="636" y="72" font-family="{FONT_MONO}" font-size="9.4" font-weight="700" letter-spacing="1.05" fill="{t["ink_muted"]}">ACTIVITY RHYTHM</text>
-  <text x="636" y="116" font-family="{FONT_SERIF}" font-size="34" font-weight="700" fill="{t["ink"]}">{active_days}</text>
-  <text x="636" y="134" font-family="{FONT_SANS}" font-size="10.8" fill="{t["ink_secondary"]}">Active days ({active_pct}%)</text>
-  <line x1="744" y1="86" x2="744" y2="146" stroke="{t["border"]}" stroke-width="1"/>
-  <text x="762" y="116" font-family="{FONT_SERIF}" font-size="34" font-weight="700" fill="{t["gold"]}">{peak_count}</text>
-  <text x="762" y="134" font-family="{FONT_SANS}" font-size="10.8" fill="{t["ink_secondary"]}">Peak ({esc(peak_date)})</text>
-  <text x="636" y="153" font-family="{FONT_MONO}" font-size="8.6" fill="{t["ink_muted"]}">Best day: {esc(data.get("best_weekday", "Monday"))}</text>
+  <text x="636" y="112" font-family="{FONT_SERIF}" font-size="34" font-weight="700" fill="{t["ink"]}">{active_days}</text>
+  <text x="636" y="128" font-family="{FONT_SANS}" font-size="10.4" fill="{t["ink_secondary"]}">Active ({active_pct}%)</text>
+  <line x1="738" y1="84" x2="738" y2="128" stroke="{t["border"]}" stroke-width="1"/>
+  <text x="754" y="112" font-family="{FONT_SERIF}" font-size="34" font-weight="700" fill="{t["gold"]}">{peak_count}</text>
+  <text x="754" y="128" font-family="{FONT_SANS}" font-size="10.4" fill="{t["ink_secondary"]}">Peak ({esc(peak_date)})</text>
+  <g>{"".join(rhythm_squares)}</g>
+  <text x="836" y="159" text-anchor="end" font-family="{FONT_MONO}" font-size="8.2" fill="{t["ink_muted"]}">Best: {esc(data.get("best_weekday", "Monday")[:3].upper())}</text>
 
-  <!-- Row 2 Tile D: Core Languages -->
-  <rect x="24" y="178" width="478" height="108" rx="14" fill="{t["surface"]}" stroke="{t["border"]}" stroke-width="1"/>
-  <text x="44" y="202" font-family="{FONT_MONO}" font-size="9.4" font-weight="700" letter-spacing="1.05" fill="{t["ink_muted"]}">LANGUAGE MIX</text>
-  <text x="482" y="202" text-anchor="end" font-family="{FONT_MONO}" font-size="8.8" font-weight="600" letter-spacing="0.6" fill="{t["gold"]}">{esc(data.get("languages_source", "Core Stack Mix").upper())}</text>
-  <rect x="{bar_x}" y="{bar_y}" width="{bar_w}" height="{bar_h}" rx="6" fill="{t["bar_bg"]}"/>
-  <g clip-path="url(#{uid}-bar-clip)">
-    {"".join(bar_segments)}
-  </g>
+  <!-- Row 2 Tile D: Contribution-Square Waffle Language Bar -->
+  <rect x="24" y="182" width="478" height="110" rx="14" fill="{t["surface"]}" stroke="{t["border"]}" stroke-width="1"/>
+  <text x="44" y="204" font-family="{FONT_MONO}" font-size="9.4" font-weight="700" letter-spacing="1.05" fill="{t["ink_muted"]}">LANGUAGE MIX</text>
+  <text x="482" y="204" text-anchor="end" font-family="{FONT_MONO}" font-size="8.8" font-weight="600" letter-spacing="0.6" fill="{t["gold"]}">{esc(data.get("languages_source", "Core Stack Mix").upper())}</text>
+  <g>{"".join(waffle_cells)}</g>
   {"".join(legend_svg)}
 
-  <!-- Row 2 Tile E: Verified Snapshot -->
-  <rect x="514" y="178" width="342" height="108" rx="14" fill="{t["surface"]}" stroke="{t["border"]}" stroke-width="1"/>
-  <text x="534" y="202" font-family="{FONT_MONO}" font-size="9.4" font-weight="700" letter-spacing="1.05" fill="{t["ink_muted"]}">PROFILE SNAPSHOT</text>
-  <line x1="674" y1="215" x2="674" y2="270" stroke="{t["border"]}" stroke-width="0.9" opacity="0.7"/>
+  <!-- Row 2 Tile E: Profile Snapshot -->
+  <rect x="514" y="182" width="342" height="110" rx="14" fill="{t["surface"]}" stroke="{t["border"]}" stroke-width="1"/>
+  <text x="534" y="204" font-family="{FONT_MONO}" font-size="9.4" font-weight="700" letter-spacing="1.05" fill="{t["ink_muted"]}">PROFILE SNAPSHOT</text>
+  <line x1="674" y1="218" x2="674" y2="274" stroke="{t["border"]}" stroke-width="0.9" opacity="0.7"/>
   {"".join(snap_svg)}
 
-  <!-- Row 3: Timeline Activity Feed -->
-  <rect x="24" y="298" width="832" height="94" rx="14" fill="{t["surface"]}" stroke="{t["border"]}" stroke-width="1"/>
-  <text x="44" y="316" font-family="{FONT_MONO}" font-size="9.2" font-weight="700" letter-spacing="1.2" fill="{t["gold"]}">RECENT ACTIVITY</text>
-  <text x="836" y="316" text-anchor="end" font-family="{FONT_MONO}" font-size="8.4" letter-spacing="0.5" fill="{t["ink_muted"]}">AUTO-UPDATED  |  ANONYMIZED PRIVATE COUNTS</text>
+  <!-- Row 3: Square-Node Activity Feed -->
+  <rect x="24" y="304" width="832" height="96" rx="14" fill="{t["surface"]}" stroke="{t["border"]}" stroke-width="1"/>
+  <text x="44" y="322" font-family="{FONT_MONO}" font-size="9.2" font-weight="700" letter-spacing="1.2" fill="{t["gold"]}">RECENT ACTIVITY</text>
+  <text x="836" y="322" text-anchor="end" font-family="{FONT_MONO}" font-size="8.4" letter-spacing="0.5" fill="{t["ink_muted"]}">AUTO-UPDATED  |  ANONYMIZED PRIVATE COUNTS</text>
   {"".join(act_svg)}
 </svg>
 '''
 
 
-def render_project_glyph(kind, t):
-    if kind == "geofence":
-        return f'''<g transform="translate(364, 88)">
-    <circle r="31" fill="none" stroke="{t["border_strong"]}" stroke-width="0.8" stroke-dasharray="2 4"/>
-    <circle r="21" fill="{t["gold"]}" fill-opacity="0.09" stroke="{t["gold"]}" stroke-width="1.15"/>
-    <circle r="9" fill="none" stroke="{t["gold_bright"]}" stroke-width="1.15">
-      <animate attributeName="r" values="6;28;6" dur="4s" repeatCount="indefinite"/>
-      <animate attributeName="opacity" values="0.9;0.06;0.9" dur="4s" repeatCount="indefinite"/>
-    </circle>
-    <circle r="4.2" fill="{t["gold_bright"]}"/>
-    <line x1="-35" y1="0" x2="-24" y2="0" stroke="{t["border_strong"]}" stroke-width="0.9"/>
-    <line x1="24" y1="0" x2="35" y2="0" stroke="{t["border_strong"]}" stroke-width="0.9"/>
-    <line x1="0" y1="-35" x2="0" y2="-24" stroke="{t["border_strong"]}" stroke-width="0.9"/>
-    <line x1="0" y1="24" x2="0" y2="35" stroke="{t["border_strong"]}" stroke-width="0.9"/>
-  </g>'''
-    if kind == "sensor":
-        return f'''<g transform="translate(330, 58)">
-    <rect x="0" y="0" width="76" height="58" rx="9" fill="{t["bg_alt"]}" stroke="{t["border_strong"]}" stroke-width="0.9"/>
-    <line x1="8" y1="29" x2="68" y2="29" stroke="{t["border"]}" stroke-width="0.7" stroke-dasharray="2 3"/>
-    <polyline points="8,36 18,36 25,16 33,44 43,22 52,32 68,32" fill="none" stroke="{t["gold"]}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-    <circle cx="25" cy="16" r="2.8" fill="{t["gold_bright"]}">
-      <animate attributeName="opacity" values="1;0.35;1" dur="2.1s" repeatCount="indefinite"/>
-    </circle>
-    <circle cx="43" cy="22" r="2.2" fill="{t["gold"]}"/>
-    <rect x="10" y="47" width="32" height="4" rx="2" fill="{t["border_strong"]}" opacity="0.75"/>
-    <circle cx="64" cy="49" r="2.4" fill="{t["status_live"]}"/>
-  </g>'''
-    if kind == "schema":
-        return f'''<g transform="translate(330, 58)">
-    <rect x="1" y="2" width="31" height="22" rx="4" fill="{t["bg_alt"]}" stroke="{t["gold"]}" stroke-width="1.1"/>
-    <rect x="1" y="2" width="31" height="6" rx="3" fill="{t["gold"]}" opacity="0.22"/>
-    <line x1="6" y1="13" x2="26" y2="13" stroke="{t["ink_muted"]}" stroke-width="1.1"/>
-    <line x1="6" y1="18" x2="20" y2="18" stroke="{t["ink_muted"]}" stroke-width="1.1" opacity="0.7"/>
-    <rect x="44" y="2" width="31" height="22" rx="4" fill="{t["bg_alt"]}" stroke="{t["border_strong"]}" stroke-width="1.1"/>
-    <rect x="44" y="2" width="31" height="6" rx="3" fill="{t["border_strong"]}" opacity="0.3"/>
-    <line x1="49" y1="13" x2="69" y2="13" stroke="{t["ink_muted"]}" stroke-width="1.1"/>
-    <line x1="49" y1="18" x2="63" y2="18" stroke="{t["ink_muted"]}" stroke-width="1.1" opacity="0.7"/>
-    <rect x="22" y="34" width="32" height="22" rx="4" fill="{t["gold_soft"]}" stroke="{t["gold"]}" stroke-width="1.15"/>
-    <line x1="27" y1="42" x2="49" y2="42" stroke="{t["gold"]}" stroke-width="1.2"/>
-    <line x1="27" y1="48" x2="43" y2="48" stroke="{t["ink_secondary"]}" stroke-width="1.1"/>
-    <path d="M16.5 24 V30 H38 V34 M59.5 24 V30 H38" fill="none" stroke="{t["gold"]}" stroke-width="1.05" opacity="0.82"/>
-    <circle cx="38" cy="30" r="2" fill="{t["gold_bright"]}"/>
-  </g>'''
-    return f'''<g transform="translate(330, 58)">
-    <rect x="0" y="2" width="76" height="15" rx="4" fill="{t["bg_alt"]}" stroke="{t["gold"]}" stroke-width="1.05"/>
-    <circle cx="8" cy="9.5" r="2" fill="{t["gold"]}"/>
-    <circle cx="15" cy="9.5" r="2" fill="{t["border_strong"]}"/>
-    <rect x="24" y="7.5" width="42" height="4" rx="2" fill="{t["gold"]}" opacity="0.35"/>
-    <rect x="0" y="23" width="35" height="33" rx="4" fill="{t["bg_alt"]}" stroke="{t["border_strong"]}" stroke-width="1"/>
-    <rect x="41" y="23" width="35" height="33" rx="4" fill="{t["gold_soft"]}" stroke="{t["gold"]}" stroke-width="1"/>
-    <line x1="7" y1="33" x2="28" y2="33" stroke="{t["ink_muted"]}" stroke-width="1.3" stroke-linecap="round"/>
-    <line x1="7" y1="41" x2="23" y2="41" stroke="{t["ink_muted"]}" stroke-width="1.3" stroke-linecap="round"/>
-    <line x1="7" y1="49" x2="18" y2="49" stroke="{t["ink_muted"]}" stroke-width="1.3" stroke-linecap="round" opacity="0.65"/>
-    <rect x="48" y="32" width="21" height="4.5" rx="2" fill="{t["gold"]}"/>
-    <rect x="48" y="42" width="14" height="4.5" rx="2" fill="{t["gold_bright"]}" opacity="0.72">
-      <animate attributeName="width" values="9;21;9" dur="3.6s" repeatCount="indefinite"/>
-    </rect>
-  </g>'''
+def render_pixel_glyph(kind, t):
+    """6x6 pixel contribution-square domain icons for Featured Project cards."""
+    grids = {
+        "geofence": [
+            "011110",
+            "100001",
+            "101101",
+            "101101",
+            "100001",
+            "011110",
+        ],
+        "sensor": [
+            "000100",
+            "001100",
+            "111011",
+            "001010",
+            "000110",
+            "111111",
+        ],
+        "schema": [
+            "110011",
+            "110011",
+            "011110",
+            "001100",
+            "011110",
+            "011110",
+        ],
+        "mvc": [
+            "111111",
+            "100001",
+            "000000",
+            "110111",
+            "110101",
+            "110111",
+        ],
+    }
+    grid = grids.get(kind, grids["geofence"])
+    parts = []
+    sq, gap = 9.0, 2.2
+    pitch = sq + gap
+    x0, y0 = 338, 55
+    for r, row in enumerate(grid):
+        for c, bit in enumerate(row):
+            px = x0 + c * pitch
+            py = y0 + r * pitch
+            if bit == "1":
+                delay = round((r + c) * 0.22, 2)
+                base_col = t["levels"][3] if (kind != "geofence" or (r in (2, 3) and c in (2, 3))) else t["levels"][2]
+                parts.append(
+                    f'<rect x="{px:.1f}" y="{py:.1f}" width="{sq}" height="{sq}" rx="2" fill="{base_col}">'
+                    f'<animate attributeName="fill" values="{base_col};{t["levels"][4]};{base_col}" dur="3.6s" begin="{delay}s" repeatCount="indefinite"/>'
+                    f"</rect>"
+                )
+            else:
+                parts.append(f'<rect x="{px:.1f}" y="{py:.1f}" width="{sq}" height="{sq}" rx="2" fill="{t["sq_empty"]}"/>')
+    return "".join(parts)
 
 
 def render_project_card(proj, theme_name):
     t = THEMES[theme_name]
-    w, h = 432, 212
+    w, h = 432, 214
     uid = f"proj-{proj['slug']}-{theme_name}"
     pills = []
     px = 24
     for tag in proj["tags"]:
         pw = max(62, len(tag) * 7.2 + 20)
         pills.append(
-            f'<rect x="{px:.1f}" y="166" width="{pw:.1f}" height="24" rx="6" fill="{t["pill_bg"]}" stroke="{t["pill_border"]}" stroke-width="0.9"/>'
-            f'<text x="{px + pw / 2:.1f}" y="181.5" text-anchor="middle" font-family="{FONT_MONO}" font-size="9.5" font-weight="600" fill="{t["ink_secondary"]}">{esc(tag)}</text>'
+            f'<rect x="{px:.1f}" y="168" width="{pw:.1f}" height="24" rx="6" fill="{t["pill_bg"]}" stroke="{t["pill_border"]}" stroke-width="0.9"/>'
+            f'<text x="{px + pw / 2:.1f}" y="183.5" text-anchor="middle" font-family="{FONT_MONO}" font-size="9.5" font-weight="600" fill="{t["ink_secondary"]}">{esc(tag)}</text>'
         )
         px += pw + 7
 
@@ -1148,7 +1266,7 @@ def render_project_card(proj, theme_name):
     <clipPath id="{uid}-clip">
       <rect x="1" y="1" width="{w - 2}" height="{h - 2}" rx="16"/>
     </clipPath>
-    <radialGradient id="{uid}-wash" cx="95%" cy="15%" r="55%">
+    <radialGradient id="{uid}-wash" cx="92%" cy="18%" r="55%">
       <stop offset="0%" stop-color="{t["gold_glow"]}" stop-opacity="0.16"/>
       <stop offset="100%" stop-color="{t["gold_glow"]}" stop-opacity="0"/>
     </radialGradient>
@@ -1157,33 +1275,33 @@ def render_project_card(proj, theme_name):
   <g clip-path="url(#{uid}-clip)">
     <rect x="0" y="0" width="{w}" height="{h}" fill="{t["bg"]}"/>
     <rect x="0" y="0" width="{w}" height="{h}" fill="url(#{uid}-wash)"/>
-    <rect x="24" y="0" width="58" height="3" rx="1.5" fill="{t["gold"]}"/>
+    <rect x="24" y="0" width="56" height="3" rx="1.5" fill="{t["gold"]}"/>
   </g>
   <rect x="0.75" y="0.75" width="{w - 1.5}" height="{h - 1.5}" rx="16" fill="none" stroke="{t["border"]}" stroke-width="1.2"/>
 
   <text x="24" y="34" font-family="{FONT_MONO}" font-size="9.4" font-weight="700" letter-spacing="1.05" fill="{t["gold"]}">{esc(proj["index"])}  |  {esc(proj["category"])}</text>
-  <rect x="{status_x:.1f}" y="18" width="{status_w:.1f}" height="21" rx="10.5" fill="{t["surface"]}" stroke="{t["gold"]}" stroke-width="0.9"/>
+  <rect x="{status_x:.1f}" y="18" width="{status_w:.1f}" height="21" rx="6" fill="{t["surface"]}" stroke="{t["gold"]}" stroke-width="0.9"/>
   <text x="{status_x + status_w / 2:.1f}" y="31.6" text-anchor="middle" font-family="{FONT_MONO}" font-size="8.5" font-weight="700" letter-spacing="0.75" fill="{t["gold"]}">{esc(proj["status"])}</text>
 
   <text x="24" y="72" font-family="{FONT_SERIF}" font-size="22.5" font-weight="700" fill="{t["ink"]}">{esc(proj["title"])}</text>
   <text x="24" y="96" font-family="{FONT_SANS}" font-size="11.8" fill="{t["ink_secondary"]}">{esc(proj["desc_lines"][0])}</text>
   <text x="24" y="114" font-family="{FONT_SANS}" font-size="11.8" fill="{t["ink_secondary"]}">{esc(proj["desc_lines"][1])}</text>
 
-  {render_project_glyph(proj["kind"], t)}
+  <g>{render_pixel_glyph(proj["kind"], t)}</g>
 
-  <line x1="24" y1="132" x2="{w - 24}" y2="132" stroke="{t["border"]}" stroke-width="0.9"/>
-  <text x="24" y="152" font-family="{FONT_MONO}" font-size="10.1" font-weight="600" letter-spacing="0.3" fill="{t["gold"]}">{esc(proj["metric"])}</text>
+  <line x1="24" y1="134" x2="{w - 24}" y2="134" stroke="{t["border"]}" stroke-width="0.9"/>
+  <text x="24" y="154" font-family="{FONT_MONO}" font-size="10.1" font-weight="600" letter-spacing="0.3" fill="{t["gold"]}">{esc(proj["metric"])}</text>
 
   {"".join(pills)}
-  <text x="{w - 24}" y="181.5" text-anchor="end" font-family="{FONT_MONO}" font-size="9.3" font-weight="600" letter-spacing="0.4" fill="{t["ink_muted"]}">Case Study</text>
+  <text x="{w - 24}" y="183.5" text-anchor="end" font-family="{FONT_MONO}" font-size="9.3" font-weight="600" letter-spacing="0.4" fill="{t["ink_muted"]}">Case Study</text>
 </svg>
 '''
 
 
-def render_contrib_3d(data, theme_name):
-    """Render a 52-week 3D isometric cityscape with integrated Mon..Sun rhythm bar strip."""
+def render_contrib_matrix(data, theme_name):
+    """Signature animated 52-week contribution-square heatmap with wave sheen & pixel weekday strip."""
     t = THEMES[theme_name]
-    w, h = 880, 444
+    w, h = 880, 314
     days = sorted(data.get("calendar_days") or [], key=lambda d: d["date"])
     if not days:
         days = build_sample_calendar(dt.date.today())
@@ -1191,9 +1309,7 @@ def render_contrib_3d(data, theme_name):
     first_date = dt.date.fromisoformat(days[0]["date"])
     grid_start = first_date - dt.timedelta(days=(first_date.weekday() + 1) % 7)
     cell_map = {}
-    max_week = 0
-    max_count = 0
-    active_days = 0
+    max_week = max_count = active_days = 0
     peak_date = ""
     weekday_mon_sun = [0] * 7
     for d in days:
@@ -1216,12 +1332,6 @@ def render_contrib_3d(data, theme_name):
     start_wk = max(0, num_weeks - 53)
     visible_weeks = num_weeks - start_wk
 
-    dx = 12.8
-    dy = 4.35
-
-    def proj_xy(col, row, z=0.0):
-        return col * dx - row * (dx * 0.92), col * dy + row * (dy * 1.65) - z
-
     def level_for(cnt):
         if cnt <= 0:
             return 0
@@ -1236,151 +1346,83 @@ def render_contrib_3d(data, theme_name):
             return 3
         return 4
 
-    def height_for(cnt):
-        if cnt <= 0:
-            return 3.0
-        return 6.0 + math.sqrt(cnt / max(1, max_count)) * 44.0
+    # Grid geometry: fills card horizontally with symmetric left/right breathing room
+    x0, y0 = 58, 102
+    sq, gap = 12.0, 2.6
+    pitch = sq + gap
 
-    min_x = min_y = float("inf")
-    max_x = max_y = float("-inf")
-    for c in range(visible_weeks):
-        for r in range(7):
-            cnt, _ = cell_map.get((start_wk + c, r), (0, None))
-            zh = height_for(cnt)
-            for cx, cy in (
-                proj_xy(c, r, 0),
-                proj_xy(c + 1, r, 0),
-                proj_xy(c + 1, r + 1, 0),
-                proj_xy(c, r + 1, 0),
-                proj_xy(c, r, zh),
-                proj_xy(c + 1, r, zh),
-                proj_xy(c, r + 1, zh),
-                proj_xy(c + 1, r + 1, zh),
-            ):
-                min_x = min(min_x, cx)
-                max_x = max(max_x, cx)
-                min_y = min(min_y, cy)
-                max_y = max(max_y, cy)
-
-    box_x, box_y, box_w, box_h = 34.0, 82.0, 812.0, 266.0
-    raw_w = max(1.0, max_x - min_x)
-    raw_h = max(1.0, max_y - min_y)
-    scale = min(box_w / raw_w, box_h / raw_h)
-    offset_x = box_x + (box_w - raw_w * scale) / 2.0 - min_x * scale
-    offset_y = box_y + (box_h - raw_h * scale) / 2.0 - min_y * scale
-
-    def pt(col, row, z=0.0):
-        px, py = proj_xy(col, row, z)
-        return offset_x + px * scale, offset_y + py * scale
-
-    def fmt_pts(points):
-        return " ".join(f"{p[0]:.1f},{p[1]:.1f}" for p in points)
-
-    pad = 0.35
-    slab_d = 9.0
-    # Soft ambient drop shadow beneath slab
-    s_pts = [
-        pt(-pad, 7 + pad, -slab_d - 3),
-        pt(visible_weeks + pad, 7 + pad, -slab_d - 3),
-        pt(visible_weeks + pad, -pad, -slab_d - 3),
-        pt(-pad, -pad, -slab_d - 3),
-    ]
-    b_top = [pt(-pad, -pad, 0), pt(visible_weeks + pad, -pad, 0), pt(visible_weeks + pad, 7 + pad, 0), pt(-pad, 7 + pad, 0)]
-    b_left = [pt(-pad, 7 + pad, 0), pt(visible_weeks + pad, 7 + pad, 0), pt(visible_weeks + pad, 7 + pad, -slab_d), pt(-pad, 7 + pad, -slab_d)]
-    b_right = [pt(visible_weeks + pad, -pad, 0), pt(visible_weeks + pad, 7 + pad, 0), pt(visible_weeks + pad, 7 + pad, -slab_d), pt(visible_weeks + pad, -pad, -slab_d)]
-
-    polys = [
-        f'<polygon points="{fmt_pts(s_pts)}" fill="{t["shadow"]}" opacity="0.55"/>',
-        f'<polygon points="{fmt_pts(b_left)}" fill="{t["iso_base_left"]}" stroke="{t["border"]}" stroke-width="0.6"/>',
-        f'<polygon points="{fmt_pts(b_right)}" fill="{t["iso_base_right"]}" stroke="{t["border"]}" stroke-width="0.6"/>',
-        f'<polygon points="{fmt_pts(b_top)}" fill="{t["iso_base"]}" stroke="{t["border"]}" stroke-width="0.6"/>',
-    ]
-
-    g = 0.11
-    peak_coords = []
-    for diag in range(visible_weeks + 7):
-        for c in range(visible_weeks):
-            r = diag - c
-            if r < 0 or r >= 7:
-                continue
-            entry = cell_map.get((start_wk + c, r))
-            if entry is None:
-                continue
-            cnt, _ = entry
-            lvl = level_for(cnt)
-            zh = height_for(cnt)
-            top_col, left_col, right_col = t["iso_levels"][lvl]
-
-            p00t = pt(c + g, r + g, zh)
-            p10t = pt(c + 1 - g, r + g, zh)
-            p11t = pt(c + 1 - g, r + 1 - g, zh)
-            p01t = pt(c + g, r + 1 - g, zh)
-
-            p10b = pt(c + 1 - g, r + g, 0)
-            p11b = pt(c + 1 - g, r + 1 - g, 0)
-            p01b = pt(c + g, r + 1 - g, 0)
-
-            polys.append(f'<polygon points="{fmt_pts([p01t, p11t, p11b, p01b])}" fill="{left_col}"/>')
-            polys.append(f'<polygon points="{fmt_pts([p10t, p11t, p11b, p10b])}" fill="{right_col}"/>')
-            stroke = t["gold_bright"] if lvl == 4 else (t["border"] if lvl == 0 else "none")
-            sw = "0.5" if lvl == 4 else "0.28"
-            polys.append(
-                f'<polygon points="{fmt_pts([p00t, p10t, p11t, p01t])}" fill="{top_col}" stroke="{stroke}" stroke-width="{sw}"/>'
-            )
-            if cnt > 0 and cnt == max_count and len(peak_coords) < 2:
-                peak_coords.append(((p00t[0] + p11t[0]) / 2.0, (p00t[1] + p11t[1]) / 2.0))
-
-    beacons = []
-    for cx, cy in peak_coords:
-        beacons.append(
-            f'<g>'
-            f'<circle cx="{cx:.1f}" cy="{cy - 9:.1f}" r="4.5" fill="none" stroke="{t["gold_bright"]}" stroke-width="1">'
-            f'<animate attributeName="r" values="2.5;11;2.5" dur="3.4s" repeatCount="indefinite"/>'
-            f'<animate attributeName="opacity" values="0.9;0.05;0.9" dur="3.4s" repeatCount="indefinite"/>'
-            f"</circle>"
-            f'<circle cx="{cx:.1f}" cy="{cy - 9:.1f}" r="2.2" fill="{t["gold_bright"]}"/>'
-            f"</g>"
+    # Weekday labels on left edge
+    day_labels = []
+    for r, lbl in ((1, "MON"), (3, "WED"), (5, "FRI")):
+        day_labels.append(
+            f'<text x="50" y="{y0 + r * pitch + 9.2:.1f}" text-anchor="end" font-family="{FONT_MONO}" font-size="8.4" font-weight="600" fill="{t["ink_muted"]}">{lbl}</text>'
         )
 
     month_labels = []
     seen_months = set()
-    last_label_x = -999.0
+    last_lx = -999.0
+    cells = []
     for c in range(visible_weeks):
-        entry = cell_map.get((start_wk + c, 0))
-        if not entry or not entry[1]:
-            continue
-        dt_obj = entry[1]
-        key = (dt_obj.year, dt_obj.month)
-        if key not in seen_months and dt_obj.day <= 10:
-            seen_months.add(key)
-            lx, ly = pt(c + 0.5, 7 + pad + 0.9, -slab_d)
-            if abs(lx - last_label_x) >= 44 and 46 <= lx <= (w - 46):
+        wk_idx = start_wk + c
+        top_entry = cell_map.get((wk_idx, 0))
+        if top_entry and top_entry[1]:
+            dt_obj = top_entry[1]
+            key = (dt_obj.year, dt_obj.month)
+            lx = x0 + c * pitch
+            if key not in seen_months and dt_obj.day <= 10 and (lx - last_lx) >= 34:
+                seen_months.add(key)
                 month_labels.append(
-                    f'<text x="{lx:.1f}" y="{ly + 8:.1f}" text-anchor="middle" font-family="{FONT_MONO}" font-size="8.6" font-weight="600" letter-spacing="0.5" fill="{t["ink_muted"]}">{esc(dt_obj.strftime("%b").upper())}</text>'
+                    f'<text x="{lx:.1f}" y="{y0 - 9}" font-family="{FONT_MONO}" font-size="8.6" font-weight="600" fill="{t["ink_muted"]}">{esc(dt_obj.strftime("%b").upper())}</text>'
                 )
-                last_label_x = lx
+                last_lx = lx
 
-    # Integrated Mon..Sun weekday bar strip in card footer band
+        for r in range(7):
+            entry = cell_map.get((wk_idx, r))
+            if entry is None:
+                continue
+            cnt, _ = entry
+            lvl = level_for(cnt)
+            px = x0 + c * pitch
+            py = y0 + r * pitch
+            color = t["levels"][lvl]
+            if lvl >= 3:
+                # Subtle living shimmer across active peak contribution squares
+                delay = round((c * 0.12 + r * 0.08) % 6.0, 2)
+                cells.append(
+                    f'<rect x="{px:.1f}" y="{py:.1f}" width="{sq}" height="{sq}" rx="2.5" fill="{color}">'
+                    f'<animate attributeName="fill" values="{color};{t["levels"][4]};{t["gold_flash"] if lvl == 4 else t["levels"][4]};{color}" '
+                    f'keyTimes="0;0.14;0.24;1" dur="6.2s" begin="{delay}s" repeatCount="indefinite"/>'
+                    f"</rect>"
+                )
+            elif lvl in (1, 2):
+                cells.append(f'<rect x="{px:.1f}" y="{py:.1f}" width="{sq}" height="{sq}" rx="2.5" fill="{color}"/>')
+            else:
+                cells.append(f'<rect x="{px:.1f}" y="{py:.1f}" width="{sq}" height="{sq}" rx="2.5" fill="{color}" opacity="0.88"/>')
+
+    # Bottom stacked-square weekday distribution strip
     wd_max = max(weekday_mon_sun) or 1
     best_wd_idx = max(range(7), key=lambda i: weekday_mon_sun[i])
-    wd_bars = []
-    bx_start = 42
+    wd_svg = []
     for i, label in enumerate(WEEKDAY_DISPLAY):
         val = weekday_mon_sun[i]
-        bar_h = 4 + (val / wd_max) * 20
-        bx = bx_start + i * 38
-        fill = t["gold_bright"] if i == best_wd_idx else (t["gold"] if val >= wd_max * 0.6 else t["border_strong"])
-        wd_bars.append(
-            f'<rect x="{bx}" y="{406 - bar_h:.1f}" width="20" height="{bar_h:.1f}" rx="3" fill="{fill}"/>'
-            f'<text x="{bx + 10}" y="421" text-anchor="middle" font-family="{FONT_MONO}" font-size="7.8" font-weight="600" fill="{t["ink_muted"]}">{label}</text>'
+        lit = max(1, int(round((val / wd_max) * 4))) if val > 0 else 0
+        bx = 44 + i * 40
+        for row_i in range(4):
+            by = 264 - row_i * 6.5
+            fill = (
+                (t["levels"][4] if i == best_wd_idx else t["levels"][min(3, row_i + 1)])
+                if row_i < lit
+                else t["sq_empty"]
+            )
+            wd_svg.append(f'<rect x="{bx}" y="{by:.1f}" width="22" height="4.8" rx="1.2" fill="{fill}"/>')
+        wd_svg.append(
+            f'<text x="{bx + 11}" y="282" text-anchor="middle" font-family="{FONT_MONO}" font-size="7.8" font-weight="600" fill="{t["ink_muted"]}">{label}</text>'
         )
 
     swatches = []
     sx = 736
     for lvl in range(5):
-        swatches.append(
-            f'<rect x="{sx}" y="25" width="12" height="12" rx="3" fill="{t["iso_levels"][lvl][0]}" stroke="{t["border"]}" stroke-width="0.6"/>'
-        )
+        swatches.append(f'<rect x="{sx}" y="27" width="12" height="12" rx="2.6" fill="{t["levels"][lvl]}"/>')
         sx += 16
 
     total_contrib = int(data["total_contributions"])
@@ -1389,39 +1431,57 @@ def render_contrib_3d(data, theme_name):
     end_lbl = dt.date.fromisoformat(days[-1]["date"]).strftime("%b %Y")
     peak_note = f"Peak day: {max_count} ({peak_date})" if peak_date else "Peak day: 0"
 
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="3D isometric GitHub contribution calendar showing {total_contrib} contributions">
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="Animated 52-week contribution-square heatmap showing {total_contrib} contributions">
+  <defs>
+    <clipPath id="cm-clip-{theme_name}">
+      <rect x="{x0}" y="{y0}" width="{visible_weeks * pitch:.1f}" height="{7 * pitch:.1f}" rx="4"/>
+    </clipPath>
+    <linearGradient id="cm-wave-{theme_name}" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="{t["gold_flash"]}" stop-opacity="0"/>
+      <stop offset="50%" stop-color="{t["gold_flash"]}" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="{t["gold_flash"]}" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
   <rect x="0.75" y="0.75" width="{w - 1.5}" height="{h - 1.5}" rx="18" fill="{t["bg"]}" stroke="{t["border"]}" stroke-width="1.2"/>
 
   <text x="28" y="34" font-family="{FONT_MONO}" font-size="9.6" font-weight="700" letter-spacing="1.2" fill="{t["ink_muted"]}">{esc(start_lbl.upper())} TO {esc(end_lbl.upper())}</text>
   <text x="28" y="64" font-family="{FONT_SERIF}" font-size="25" font-weight="700" fill="{t["ink"]}">{total_contrib:,} contributions</text>
-  <text x="266" y="63" font-family="{FONT_SANS}" font-size="12" fill="{t["ink_muted"]}">52-week isometric activity map</text>
+  <text x="266" y="63" font-family="{FONT_SANS}" font-size="12" fill="{t["ink_muted"]}">Square-by-square activity map</text>
 
-  <text x="728" y="35" text-anchor="end" font-family="{FONT_MONO}" font-size="9" fill="{t["ink_muted"]}">LESS</text>
+  <text x="728" y="37" text-anchor="end" font-family="{FONT_MONO}" font-size="9" fill="{t["ink_muted"]}">LESS</text>
   {"".join(swatches)}
-  <text x="822" y="35" font-family="{FONT_MONO}" font-size="9" fill="{t["ink_muted"]}">MORE</text>
+  <text x="822" y="37" font-family="{FONT_MONO}" font-size="9" fill="{t["ink_muted"]}">MORE</text>
 
-  <rect x="656" y="46" width="196" height="22" rx="11" fill="{t["surface"]}" stroke="{t["border"]}" stroke-width="0.9"/>
-  <text x="754" y="60.5" text-anchor="middle" font-family="{FONT_MONO}" font-size="9.3" font-weight="600" fill="{t["gold"]}">{esc(peak_note)}</text>
+  <rect x="656" y="48" width="196" height="22" rx="6" fill="{t["surface"]}" stroke="{t["border"]}" stroke-width="0.9"/>
+  <text x="754" y="62.5" text-anchor="middle" font-family="{FONT_MONO}" font-size="9.3" font-weight="600" fill="{t["gold"]}">{esc(peak_note)}</text>
 
-  <g>{"".join(polys)}</g>
+  <!-- 52-week contribution-square heatmap -->
+  <rect x="24" y="80" width="832" height="140" rx="12" fill="{t["surface"]}" stroke="{t["border"]}" stroke-width="0.9"/>
   <g>{"".join(month_labels)}</g>
-  {"".join(beacons)}
+  <g>{"".join(day_labels)}</g>
+  <g>{"".join(cells)}</g>
+  <g clip-path="url(#cm-clip-{theme_name})">
+    <rect x="-120" y="{y0}" width="120" height="{7 * pitch:.1f}" fill="url(#cm-wave-{theme_name})">
+      <animate attributeName="x" values="-120;880" dur="7.5s" repeatCount="indefinite"/>
+    </rect>
+  </g>
 
-  <!-- Integrated Weekday Pulse & Summary Band -->
-  <rect x="24" y="370" width="832" height="58" rx="12" fill="{t["surface"]}" stroke="{t["border"]}" stroke-width="0.95"/>
-  <g>{"".join(wd_bars)}</g>
-  <line x1="330" y1="382" x2="330" y2="416" stroke="{t["border"]}" stroke-width="0.9"/>
+  <!-- Bottom pixel weekday strip & summary -->
+  <rect x="24" y="232" width="832" height="60" rx="12" fill="{t["surface"]}" stroke="{t["border"]}" stroke-width="0.9"/>
+  <g>{"".join(wd_svg)}</g>
+  <line x1="340" y1="244" x2="340" y2="280" stroke="{t["border"]}" stroke-width="0.9"/>
 
-  <text x="358" y="394" font-family="{FONT_MONO}" font-size="8.6" letter-spacing="0.8" fill="{t["ink_muted"]}">ACTIVE DAYS</text>
-  <text x="358" y="414" font-family="{FONT_SERIF}" font-size="17" font-weight="700" fill="{t["ink"]}">{active_days}</text>
+  <text x="368" y="256" font-family="{FONT_MONO}" font-size="8.6" letter-spacing="0.8" fill="{t["ink_muted"]}">ACTIVE DAYS</text>
+  <text x="368" y="276" font-family="{FONT_SERIF}" font-size="17" font-weight="700" fill="{t["ink"]}">{active_days}</text>
 
-  <text x="488" y="394" font-family="{FONT_MONO}" font-size="8.6" letter-spacing="0.8" fill="{t["ink_muted"]}">AVG / ACTIVE DAY</text>
-  <text x="488" y="414" font-family="{FONT_SERIF}" font-size="17" font-weight="700" fill="{t["ink"]}">{avg_active:.1f}</text>
+  <text x="498" y="256" font-family="{FONT_MONO}" font-size="8.6" letter-spacing="0.8" fill="{t["ink_muted"]}">AVG / ACTIVE DAY</text>
+  <text x="498" y="276" font-family="{FONT_SERIF}" font-size="17" font-weight="700" fill="{t["ink"]}">{avg_active:.1f}</text>
 
-  <text x="642" y="394" font-family="{FONT_MONO}" font-size="8.6" letter-spacing="0.8" fill="{t["ink_muted"]}">PEAK WEEKDAY</text>
-  <text x="642" y="414" font-family="{FONT_SERIF}" font-size="17" font-weight="700" fill="{t["gold"]}">{esc(WEEKDAY_FULL[best_wd_idx])}</text>
+  <text x="650" y="256" font-family="{FONT_MONO}" font-size="8.6" letter-spacing="0.8" fill="{t["ink_muted"]}">PEAK WEEKDAY</text>
+  <text x="650" y="276" font-family="{FONT_SERIF}" font-size="17" font-weight="700" fill="{t["gold"]}">{esc(WEEKDAY_FULL[best_wd_idx])}</text>
 
-  <text x="836" y="403" text-anchor="end" font-family="{FONT_MONO}" font-size="9" font-weight="700" letter-spacing="0.8" fill="{t["gold"]}">{esc(data.get("data_label", "Live Sync").upper())}</text>
+  <text x="836" y="266" text-anchor="end" font-family="{FONT_MONO}" font-size="9" font-weight="700" letter-spacing="0.8" fill="{t["gold"]}">{esc(data.get("data_label", "Live Sync").upper())}</text>
 </svg>
 '''
 
@@ -1457,23 +1517,28 @@ def render_stack_icon(kind, x, y, color):
 
 def render_stack(theme_name):
     t = THEMES[theme_name]
-    w, h = 880, 266
+    w, h = 880, 272
     cols_svg = []
     col_w = 199
     gutter = 12
     for idx, grp in enumerate(STACK_GROUPS):
         cx = 24 + idx * (col_w + gutter)
         items_svg = []
-        for r_idx, item in enumerate(grp["items"]):
-            iy = 86 + r_idx * 22
+        for r_idx, (item, dots) in enumerate(grp["items"]):
+            iy = 88 + r_idx * 22.5
+            meter = []
+            for di in range(5):
+                mx = cx + col_w - 50 + di * 7.2
+                mcol = t["levels"][3 if di < dots else 0]
+                meter.append(f'<rect x="{mx:.1f}" y="{iy - 6.8}" width="5.2" height="5.2" rx="1.2" fill="{mcol}"/>')
             items_svg.append(
-                f'<rect x="{cx + 14}" y="{iy - 12.5}" width="{col_w - 28}" height="18.5" rx="5" fill="{t["bg_alt"]}" stroke="{t["border"]}" stroke-width="0.65"/>'
-                f'<circle cx="{cx + 24}" cy="{iy - 3.2}" r="2" fill="{t["gold"]}"/>'
-                f'<text x="{cx + 32}" y="{iy}" font-family="{FONT_SANS}" font-size="10.8" font-weight="500" fill="{t["ink_secondary"]}">{esc(item)}</text>'
+                f'<rect x="{cx + 12}" y="{iy - 12.8}" width="{col_w - 24}" height="18.8" rx="5" fill="{t["bg_alt"]}" stroke="{t["border"]}" stroke-width="0.65"/>'
+                f'<text x="{cx + 21}" y="{iy}" font-family="{FONT_SANS}" font-size="10.6" font-weight="500" fill="{t["ink_secondary"]}">{esc(item)}</text>'
+                f'{"".join(meter)}'
             )
         cols_svg.append(
             f'<g>'
-            f'<rect x="{cx}" y="22" width="{col_w}" height="196" rx="14" fill="{t["surface"]}" stroke="{t["border"]}" stroke-width="1"/>'
+            f'<rect x="{cx}" y="22" width="{col_w}" height="202" rx="14" fill="{t["surface"]}" stroke="{t["border"]}" stroke-width="1"/>'
             f'{render_stack_icon(grp["icon"], cx + 14, 36, t["gold"])}'
             f'<text x="{cx + 36}" y="47" font-family="{FONT_MONO}" font-size="9" font-weight="700" letter-spacing="0.8" fill="{t["gold"]}">{esc(grp["index"])}</text>'
             f'<text x="{cx + 14}" y="65" font-family="{FONT_MONO}" font-size="9.4" font-weight="700" letter-spacing="0.6" fill="{t["ink"]}">{esc(grp["title"])}</text>'
@@ -1485,7 +1550,7 @@ def render_stack(theme_name):
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="Grouped engineering technology stack">
   <rect x="0.75" y="0.75" width="{w - 1.5}" height="{h - 1.5}" rx="18" fill="{t["bg"]}" stroke="{t["border"]}" stroke-width="1.2"/>
   {"".join(cols_svg)}
-  <text x="{w / 2:.1f}" y="244" text-anchor="middle" font-family="{FONT_MONO}" font-size="9.2" letter-spacing="1.05" fill="{t["ink_muted"]}">DELIVERY PIPELINE:   HARDWARE FRAME   .   REST API LAYER   .   OFFLINE CLIENT   .   PRODUCTION CLOUD</text>
+  <text x="{w / 2:.1f}" y="250" text-anchor="middle" font-family="{FONT_MONO}" font-size="9.1" letter-spacing="1.05" fill="{t["ink_muted"]}">DELIVERY PIPELINE:   HARDWARE FRAME   .   REST API LAYER   .   OFFLINE CLIENT   .   PRODUCTION CLOUD</text>
 </svg>
 '''
 
@@ -1493,10 +1558,18 @@ def render_stack(theme_name):
 def render_footer(theme_name):
     t = THEMES[theme_name]
     w, h = 880, 56
+    sq = []
+    for i in range(3):
+        d = round(i * 0.4, 2)
+        sq.append(
+            f'<rect x="{26 + i * 9}" y="24" width="6.5" height="6.5" rx="1.4" fill="{t["levels"][min(4, i + 2)]}">'
+            f'<animate attributeName="fill" values="{t["levels"][2]};{t["levels"][4]};{t["levels"][2]}" dur="3s" begin="{d}s" repeatCount="indefinite"/>'
+            f"</rect>"
+        )
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="Footer divider for Rahul Kumar Mahato">
   <rect x="0.75" y="0.75" width="{w - 1.5}" height="{h - 1.5}" rx="14" fill="{t["bg"]}" stroke="{t["border"]}" stroke-width="1"/>
-  <polygon points="28,28 33.5,22.5 39,28 33.5,33.5" fill="{t["gold"]}"/>
-  <text x="50" y="32.5" font-family="{FONT_SERIF}" font-size="14" font-weight="700" fill="{t["ink"]}">Rahul Kumar Mahato</text>
+  {"".join(sq)}
+  <text x="62" y="32" font-family="{FONT_SERIF}" font-size="14" font-weight="700" fill="{t["ink"]}">Rahul Kumar Mahato</text>
   <text x="{w / 2:.1f}" y="31.5" text-anchor="middle" font-family="{FONT_MONO}" font-size="9.6" letter-spacing="1.15" fill="{t["ink_muted"]}">VTU CSE &apos;27  |  BANGALORE</text>
   <text x="{w - 24}" y="31.5" text-anchor="end" font-family="{FONT_MONO}" font-size="9.2" letter-spacing="0.55" fill="{t["gold"]}">AUTO-UPDATED VIA GITHUB ACTIONS</text>
 </svg>
@@ -1532,7 +1605,7 @@ def resolve_profile_data(username, offline=False, strict=False):
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Generate dual-theme GitHub profile SVGs.")
+    parser = argparse.ArgumentParser(description="Generate dual-theme contribution-square GitHub profile SVGs.")
     parser.add_argument("--username", default=os.environ.get("GITHUB_USERNAME", "AashishSingh0"))
     parser.add_argument("--offline", action="store_true", help="Force local sample data without network calls.")
     parser.add_argument("--strict", action="store_true", help="Fail non-zero if live GitHub GraphQL fetch fails.")
@@ -1548,7 +1621,7 @@ def main():
         written.append(write_asset(f"bento-{theme}.svg", render_bento(data, theme)))
         for proj in PROJECTS:
             written.append(write_asset(f"project-{proj['slug']}-{theme}.svg", render_project_card(proj, theme)))
-        written.append(write_asset(f"contrib-3d-{theme}.svg", render_contrib_3d(data, theme)))
+        written.append(write_asset(f"contrib-3d-{theme}.svg", render_contrib_matrix(data, theme)))
         written.append(write_asset(f"stack-{theme}.svg", render_stack(theme)))
         written.append(write_asset(f"footer-{theme}.svg", render_footer(theme)))
 

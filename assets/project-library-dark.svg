@@ -1,48 +1,34 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="432" height="212" viewBox="0 0 432 212" role="img" aria-label="Library Management project card">
+<svg xmlns="http://www.w3.org/2000/svg" width="432" height="214" viewBox="0 0 432 214" role="img" aria-label="Library Management project card">
   <defs>
     <clipPath id="proj-library-dark-clip">
-      <rect x="1" y="1" width="430" height="210" rx="16"/>
+      <rect x="1" y="1" width="430" height="212" rx="16"/>
     </clipPath>
-    <radialGradient id="proj-library-dark-wash" cx="95%" cy="15%" r="55%">
+    <radialGradient id="proj-library-dark-wash" cx="92%" cy="18%" r="55%">
       <stop offset="0%" stop-color="#DFBF75" stop-opacity="0.16"/>
       <stop offset="100%" stop-color="#DFBF75" stop-opacity="0"/>
     </radialGradient>
   </defs>
 
   <g clip-path="url(#proj-library-dark-clip)">
-    <rect x="0" y="0" width="432" height="212" fill="#0F0E0C"/>
-    <rect x="0" y="0" width="432" height="212" fill="url(#proj-library-dark-wash)"/>
-    <rect x="24" y="0" width="58" height="3" rx="1.5" fill="#DAB870"/>
+    <rect x="0" y="0" width="432" height="214" fill="#0F0D0B"/>
+    <rect x="0" y="0" width="432" height="214" fill="url(#proj-library-dark-wash)"/>
+    <rect x="24" y="0" width="56" height="3" rx="1.5" fill="#DCB96F"/>
   </g>
-  <rect x="0.75" y="0.75" width="430.5" height="210.5" rx="16" fill="none" stroke="#2F281F" stroke-width="1.2"/>
+  <rect x="0.75" y="0.75" width="430.5" height="212.5" rx="16" fill="none" stroke="#2E271E" stroke-width="1.2"/>
 
-  <text x="24" y="34" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9.4" font-weight="700" letter-spacing="1.05" fill="#DAB870">03  |  DATABASE ENGINEERING</text>
-  <rect x="328.8" y="18" width="79.2" height="21" rx="10.5" fill="#181512" stroke="#DAB870" stroke-width="0.9"/>
-  <text x="368.4" y="31.6" text-anchor="middle" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="8.5" font-weight="700" letter-spacing="0.75" fill="#DAB870">MYSQL 3NF</text>
+  <text x="24" y="34" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9.4" font-weight="700" letter-spacing="1.05" fill="#DCB96F">03  |  DATABASE ENGINEERING</text>
+  <rect x="328.8" y="18" width="79.2" height="21" rx="6" fill="#181511" stroke="#DCB96F" stroke-width="0.9"/>
+  <text x="368.4" y="31.6" text-anchor="middle" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="8.5" font-weight="700" letter-spacing="0.75" fill="#DCB96F">MYSQL 3NF</text>
 
   <text x="24" y="72" font-family="Georgia, 'Times New Roman', serif" font-size="22.5" font-weight="700" fill="#F6F0E6">Library Management</text>
-  <text x="24" y="96" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11.8" fill="#CBC0AA">Normalized relational RDBMS for circulation,</text>
-  <text x="24" y="114" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11.8" fill="#CBC0AA">membership tiers, triggers, and fine audits.</text>
+  <text x="24" y="96" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11.8" fill="#CCC0AA">Normalized relational RDBMS for circulation,</text>
+  <text x="24" y="114" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11.8" fill="#CCC0AA">membership tiers, triggers, and fine audits.</text>
 
-  <g transform="translate(330, 58)">
-    <rect x="1" y="2" width="31" height="22" rx="4" fill="#151310" stroke="#DAB870" stroke-width="1.1"/>
-    <rect x="1" y="2" width="31" height="6" rx="3" fill="#DAB870" opacity="0.22"/>
-    <line x1="6" y1="13" x2="26" y2="13" stroke="#928674" stroke-width="1.1"/>
-    <line x1="6" y1="18" x2="20" y2="18" stroke="#928674" stroke-width="1.1" opacity="0.7"/>
-    <rect x="44" y="2" width="31" height="22" rx="4" fill="#151310" stroke="#463B2C" stroke-width="1.1"/>
-    <rect x="44" y="2" width="31" height="6" rx="3" fill="#463B2C" opacity="0.3"/>
-    <line x1="49" y1="13" x2="69" y2="13" stroke="#928674" stroke-width="1.1"/>
-    <line x1="49" y1="18" x2="63" y2="18" stroke="#928674" stroke-width="1.1" opacity="0.7"/>
-    <rect x="22" y="34" width="32" height="22" rx="4" fill="#2A2215" stroke="#DAB870" stroke-width="1.15"/>
-    <line x1="27" y1="42" x2="49" y2="42" stroke="#DAB870" stroke-width="1.2"/>
-    <line x1="27" y1="48" x2="43" y2="48" stroke="#CBC0AA" stroke-width="1.1"/>
-    <path d="M16.5 24 V30 H38 V34 M59.5 24 V30 H38" fill="none" stroke="#DAB870" stroke-width="1.05" opacity="0.82"/>
-    <circle cx="38" cy="30" r="2" fill="#EED496"/>
-  </g>
+  <g><rect x="338.0" y="55.0" width="9.0" height="9.0" rx="2" fill="#BD9748"><animate attributeName="fill" values="#BD9748;#EDD084;#BD9748" dur="3.6s" begin="0.0s" repeatCount="indefinite"/></rect><rect x="349.2" y="55.0" width="9.0" height="9.0" rx="2" fill="#BD9748"><animate attributeName="fill" values="#BD9748;#EDD084;#BD9748" dur="3.6s" begin="0.22s" repeatCount="indefinite"/></rect><rect x="360.4" y="55.0" width="9.0" height="9.0" rx="2" fill="#1B1712"/><rect x="371.6" y="55.0" width="9.0" height="9.0" rx="2" fill="#1B1712"/><rect x="382.8" y="55.0" width="9.0" height="9.0" rx="2" fill="#BD9748"><animate attributeName="fill" values="#BD9748;#EDD084;#BD9748" dur="3.6s" begin="0.88s" repeatCount="indefinite"/></rect><rect x="394.0" y="55.0" width="9.0" height="9.0" rx="2" fill="#BD9748"><animate attributeName="fill" values="#BD9748;#EDD084;#BD9748" dur="3.6s" begin="1.1s" repeatCount="indefinite"/></rect><rect x="338.0" y="66.2" width="9.0" height="9.0" rx="2" fill="#BD9748"><animate attributeName="fill" values="#BD9748;#EDD084;#BD9748" dur="3.6s" begin="0.22s" repeatCount="indefinite"/></rect><rect x="349.2" y="66.2" width="9.0" height="9.0" rx="2" fill="#BD9748"><animate attributeName="fill" values="#BD9748;#EDD084;#BD9748" dur="3.6s" begin="0.44s" repeatCount="indefinite"/></rect><rect x="360.4" y="66.2" width="9.0" height="9.0" rx="2" fill="#1B1712"/><rect x="371.6" y="66.2" width="9.0" height="9.0" rx="2" fill="#1B1712"/><rect x="382.8" y="66.2" width="9.0" height="9.0" rx="2" fill="#BD9748"><animate attributeName="fill" values="#BD9748;#EDD084;#BD9748" dur="3.6s" begin="1.1s" repeatCount="indefinite"/></rect><rect x="394.0" y="66.2" width="9.0" height="9.0" rx="2" fill="#BD9748"><animate attributeName="fill" values="#BD9748;#EDD084;#BD9748" dur="3.6s" begin="1.32s" repeatCount="indefinite"/></rect><rect x="338.0" y="77.4" width="9.0" height="9.0" rx="2" fill="#1B1712"/><rect x="349.2" y="77.4" width="9.0" height="9.0" rx="2" fill="#BD9748"><animate attributeName="fill" values="#BD9748;#EDD084;#BD9748" dur="3.6s" begin="0.66s" repeatCount="indefinite"/></rect><rect x="360.4" y="77.4" width="9.0" height="9.0" rx="2" fill="#BD9748"><animate attributeName="fill" values="#BD9748;#EDD084;#BD9748" dur="3.6s" begin="0.88s" repeatCount="indefinite"/></rect><rect x="371.6" y="77.4" width="9.0" height="9.0" rx="2" fill="#BD9748"><animate attributeName="fill" values="#BD9748;#EDD084;#BD9748" dur="3.6s" begin="1.1s" repeatCount="indefinite"/></rect><rect x="382.8" y="77.4" width="9.0" height="9.0" rx="2" fill="#BD9748"><animate attributeName="fill" values="#BD9748;#EDD084;#BD9748" dur="3.6s" begin="1.32s" repeatCount="indefinite"/></rect><rect x="394.0" y="77.4" width="9.0" height="9.0" rx="2" fill="#1B1712"/><rect x="338.0" y="88.6" width="9.0" height="9.0" rx="2" fill="#1B1712"/><rect x="349.2" y="88.6" width="9.0" height="9.0" rx="2" fill="#1B1712"/><rect x="360.4" y="88.6" width="9.0" height="9.0" rx="2" fill="#BD9748"><animate attributeName="fill" values="#BD9748;#EDD084;#BD9748" dur="3.6s" begin="1.1s" repeatCount="indefinite"/></rect><rect x="371.6" y="88.6" width="9.0" height="9.0" rx="2" fill="#BD9748"><animate attributeName="fill" values="#BD9748;#EDD084;#BD9748" dur="3.6s" begin="1.32s" repeatCount="indefinite"/></rect><rect x="382.8" y="88.6" width="9.0" height="9.0" rx="2" fill="#1B1712"/><rect x="394.0" y="88.6" width="9.0" height="9.0" rx="2" fill="#1B1712"/><rect x="338.0" y="99.8" width="9.0" height="9.0" rx="2" fill="#1B1712"/><rect x="349.2" y="99.8" width="9.0" height="9.0" rx="2" fill="#BD9748"><animate attributeName="fill" values="#BD9748;#EDD084;#BD9748" dur="3.6s" begin="1.1s" repeatCount="indefinite"/></rect><rect x="360.4" y="99.8" width="9.0" height="9.0" rx="2" fill="#BD9748"><animate attributeName="fill" values="#BD9748;#EDD084;#BD9748" dur="3.6s" begin="1.32s" repeatCount="indefinite"/></rect><rect x="371.6" y="99.8" width="9.0" height="9.0" rx="2" fill="#BD9748"><animate attributeName="fill" values="#BD9748;#EDD084;#BD9748" dur="3.6s" begin="1.54s" repeatCount="indefinite"/></rect><rect x="382.8" y="99.8" width="9.0" height="9.0" rx="2" fill="#BD9748"><animate attributeName="fill" values="#BD9748;#EDD084;#BD9748" dur="3.6s" begin="1.76s" repeatCount="indefinite"/></rect><rect x="394.0" y="99.8" width="9.0" height="9.0" rx="2" fill="#1B1712"/><rect x="338.0" y="111.0" width="9.0" height="9.0" rx="2" fill="#1B1712"/><rect x="349.2" y="111.0" width="9.0" height="9.0" rx="2" fill="#BD9748"><animate attributeName="fill" values="#BD9748;#EDD084;#BD9748" dur="3.6s" begin="1.32s" repeatCount="indefinite"/></rect><rect x="360.4" y="111.0" width="9.0" height="9.0" rx="2" fill="#BD9748"><animate attributeName="fill" values="#BD9748;#EDD084;#BD9748" dur="3.6s" begin="1.54s" repeatCount="indefinite"/></rect><rect x="371.6" y="111.0" width="9.0" height="9.0" rx="2" fill="#BD9748"><animate attributeName="fill" values="#BD9748;#EDD084;#BD9748" dur="3.6s" begin="1.76s" repeatCount="indefinite"/></rect><rect x="382.8" y="111.0" width="9.0" height="9.0" rx="2" fill="#BD9748"><animate attributeName="fill" values="#BD9748;#EDD084;#BD9748" dur="3.6s" begin="1.98s" repeatCount="indefinite"/></rect><rect x="394.0" y="111.0" width="9.0" height="9.0" rx="2" fill="#1B1712"/></g>
 
-  <line x1="24" y1="132" x2="408" y2="132" stroke="#2F281F" stroke-width="0.9"/>
-  <text x="24" y="152" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.1" font-weight="600" letter-spacing="0.3" fill="#DAB870">3NF Normalized  |  Strict ACID Compliance</text>
+  <line x1="24" y1="134" x2="408" y2="134" stroke="#2E271E" stroke-width="0.9"/>
+  <text x="24" y="154" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.1" font-weight="600" letter-spacing="0.3" fill="#DCB96F">3NF Normalized  |  Strict ACID Compliance</text>
 
-  <rect x="24.0" y="166" width="62.0" height="24" rx="6" fill="#221C13" stroke="#483B26" stroke-width="0.9"/><text x="55.0" y="181.5" text-anchor="middle" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9.5" font-weight="600" fill="#CBC0AA">MySQL</text><rect x="93.0" y="166" width="106.4" height="24" rx="6" fill="#221C13" stroke="#483B26" stroke-width="0.9"/><text x="146.2" y="181.5" text-anchor="middle" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9.5" font-weight="600" fill="#CBC0AA">SQL Triggers</text><rect x="206.4" y="166" width="77.6" height="24" rx="6" fill="#221C13" stroke="#483B26" stroke-width="0.9"/><text x="245.2" y="181.5" text-anchor="middle" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9.5" font-weight="600" fill="#CBC0AA">Indexing</text>
-  <text x="408" y="181.5" text-anchor="end" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9.3" font-weight="600" letter-spacing="0.4" fill="#928674">Case Study</text>
+  <rect x="24.0" y="168" width="62.0" height="24" rx="6" fill="#221C13" stroke="#483B26" stroke-width="0.9"/><text x="55.0" y="183.5" text-anchor="middle" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9.5" font-weight="600" fill="#CCC0AA">MySQL</text><rect x="93.0" y="168" width="106.4" height="24" rx="6" fill="#221C13" stroke="#483B26" stroke-width="0.9"/><text x="146.2" y="183.5" text-anchor="middle" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9.5" font-weight="600" fill="#CCC0AA">SQL Triggers</text><rect x="206.4" y="168" width="77.6" height="24" rx="6" fill="#221C13" stroke="#483B26" stroke-width="0.9"/><text x="245.2" y="183.5" text-anchor="middle" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9.5" font-weight="600" fill="#CCC0AA">Indexing</text>
+  <text x="408" y="183.5" text-anchor="end" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9.3" font-weight="600" letter-spacing="0.4" fill="#928573">Case Study</text>
 </svg>
